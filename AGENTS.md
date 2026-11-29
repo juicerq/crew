@@ -3,6 +3,7 @@
 `install.sh` links each path under `home/` to the same path in the home directory with a leading dot: `home/claude/hooks` becomes `~/.claude/hooks`. An edit here reaches the next session, so treat every change as shipped.
 
 - `home/agents/AGENTS.md` is the one global instructions file. `install.sh` links it as `~/.codex/AGENTS.md`, `~/.agents/AGENTS.md`, and `~/.claude/CLAUDE.md`, because Claude Code reads no global `AGENTS.md`. Write only what holds for both Claude Code and Codex.
+- Each Claude account directory takes its settings and skills from this repo through `home/claude/scripts/sync-account.sh`, and keeps its own MCP servers, `settings.conta.json`, and `CLAUDE.md` outside the repo. The README's "Claude accounts" section has the details.
 - For skill metadata, invocation policy, and registration, follow [Skill mechanics](home/agents/skills/writing-for-agents/SKILL-MECHANICS.md).
 - Keep project instructions in `AGENTS.md` only. Claude Code ignores `AGENTS.md` whenever a `CLAUDE.md` sits in the same directory or above it.
 - When the user wants this setup copied for someone else, follow "Copying this setup" below.

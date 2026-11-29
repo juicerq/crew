@@ -24,10 +24,21 @@ home/      everything here is linked into your home directory
   pi/      -> ~/.pi       worktree and subagent extension
 ```
 
-One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each linked path and adds three extra links:
+One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each linked path and adds two extra links: `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` point to `home/agents/AGENTS.md`, because Claude Code reads no global `AGENTS.md`.
 
-- `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` point to `home/agents/AGENTS.md`, because Claude Code reads no global `AGENTS.md`.
-- `~/.claude/skills` points to `~/.agents/skills`, so Claude Code and Codex read the same skills without copies.
+## Claude accounts
+
+Every Claude config directory gets the same setup: `~/.claude` and each `~/.claude-*` directory that holds a `.claude.json`, such as one per account set through `CLAUDE_CONFIG_DIR`. `install.sh` links the hooks, scripts, themes, output styles, and statusline into each one. At every session start, `scripts/sync-account.sh` keeps two things current in the account it runs in:
+
+- `skills/` is a real directory with one link per skill in `~/.agents/skills`. A skill added to the repo shows up in every account, and a removed one disappears. Skills that claude.ai syncs stay in that account's `skills/synced`, outside the repo and out of Codex's sight.
+- `settings.json` links to `home/claude/settings.json`. When the account has a `settings.conta.json`, it is generated instead: the base merged with that file, which wins on conflicts.
+
+What one account alone should have stays in its directory, never in the repo:
+
+- MCP servers: add them with `claude mcp add -s user` while `CLAUDE_CONFIG_DIR` points to that account. They land in its `.claude.json`.
+- Settings: `settings.conta.json`. A change made through `/config` or `/model` in a generated `settings.json` lasts until the next session.
+- Instructions: `CLAUDE.md` in the account directory.
+- Skills: a real directory inside its `skills/`. It wins over a repo skill with the same name. To turn a repo skill off, set it to `"off"` under `skillOverrides` in `settings.conta.json`.
 
 ## Highlights
 

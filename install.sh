@@ -9,12 +9,6 @@ links=(
   agents/AGENTS.md
   agents/skills
   agents/maps
-  claude/settings.json
-  claude/statusline-command.sh
-  claude/hooks
-  claude/scripts
-  claude/themes
-  claude/output-styles
   codex/hooks.json
   codex/hooks
   pi/agent/extensions/agent
@@ -41,9 +35,29 @@ for path in "${links[@]}"; do
   link "$repo/home/$path" "$target_home/.$path"
 done
 
+claude_links=(
+  statusline-command.sh
+  hooks
+  scripts
+  themes
+  output-styles
+)
+
+accounts=("$target_home/.claude")
+for dir in "$target_home"/.claude-*/; do
+  [ -f "$dir.claude.json" ] && accounts+=("${dir%/}")
+done
+
+for account in "${accounts[@]}"; do
+  for path in "${claude_links[@]}"; do
+    link "$repo/home/claude/$path" "$account/$path"
+  done
+  CREW_HOME="$target_home" "$repo/home/claude/scripts/sync-account.sh" "$account"
+  printf 'sync    %s\n' "$account"
+done
+
 link "$repo/home/agents/AGENTS.md" "$target_home/.claude/CLAUDE.md"
 link "$repo/home/agents/AGENTS.md" "$target_home/.codex/AGENTS.md"
-link "$target_home/.agents/skills" "$target_home/.claude/skills"
 
 pi_extension="$repo/home/pi/agent/extensions/agent"
 if command -v bun >/dev/null && [ ! -d "$pi_extension/node_modules" ]; then
