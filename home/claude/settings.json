@@ -162,7 +162,6 @@
     "command": "~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "context7@claude-plugins-official": true,
     "code-simplifier@claude-plugins-official": true
   },
   "outputStyle": "Human",
