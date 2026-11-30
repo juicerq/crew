@@ -1,9 +1,9 @@
 ---
 name: full-yolo
-description: The user says "full-yolo" to hand off a task through to a merged PR.
+description: The user says "full-yolo", or asks to merge yolo in any wording such as "mergeia yolo", "mergear yolo" or "pode mergear yolo", to hand off a task through to a merged PR.
 ---
 
-Take the user's task from its current state to a merged PR. Only an explicit "full-yolo" request grants the merge; any other handoff uses [full-takecare](../full-takecare/SKILL.md), which leaves the merge to the user. Installing or discussing the skill does not invoke it.
+Take the user's task from its current state to a merged PR. Only an explicit "full-yolo" or merge-yolo request ("mergeia yolo", "mergear yolo") grants the merge; any other handoff uses [full-takecare](../full-takecare/SKILL.md), which leaves the merge to the user. Installing or discussing the skill does not invoke it.
 
 Follow [full-takecare](../full-takecare/SKILL.md) from the start through its readiness check, with the changes below. Its rules for scope, verification, Sol review, publication, review threads, watching, and questions still apply.
 

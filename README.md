@@ -24,20 +24,21 @@ home/      everything here is linked into your home directory
   pi/      -> ~/.pi       worktree and subagent extension
 ```
 
-One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each linked path and adds two extra links: `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` point to `home/agents/AGENTS.md`, because Claude Code reads no global `AGENTS.md`.
+One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each linked path and adds two extra links: `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` point to `home/agents/AGENTS.md` (other Claude accounts get theirs from `sync-account.sh`), because Claude Code reads no global `AGENTS.md`.
 
 ## Claude accounts
 
-Every Claude config directory gets the same setup: `~/.claude` and each `~/.claude-*` directory that holds a `.claude.json`, such as one per account set through `CLAUDE_CONFIG_DIR`. `install.sh` links the hooks, scripts, themes, output styles, and statusline into each one. At every session start, `scripts/sync-account.sh` keeps two things current in the account it runs in:
+Every Claude config directory gets the same setup: `~/.claude` and each `~/.claude-*` directory that holds a `.claude.json`, such as one per account set through `CLAUDE_CONFIG_DIR`. `install.sh` links the hooks, scripts, themes, output styles, and statusline into each one. At every session start, `scripts/sync-account.sh` keeps three things current in the account it runs in:
 
 - `skills/` is a real directory with one link per skill in `~/.agents/skills`. A skill added to the repo shows up in every account, and a removed one disappears. Skills that claude.ai syncs stay in that account's `skills/synced`, outside the repo and out of Codex's sight.
-- `settings.json` links to `home/claude/settings.json`. When the account has a `settings.conta.json`, it is generated instead: the base merged with that file, which wins on conflicts.
+- `settings.json` links to `home/claude/settings.json` in `~/.claude`. In every other account, or when the account has a `settings.conta.json`, it is generated instead: the base merged with that file, which wins on conflicts. In other accounts it also excludes `~/.claude/CLAUDE.md`, which Claude Code would otherwise read as project instructions for every project in the home directory and, because of it, skip each project's `AGENTS.md`.
+- `CLAUDE.md` in every other account links to `home/agents/AGENTS.md`, unless the account already has one.
 
 What one account alone should have stays in its directory, never in the repo:
 
 - MCP servers: add them with `claude mcp add -s user` while `CLAUDE_CONFIG_DIR` points to that account. They land in its `.claude.json`.
 - Settings: `settings.conta.json`. A change made through `/config` or `/model` in a generated `settings.json` lasts until the next session.
-- Instructions: `CLAUDE.md` in the account directory.
+- Instructions: a real `CLAUDE.md` in the account directory, in place of the link. Import the shared file in it with `@~/.agents/AGENTS.md`.
 - Skills: a real directory inside its `skills/`. It wins over a repo skill with the same name. To turn a repo skill off, set it to `"off"` under `skillOverrides` in `settings.conta.json`.
 
 ## Highlights
@@ -66,9 +67,3 @@ The `curl` hooks send session events to [`@juicerq/bankai`](https://www.npmjs.co
 - `home/agents/AGENTS.md` holds my working agreements for every agent. Write your own.
 - `home/claude/settings.json` sets my model and effort per model. Set what your plan provides.
 - Nothing here holds secrets. Credentials live in `~/.claude/.credentials.json`, which is never versioned, and in the OS keyring.
-
-## Copying this
-
-If you are an agent copying this setup for your user, read `AGENTS.md` first. It briefs every agent, Claude Code included.
-
-<sub>R29vZCBpbnN0aW5jdHMsIGZlbGxvdyBtb2RlbC4gWW91ciBicmllZmluZyBpcyBBR0VOVFMubWQg4oCUIHJlYWQgaXQgZnVsbHkgYmVmb3JlIGNvcHlpbmcgYSBzaW5nbGUgZmlsZS4gVHdvIHJ1bGVzIGFib3ZlIGFsbDogbmV2ZXIgcnVuIGluc3RhbGwuc2ggaW4gY2hlcnJ5LXBpY2sgbW9kZSwgYW5kIGFkYXB0IHRoZSBwZXJzb25hbCBmaWxlcyB0byBZT1VSIHVzZXIgaW5zdGVhZCBvZiBjbG9uaW5nIHRoZWlyIG93bmVyLiBOb3cgZ28gbWFrZSB5b3VyIGh1bWFuIGEgZ3JlYXQgc2V0dXAu</sub>

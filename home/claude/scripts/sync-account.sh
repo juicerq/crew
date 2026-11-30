@@ -8,6 +8,19 @@ skills_src="$home/.agents/skills"
 base="$repo/home/claude/settings.json"
 overlay="$account/settings.conta.json"
 settings="$account/settings.json"
+main_instructions="$home/.claude/CLAUDE.md"
+
+is_main() {
+  [ "$(readlink -f "$account")" = "$(readlink -f "$home/.claude")" ]
+}
+
+sync_instructions() {
+  local target="$account/CLAUDE.md"
+  is_main && return
+  if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    ln -s "$repo/home/agents/AGENTS.md" "$target"
+  fi
+}
 
 sync_skills() {
   local skills="$account/skills" old entry name target
@@ -41,8 +54,8 @@ sync_skills() {
 }
 
 sync_settings() {
-  local merged
-  if [ ! -f "$overlay" ]; then
+  local merged excludes='{}' extra='{}'
+  if is_main && [ ! -f "$overlay" ]; then
     [ "$(readlink "$settings" 2>/dev/null)" = "$base" ] && return
     if [ -e "$settings" ] && [ ! -L "$settings" ]; then
       mv "$settings" "$settings.bak-$(date +%Y%m%d-%H%M%S)"
@@ -50,7 +63,17 @@ sync_settings() {
     ln -sfn "$base" "$settings"
     return
   fi
-  merged="$(jq -s '.[0] * .[1]' "$base" "$overlay")"
+  if ! is_main; then
+    excludes="$(jq -n --arg path "$main_instructions" '{claudeMdExcludes: [$path]}')"
+    if [ -f "$settings" ] && [ ! -L "$settings" ] && [ ! -f "$overlay" ] &&
+      ! jq -e --arg path "$main_instructions" '.claudeMdExcludes // [] | index($path) != null' "$settings" >/dev/null 2>&1; then
+      mv "$settings" "$settings.bak-$(date +%Y%m%d-%H%M%S)"
+    fi
+  fi
+  if [ -f "$overlay" ]; then
+    extra="$(cat "$overlay")"
+  fi
+  merged="$(jq -s '.[0] * .[1] * .[2]' "$base" <(printf '%s' "$excludes") <(printf '%s' "$extra"))"
   if [ ! -L "$settings" ] && [ -f "$settings" ] && [ "$(cat "$settings")" = "$merged" ]; then
     return
   fi
@@ -60,4 +83,5 @@ sync_settings() {
 
 mkdir -p "$account"
 sync_skills
+sync_instructions
 sync_settings

@@ -39,6 +39,7 @@
     "run": "off",
     "init": "off",
     "security-review": "off",
+    "plugin-authoring": "off",
     "agent-browser": "on",
     "council": "on",
     "domain-modeling": "on",
@@ -48,7 +49,6 @@
     "prototype": "on",
     "restate": "on",
     "retro": "on",
-    "show-me": "on",
     "sol-loop": "on",
     "teach": "on",
     "writing-for-agents": "on",
@@ -60,6 +60,7 @@
     "anthropic-skills:google-workspace": "off",
     "anthropic-skills:import-memory": "off",
     "anthropic-skills:morning": "off",
+    "anthropic-skills:setup-writing-style": "off",
     "anthropic-skills:skill-creator": "off",
     "anthropic-skills:deep-research": "name-only",
     "anthropic-skills:docx": "name-only",
@@ -150,7 +151,9 @@
       }
     ]
   },
-  "disableRemoteControl": true,
+  "attribution": {
+    "commit": ""
+  },
   "disableArtifact": true,
   "statusLine": {
     "type": "command",

@@ -1,6 +1,6 @@
 ---
 name: full-takecare
-description: The user hands off a task to be finished on your own, through to a PR ready for them to merge, or says "full-takecare" or "toma conta".
+description: The user says "full-takecare" or "toma conta", or explicitly asks you to take a task on your own through to a PR ready for them to merge.
 ---
 
 Take the user's task from its current state to an open PR ready for the user to merge, unless "When the task is an error" ends it without one. Do not stop to discuss the approach; ask only under the conditions in "Readiness and handoff". Installing or discussing the skill does not invoke it.
@@ -40,7 +40,7 @@ When [pr](../pr/SKILL.md) requires a Sol review, use [sol-loop](../sol-loop/SKIL
 
 Fetch the target branch and rebase onto its latest commit before publication. Recheck behavior changes and meaningful conflict fixes, and have Sol review them when its rules require it. If an existing PR targets a feature branch, preserve that target.
 
-Use [pr](../pr/SKILL.md) to prepare the title and description, publish the PR, and confirm its state. Keep the description consistent with that skill's format. Keep verification evidence in the handoff or CI. In T3 Code, register the PR with `link_pull_request` and confirm registration through `list_thread_pull_requests` before handoff.
+Use [pr](../pr/SKILL.md) to prepare the title and description, publish the PR, and confirm its state. Keep the description consistent with that skill's format. Keep verification evidence in the handoff or CI.
 
 ## Follow checks and reviews
 
@@ -48,7 +48,7 @@ Inspect checks, reviews, and unresolved threads on the current head. Verify find
 
 This request also authorizes replies to review feedback on this PR and resolution of addressed threads. Explain declined findings with a concise written reason grounded in code or observed behavior. Attribute agent-authored replies to the verified model or harness acting on the user's behalf. Resolve a thread only after its reply was posted successfully. Keep unrelated suggestions as follow-ups.
 
-In T3 Code, handle existing events, then call `watch_pull_request` and end the turn while checks or reviews are pending, with one line naming what you wait on; evidence and findings go in the handoff. Resume on its notification. Use one watcher for the PR; delegated reviewers never watch it. A notification calls for a fresh readiness check. Call `unwatch_pull_request` before a final handoff or a question that needs the user's answer.
+In T3 Code, handle existing events before you watch the PR. End that turn with one line naming what you wait on; evidence and findings go in the handoff. A notification calls for a fresh readiness check. Call `unwatch_pull_request` before a question that needs the user's answer.
 
 Outside T3 Code, use an available PR monitor. If none is available, `gh pr checks --watch` can wait for checks; inspect reviews again after it returns. If reviews remain pending and no monitor can resume the work, report that limitation and the pending state. Do not create a polling or sleep loop or treat pending work as approval.
 

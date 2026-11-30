@@ -49,13 +49,15 @@ Use **How it works:** or **Como funciona:** only when the view leaves the reason
 
 Use screenshots for static results and video for sequence, movement, or waiting. Use both only when each explains a separate point; omit them when there is no relevant visible result.
 
-For web interfaces, capture each screenshot at two viewports by default: mobile at 390×844 and desktop at 1366×768. Drop a viewport when the change does not appear there or looks the same as in the other. Add one, such as 768×1024 or 1920×1080, when the layout changes at a breakpoint between them in a way that shows the change. Keep each before/after pair at the same viewport, and name the viewport in its caption.
+For web interfaces, always capture each screenshot at three viewports: mobile at 390×844, laptop at 1366×768, and desktop at 1920×1080. Add another, such as 768×1024, when the layout changes at a breakpoint between them in a way that shows the change. Keep each before/after pair at the same viewport, and name the viewport in its caption.
 
 Reuse captures of the final revision made earlier in the task. If captures are missing, use [agent-browser](../agent-browser/SKILL.md), which prefers product-native tools, against the changed checkout. Capture the relevant action and outcome, adding before/after views when they clarify the result. Inspect screenshots, play videos, and inspect converted files before attaching them.
 
 Keep captures outside version control. Prefer short H.264 MP4 clips below 10 MB unless the repository's upload limit is confirmed.
 
 ### Attach to GitHub
+
+In T3 Code, create and edit the PR with its pull request tools, which take no attachments; use `gh pr edit --attach` only to upload the media afterward.
 
 Check `gh pr create --help` or `gh pr edit --help` for `--attach`. When supported:
 
@@ -72,7 +74,5 @@ Reference: [GitHub CLI attachments](https://docs.github.com/en/github-cli/github
 ## Publish and confirm
 
 Prepare the title and description before publication. Commit, push, and create the PR only within the user's authorization; otherwise leave a local draft. Check for an existing PR before creation or retrying an uncertain operation.
-
-In T3 Code, call `link_pull_request` immediately after starting work on an existing PR or creating one. Before handoff, call `list_thread_pull_requests` and register any missing PR from this work. Report a registration failure as a limitation.
 
 Confirm the resulting PR, current description, and attachments. Return its URL, or the draft path, with anything that affects merging. Write that handoff in the user's language, whatever language the PR body uses. The description must explain the final behavior once, and the evidence it includes must be accessible. Before marking the PR ready or handing it off, review the final diff with [sol-loop](../sol-loop/SKILL.md) whenever it changes behavior: code, schemas, queries, tests, or configuration read at runtime. Skip the review only when the diff changes nothing but copy, comments, docs, formatting, or presentation, and say in the handoff that it was skipped and why. A presentation diff touches only styles, class names, and static markup; it changes no handler, state, condition, query, or data shown. A small diff or a simple fix is not a reason to skip. When the diff changes after Sol approved it, follow that skill's rules for changes after approval.

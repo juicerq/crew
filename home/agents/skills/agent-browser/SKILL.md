@@ -5,7 +5,7 @@ description: Use before the first browser action of a task to drive T3's preview
 
 Drive the browser through T3's preview tools. Switch to `agent-browser` on PATH only when the session has no preview tools, the user asks for the CLI, a login must read its password from the keyring, or the preview still reports no automation host after the recovery below. Name that reason in your report. A failed step or a tab logged in as someone else is not a reason to switch: correct the step, or open a tab with another profile. Read the host's current tool capabilities rather than assuming that a closed tab means automation is unavailable.
 
-Start desktop verification and capture at 1920×1080. Choose another viewport when the behavior requires it, and set it before recording. Keep one size throughout a clip; use separate clips to compare widths.
+Start desktop verification and capture at 1920×1080. For a capture that will go in a PR, use the viewports in [pr's media procedure](../pr/SKILL.md#media) from the start. Choose another viewport when the behavior requires it, and set it before recording. Keep one size throughout a clip; use separate clips to compare widths.
 
 ## Work in T3's shared browser
 

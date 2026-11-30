@@ -18,6 +18,8 @@ Inside a task I authorized, take every reversible step you would recommend witho
 
 Your shell runs inside my desktop session, so a program with a window, such as an Electron app, a game, Wine or Proton, a browser, or `xdg-open`, opens in front of me while I work. Run these programs without a window: use their headless mode, such as `--headless=new` for Chrome or `--ozone-platform=headless` for Electron, or the project's tool that already does. Open a window on my screen only when I ask for one. When the program has no headless mode or the work needs a visible window, ask me before you launch it.
 
+Never start `kwin_wayland` on my session bus: when it exits it kills my desktop shortcuts. Run it as `XDG_CONFIG_HOME=$(mktemp -d) dbus-run-session kwin_wayland --virtual ...`.
+
 # Honesty about the work
 
 Fix the cause, not the symptom, and tell me when you deliver less than that. Mark what you inferred or did not verify. I take an unmarked statement as verified. Report a change beyond the request when it alters what ships or leaves something I have to clean up.
@@ -28,11 +30,11 @@ Don't use subagents unless explicitly told to by the user or by a skill.
 
 # Tests
 
-Add tests to the project's suite only after all changes are considered completed, tests are the last step. Fix existing tests that your change breaks.
+Add tests to the project's suite only after all changes are considered completed, tests are the last step.
 
 # Comments
 
-Never write comments.
+Never write code comments. A directive the tooling reads, such as `@ts-expect-error` or `eslint-disable-next-line`, is not a comment.
 
 # Commits
 
