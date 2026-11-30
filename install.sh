@@ -8,7 +8,6 @@ backup="$target_home/.crew-backup-$(date +%Y%m%d-%H%M%S)"
 links=(
   agents/AGENTS.md
   agents/skills
-  agents/maps
   codex/hooks.json
   codex/hooks
   pi/agent/extensions/agent

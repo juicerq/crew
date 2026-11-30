@@ -18,7 +18,7 @@ The installer is idempotent. Before it links a path, it moves anything already t
 
 ```
 home/      everything here is linked into your home directory
-  agents/  -> ~/.agents   global AGENTS.md, skills, maps
+  agents/  -> ~/.agents   global AGENTS.md, skills
   claude/  -> ~/.claude   settings, hooks, themes, output styles, statusline
   codex/   -> ~/.codex    hooks
   pi/      -> ~/.pi       worktree and subagent extension
