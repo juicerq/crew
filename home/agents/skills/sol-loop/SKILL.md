@@ -24,6 +24,13 @@ report stay in the user's language.
 
 - Default: 3 rounds total. Round 1 is full and finds everything it can.
   Later rounds check only changed code and open findings.
+- Visual change: 1 round total. The whole diff changes only what the screen
+  shows: layout, styles, markup, text, drawing, shaders, or animation, plus
+  their tests. It changes no data read or written, request, permission, saved
+  or simulated state, or result of a user action. Any diff outside this, even
+  in part, gets the default. If a finding shows or a fix makes the change more
+  than visual, the default applies from there. Check every fix on the running
+  screen, then finish under step 5.
 - Extend to 5 only for security, permissions, auth, data loss, or
   state/concurrency, while a correctness blocker or should stays open with
   evidence. Or when the user asks.
@@ -220,8 +227,8 @@ Check each `S` suspicion yourself. Record one you disprove as `disagree:` with
 the evidence. Put one you confirm or cannot settle in the next correctness
 brief for that reviewer to judge; fix a confirmed one first.
 
-After round 2, settle every open quality finding yourself, before the next
-correctness round, so that round covers the fixes. Fix the ones you agree
+After quality's last round, settle every open quality finding yourself, before
+any next correctness round, so that round covers the fixes. Fix the ones you agree
 with and decline the rest with evidence. They need no reviewer's agreement.
 
 A design finding the author accepts can replace part of the change. Make
@@ -301,4 +308,5 @@ change the approval does not cover.
 
 Report: rounds, model, what each reviewer changed, diff size before/after,
 fixed, `fixed, not re-reviewed`, declined, and follow-up findings with reasons,
-usage if exposed (else say not), pushed or not.
+usage if exposed (else say not), pushed or not. Say when the change was treated
+as visual and why.
