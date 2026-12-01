@@ -9,8 +9,9 @@ This is a T3 Code workflow for making your code changes more correct before
 (or sometimes after) filing a pull request. Use OpenAI's GPT Sol to review
 your code in a loop. Rounds 1 and 2 run two Sol reviewers in parallel: the
 correctness reviewer looks for bugs, regressions, and a design that invites
-them, and the quality reviewer judges conventions, overengineering, and cost
-that grows with volume. From round 3 on only correctness runs, and only
+them, and the quality reviewer holds the code to the repo's code conventions
+and to an exceptional standard of simplicity, elegance, ease of change, and
+robustness. From round 3 on only correctness runs, and only
 correctness gives the approval. You decide every quality finding.
 
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
@@ -97,10 +98,12 @@ commits go only in the final report. Timeout, error, or no reply is not
 approval. When a reviewer fails, cancel it, verify it stopped, and restart
 only that reviewer with the ledger.
 
-Round 1 briefs (T3 children get no history). Resolve
-the repo's code conventions to an absolute path for the quality brief:
-`.agents/skills/code-practices/SKILL.md`, or the root `CODE_STANDARDS.md`
-when that skill does not exist. Both briefs start with the same header:
+Round 1 briefs (T3 children get no history). Resolve the repo's code
+conventions to absolute paths for the quality brief. Look for a root
+`CODE_STANDARDS.md` in any letter case and for project skills that state code
+conventions, such as `code-practices`, in `.agents/skills/` and
+`.claude/skills/`. Send every one that exists, and `none` when there is none.
+Both briefs start with the same header:
 
 ```
 Review only. Do not edit, commit, push, comment on PRs, or start subagents.
@@ -119,7 +122,7 @@ Before the line-level review, question the design against the intent: is there a
 approach that changes less or removes code, a mechanism the library or repo already
 provides, logic placed in the wrong layer, or a state or ownership model that invites
 bugs? Name the alternative and where it lives.
-A separate reviewer judges conventions and overengineering. Skip style unless it
+A separate reviewer judges conventions, simplicity, and how the code is written. Skip style unless it
 hides a bug. Other paths, rare cases, small perf, extra compat: nits.
 blocker = intended case wrong. should = real bug callers will hit, in intent, or a
 design whose alternative exists and the current one fails or costs more in a case
@@ -137,43 +140,63 @@ Judge how the code is written, not whether it works. A separate reviewer owns
 bugs, races, user-facing text, accessibility, and whether tests catch failures.
 When you suspect one, list it under Suspected in one line and move on: do not
 reproduce it, rate it, or report it as a Q finding.
-Read and apply <abs path to the repo's code conventions>, when it exists, and the repo's AGENTS.md.
+Conventions: <abs paths, or none>. Read them in full, with the files they point to
+for the code in the change, and the repo's AGENTS.md. They are the base of this
+review: check every rule that applies against each changed file and quote the rule
+each violation breaks. Where they conflict with a check below, they win.
+The bar is exceptional, not acceptable. Code that works is still a finding when it
+is more complex, harder to change, or more fragile than the intent requires.
 Go through every changed file and apply each check below to it. Report every
 finding, not only the main ones: later rounds do not reopen code that did not
 change, so what you miss now stays.
-Search the repo for helpers, types, or modules the change reimplements.
-Flag code, tests, or guards the intent does not need, such as an abstraction
-with one use or an option no caller passes. Flag leftovers: unused exports, names a rename left
-behind, debug logs, commented-out code. Flag where the same behavior fits in
-fewer files or lines, and where the change departs from the naming and idiom
-of surrounding code. When nearby code works around something the library does
-natively, flag the native API; copying nearby code is not a reason.
-For each new function, branch, and check, state what is already guaranteed at
-that point. Flag code that handles a case those guarantees rule out, and a
-rule checked in more than one place.
-Flag cost that grows with volume: a query or request inside a loop, serial
+Simplicity: flag overengineering, meaning code, tests, or guards the intent does not
+need, such as an abstraction with one use or an option no caller passes. Name what
+can go and the simpler form that keeps the intent. Search the repo for helpers,
+types, or modules the change reimplements. When nearby code works around something
+the library does natively, flag the native API; copying nearby code is not a reason.
+Flag where the same behavior fits in fewer files or lines without hiding a step.
+Elegance: flag names that do not say what the thing is, flow the reader must trace
+back and forth, special cases a better data shape would remove, and departures from
+the naming and idiom of surrounding code. Flag leftovers: unused exports, names a
+rename left behind, debug logs, commented-out code.
+Ease of change: name a change of a kind the repo's history or the intent shows, and
+flag what makes it harder than it should be. Do not ask for options or layers for a
+change nobody has made. Look for: one rule kept in more than one place, knowledge of a
+module leaking into its callers, or unrelated jobs in one function.
+Robustness: for each new function, branch, and check, state what is already
+guaranteed at that point. Flag code that handles a case those guarantees rule out.
+Flag a structure that stays correct only by luck or discipline: types that allow
+invalid states, calls that must happen in an order nothing enforces, errors
+swallowed or replaced by a silent default. An input that fails today is a bug: put
+it under Suspected. Robust does not mean more guards; prefer the shape that rules
+the case out.
+Cost: flag cost that grows with volume: a query or request inside a loop, serial
 awaits on independent work, the same fetch twice, loading everything to filter
 in memory, quadratic work on a growing list. Smaller costs are nits.
 Skip formatting the linter owns.
-should = breaks a rule in those files, adds code the intent does not need, or
-adds cost that grows with volume on a path that sees real volume. nit = rest,
-including preference.
+should = breaks a rule in the conventions or AGENTS.md, has a simpler form you name
+that keeps the intent, makes a change you name harder, stays correct only by luck
+or discipline in a case you show, or adds cost that grows with volume on a path that
+sees real volume. nit = rest, including preference.
 Report problems, not fixes. The author decides what to change.
 Reply:
-Q1 [should|nit] <file>:<line> <problem>. Evidence: <what already exists, what is guaranteed, or what it costs> (stable ids)
+Q1 [should|nit] <file>:<line> <problem>. Evidence: <rule broken, what already exists, the simpler form, what is guaranteed, or what it costs> (stable ids)
 Suspected: S1 <file>:<line> <what may go wrong> (stable ids), or none
 Checked: <every changed file>
+Conventions read: <every file, or none>
 ```
 
 ## 3. Answer findings
 
 Check each finding and severity yourself. Another path, rare case, or
 small cost is a nit, whatever label it came with. Check that `Checked:`
-lists every changed file; ask the quality reviewer again for any it skipped.
+lists every changed file and `Conventions read:` lists every path you sent; ask
+the quality reviewer again for any it skipped.
 
-- Agree: smallest fix. Prefer delete or narrow over new lock, cache,
-  helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix only if intent needs it. Code this change adds
+- Agree: smallest fix, measured by the code that remains, not by the lines you
+  edit: accept a rewrite that leaves the change simpler. Prefer delete or
+  narrow over new lock, cache, helper, or option. Fix the case that happened.
+  Add one focused test that fails without the fix only if intent needs it. Code this change adds
   or moves that breaks a repo convention is in scope, whatever label or round
   it came with.
 - Disagree: say why, with evidence (file:line, test, output).
