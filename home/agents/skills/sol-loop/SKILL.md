@@ -7,10 +7,11 @@ description: Review completed code changes or a pull request with Sol in a bound
 
 This is a T3 Code workflow for making your code changes more correct before
 (or sometimes after) filing a pull request. Use OpenAI's GPT Sol to review
-your code in a loop. Each round runs two Sol reviewers in parallel: the
+your code in a loop. Rounds 1 and 2 run two Sol reviewers in parallel: the
 correctness reviewer looks for bugs, regressions, and a design that invites
 them, and the quality reviewer judges conventions, overengineering, and cost
-that grows with volume.
+that grows with volume. From round 3 on only correctness runs, and only
+correctness gives the approval. You decide every quality finding.
 
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
 of scope creep and don't be scared to push back.
@@ -23,20 +24,23 @@ report stay in the user's language.
 - Default: 3 rounds total. Round 1 is full and finds everything it can.
   Later rounds check only changed code and open findings.
 - Extend to 5 only for security, permissions, auth, data loss, or
-  state/concurrency, while a blocker or should stays open with evidence. Or when
-  the user asks.
+  state/concurrency, while a correctness blocker or should stays open with
+  evidence. Or when the user asks.
+- The budget limits reviews, not fixes. Judge each finding as if a round
+  remained, and make the fix you would have made in round 1. No round left,
+  a fix that would go unreviewed, or another thread about to touch the same
+  code is no reason to decline it, defer it, or hand it to the user. Leave a
+  fix out for this only when you cannot verify it in this session.
 - Stop early if a round returns only nits or follow-ups. Declined nits,
   follow-ups, and comment, doc, or format-only fixes need no new round.
 - A fix confined to test files needs no new round once the changed test
   fails without the production change and passes with it. Record it as
-  `fixed, not re-reviewed`. A reviewer whose only open findings were fixed
-  this way counts as approving.
+  `fixed, not re-reviewed`. A correctness reviewer whose only open findings
+  were fixed this way counts as approving.
 - All loops on one PR share 6 rounds, and a loop after approval (step 5)
-  gets at most 2 of them. At 6, stop reviewing and tell the user the count
-  and which change no approval covers. More rounds need the user's
-  go-ahead.
-- Two reviewers per round, correctness and quality. Neither may start
-  subagents or more reviewers.
+  gets at most 2 of them. At 6, stop reviewing and finish under step 5. Run
+  more rounds only when the user asks on their own; do not request them.
+- Neither reviewer may start subagents or more reviewers.
 - Keep one ledger for both: id, reviewer, severity, outcome, usage if
   returned. Never guess it.
 
@@ -63,7 +67,7 @@ missing or pre-failing checks in the brief.
 
 Call `orchestrator_capabilities`. Select GPT-6.2 Sol (`gpt-6.2-sol`) unless
 the user named another version, and use the same model for both reviewers.
-Each round, start both reviewers with `delegate_task`
+Each round, start its reviewers with `delegate_task`
 (`role: "review"`, `mode: "async"`), one call per reviewer. On every call,
 including retries and later rounds, explicitly set `target.options` to:
 
@@ -85,12 +89,12 @@ tell the user Sol was unavailable and why. If Opus is unavailable too, report
 the blocker. Do not use any other model or silently change the effort or
 service tier.
 
-Do not edit scoped files while review runs. Wait for both notices. Do not
-poll or start reviewers beyond the two. Each turn you end to wait is a
+Do not edit scoped files while review runs. Wait for the notice of every
+reviewer in the round. Do not poll or start other reviewers. Each turn you end to wait is a
 message the user skips: write one line with the round, a few words on what
 you fixed, and the reviewers you wait on. Findings, fixes, checks, and
 commits go only in the final report. Timeout, error, or no reply is not
-approval. When one reviewer fails, cancel it, verify it stopped, and restart
+approval. When a reviewer fails, cancel it, verify it stopped, and restart
 only that reviewer with the ledger.
 
 Round 1 briefs (T3 children get no history). Resolve
@@ -108,7 +112,9 @@ See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Correctness brief, after the header:
 
 ```
-Read surrounding code. Find bugs, regressions, broken callers, mismatch with intent.
+Read surrounding code. Find bugs, regressions, broken callers, mismatch with intent,
+user-facing text that contradicts the behavior, accessibility failures, and tests
+that pass when the behavior they cover breaks.
 Before the line-level review, question the design against the intent: is there an
 approach that changes less or removes code, a mechanism the library or repo already
 provides, logic placed in the wrong layer, or a state or ownership model that invites
@@ -127,8 +133,10 @@ C1 [blocker|should|nit] <file>:<line> <problem>. Evidence: <input or path that f
 Quality brief, after the header:
 
 ```
-Judge how the code is written. A separate reviewer hunts bugs; name one you
-notice in a single line and move on.
+Judge how the code is written, not whether it works. A separate reviewer owns
+bugs, races, user-facing text, accessibility, and whether tests catch failures.
+When you suspect one, list it under Suspected in one line and move on: do not
+reproduce it, rate it, or report it as a Q finding.
 Read and apply <abs path to the repo's code conventions>, when it exists, and the repo's AGENTS.md.
 Go through every changed file and apply each check below to it. Report every
 finding, not only the main ones: later rounds do not reopen code that did not
@@ -152,8 +160,8 @@ adds cost that grows with volume on a path that sees real volume. nit = rest,
 including preference.
 Report problems, not fixes. The author decides what to change.
 Reply:
-VERDICT: APPROVE or CHANGES
 Q1 [should|nit] <file>:<line> <problem>. Evidence: <what already exists, what is guaranteed, or what it costs> (stable ids)
+Suspected: S1 <file>:<line> <what may go wrong> (stable ids), or none
 Checked: <every changed file>
 ```
 
@@ -165,12 +173,23 @@ lists every changed file; ask the quality reviewer again for any it skipped.
 
 - Agree: smallest fix. Prefer delete or narrow over new lock, cache,
   helper, or option. Fix the case that happened. Add one focused test
-  that fails without the fix only if intent needs it.
+  that fails without the fix only if intent needs it. Code this change adds
+  or moves that breaks a repo convention is in scope, whatever label or round
+  it came with.
 - Disagree: say why, with evidence (file:line, test, output).
 - Out of scope or nit: decline in one line. List as follow-up.
 - Follow-up from a later round: fix it now when the fix is comment, doc,
-  format, rename, or deletion only; otherwise list it. Either way it opens
-  no round.
+  format, rename, or deletion only, or when it is the convention case above;
+  otherwise list it. The label opens no round; a fix that changes behavior
+  code follows step 4.
+
+Check each `S` suspicion yourself. Record one you disprove as `disagree:` with
+the evidence. Put one you confirm or cannot settle in the next correctness
+brief for that reviewer to judge; fix a confirmed one first.
+
+After round 2, settle every open quality finding yourself, before the next
+correctness round, so that round covers the fixes. Fix the ones you agree
+with and decline the rest with evidence. They need no reviewer's agreement.
 
 A design finding the author accepts can replace part of the change. Make
 that rewrite before the line-level fixes it would discard.
@@ -184,19 +203,20 @@ review grew the diff, cut first. Do not agree just to end the loop.
 
 ## 4. Next round
 
-Start one only if budget remains and a blocker or should is open, behavior code
-changed, or approval does not cover the current behavior diff. A test-only fix
-recorded under Budget is none of these. Run both
-reviewers, even one with no open ids, because a fix for one reviewer's finding
-can create a finding for the other. Use a fresh `delegate_task` for each. Send each its round 1 brief,
-the whole ledger (`fixed:` / `disagree:` / `declined:` / `follow-up:` + evidence), the same
-base diff, and the change since last round.
+Start one only if budget remains and a correctness blocker or should is open,
+a suspicion is unsettled, behavior code changed, or approval does not cover
+the current behavior diff. A test-only fix recorded under Budget is none of
+these. Round 2 runs both reviewers, even one with no open ids, because a fix
+for one reviewer's finding can create a finding for the other. Round 3 and
+later run only correctness. Use a fresh `delegate_task` for each. Send each its
+round 1 brief, the whole ledger (`fixed:` / `disagree:` / `declined:` /
+`follow-up:` + evidence), the same base diff, and the change since last round.
 
-Tell correctness: its open ids and changed code only, with no design
-questions on code that did not change. Tell quality: read the whole base
-diff for context, but raise new findings only on code changed since last
-round and on leftovers a fix created, such as a wrapper or check no longer
-needed. A new finding on unchanged code is labeled `follow-up` unless it is
+Tell correctness: its open ids, the suspicions sent to it, and changed code
+only, with no design questions on code that did not change. Tell quality, in
+round 2: read the whole base diff for context, but raise new findings only on
+code changed since last round and on leftovers a fix created, such as a wrapper
+or check no longer needed. A new finding on unchanged code is labeled `follow-up` unless it is
 a bug. Do not re-raise declined ids. Each marks its old ids `resolved` or
 `still open: <reason>`.
 
@@ -206,31 +226,46 @@ verify it." Never ask a reviewer to confirm its approval.
 
 ## 5. Stop and ship
 
-Agreed: both reviewers APPROVE the current behavior diff, no blocker or
-should is open, and you have no concern of your own. Stuck: an item stays
-disputed after two replies, or budget ends. Show both sides in 2-3 lines
-each. The user decides. Budget end is not approval.
+End in one of three ways:
 
-Do not push during the loop. Push after agreement only if the user asked
-to push, ship, or update the PR. If you push to a PR, add above the model
-blurb:
+- Agreed: correctness APPROVES the current behavior diff, every quality
+  finding and suspicion is settled, and you have no concern of your own.
+- Closed without approval: the budget ended, every correctness blocker and
+  should is fixed, the rest is fixed or declined with evidence, every suspicion
+  is settled, and you have no concern of your own. Verify each fix no round
+  covers: the covering checks pass, and you observed the reported case fixed,
+  or the same behavior before and after when the fix only restructures code.
+  Record it as `fixed, not re-reviewed` and finish the task without asking the
+  user.
+- Stuck: the budget ended with a correctness blocker or should you could not
+  fix, verify, or get the reviewer to drop, or with a suspicion you could not
+  settle; such an item stays disputed after two replies; or you have a concern
+  of your own you cannot resolve. Show both sides in 2-3 lines each. The user
+  decides.
+
+Budget end is not approval.
+
+Do not push during the loop. Push after Agreed or Closed without approval only
+if the user asked to push, ship, or update the PR. If you push to a PR, add
+above the model blurb:
 
 `Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
 
-Add `on <effort>` only if verified.
+Add `on <effort>` only if verified. Closed without approval leaves out
+`Sol verdict: approved`, and the report names each fix no round covers.
 
 The approval covers only the diff Sol reviewed. When behavior code changes
-after the loop ends, such as a follow-up request, a fix after approval, or a
-rebase conflict, review the change since approval in a new loop with both
-reviewers before the next push or merge, within the per-PR total under
-Budget. Send each its round 1 brief, the
-previous ledger, and the change since approval, scoped and worded as in step 4,
-except that correctness questions the design of the change since approval,
-then update the review line
-to the total rounds. If the user asks to push or merge without that review,
+after the loop ends, whichever way it ended, such as a follow-up request, a fix
+after approval, or a rebase conflict, review the change since the last reviewed diff in a new loop
+with both reviewers before the next push or merge, within the per-PR total
+under Budget. With that total spent, remove `Sol verdict: approved` from the PR
+body and judge the change as Closed without approval or Stuck. Send each its
+round 1 brief, the previous ledger, and that change, scoped and worded as in
+step 4, except that correctness questions the design of that change, then
+update the review line to the total rounds. If the user asks to push or merge without that review,
 remove `Sol verdict: approved` from the PR body and tell the user which
 change the approval does not cover.
 
 Report: rounds, model, what each reviewer changed, diff size before/after,
-fixed, declined, and follow-up findings with reasons, usage if exposed
-(else say not), pushed or not.
+fixed, `fixed, not re-reviewed`, declined, and follow-up findings with reasons,
+usage if exposed (else say not), pushed or not.

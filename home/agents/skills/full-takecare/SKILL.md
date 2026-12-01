@@ -36,7 +36,7 @@ If the environment prevents a check, distinguish what passed from what remains u
 
 ## Review and publish
 
-When [pr](../pr/SKILL.md) requires a Sol review, use [sol-loop](../sol-loop/SKILL.md) on the final diff and resolve supported findings within its round budget. Follow its rules for later changes; an exhausted review budget is not approval.
+When [pr](../pr/SKILL.md) requires a Sol review, use [sol-loop](../sol-loop/SKILL.md) on the final diff and fix supported findings under its rules, including when its round budget ends. Follow its rules for later changes; an exhausted review budget is not approval.
 
 Fetch the target branch and rebase onto its latest commit before publication. Recheck behavior changes and meaningful conflict fixes, and have Sol review them when its rules require it. If an existing PR targets a feature branch, preserve that target.
 
@@ -58,7 +58,7 @@ Fetch the target branch and read the live PR again. Confirm its head and base ma
 
 - Evidence covers the final diff, including fixes made after review or rebase.
 - Required checks passed and review bots finished; findings are fixed or dismissed with written reasons.
-- Sol approved the current behavior diff, with no blocker or should finding open. A diff that changes no behavior needs no approval; the handoff says the review was skipped.
+- sol-loop ended as Agreed or Closed without approval for the current behavior diff, and is not Stuck. After Closed without approval, the handoff names each fix no round covers. A diff that changes no behavior needs no approval; the handoff says the review was skipped.
 - No human review requests changes and no review thread remains unresolved.
 - The branch is current with its target and GitHub reports it as mergeable.
 - The PR is open, is not a draft, and has neither auto-merge nor merge queue enabled.
