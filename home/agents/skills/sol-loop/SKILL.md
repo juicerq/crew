@@ -28,11 +28,13 @@ report stay in the user's language.
   state/concurrency, while a correctness blocker or should stays open with
   evidence. Or when the user asks.
 - The budget limits reviews, not fixes. Judge each finding as if a round
-  remained, and make the fix you would have made in round 1. No round left,
-  a fix that would go unreviewed, or another thread about to touch the same
-  code is no reason to decline it, defer it, or hand it to the user. Leave a
-  fix out for this only when you cannot verify it in this session.
-- Stop early if a round returns only nits or follow-ups. Declined nits,
+  remained, and make the fix you would have made in round 1. These are no
+  reason to relabel it, decline it, defer it, or hand it to the user: no round
+  left, the round a fix would open, a fix that would go unreviewed, losing
+  `Sol verdict: approved`, or another thread about to touch the same code.
+  Leave a fix out for this only when you cannot verify it in this session.
+- Stop early if a round returns only nits or follow-ups, once the ones you
+  agree with are fixed and no fix changed behavior code. Declined nits,
   follow-ups, and comment, doc, or format-only fixes need no new round.
 - A fix confined to test files needs no new round once the changed test
   fails without the production change and passes with it. Record it as
@@ -188,8 +190,10 @@ Conventions read: <every file, or none>
 
 ## 3. Answer findings
 
-Check each finding and severity yourself. Another path, rare case, or
-small cost is a nit, whatever label it came with. Check that `Checked:`
+Check each finding and severity yourself. Another path or a rare case is a
+nit, whatever label it came with. Call a cost small only after you measure it
+or count how often it runs. Severity decides whether a round opens, not
+whether you fix: a correct nit is still yours to fix. Check that `Checked:`
 lists every changed file and `Conventions read:` lists every path you sent; ask
 the quality reviewer again for any it skipped.
 
@@ -200,7 +204,13 @@ the quality reviewer again for any it skipped.
   or moves that breaks a repo convention is in scope, whatever label or round
   it came with.
 - Disagree: say why, with evidence (file:line, test, output).
-- Out of scope or nit: decline in one line. List as follow-up.
+- Nit in this change: fix it when the code ends up simpler, clearer, or
+  cheaper. Decline it when it is wrong, when the fix adds more code than the
+  problem is worth, or when it is a preference with no better result; name
+  which, with evidence. "It is a detail" or "it does not affect behavior" is
+  not a reason: code that checks the same value twice gets the second check
+  deleted.
+- Out of scope: decline in one line. List as follow-up.
 - Follow-up from a later round: fix it now when the fix is comment, doc,
   format, rename, or deletion only, or when it is the convention case above;
   otherwise list it. The label opens no round; a fix that changes behavior
