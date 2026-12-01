@@ -8,7 +8,6 @@ backup="$target_home/.crew-backup-$(date +%Y%m%d-%H%M%S)"
 links=(
   agents/AGENTS.md
   agents/skills
-  pi/agent/extensions/agent
 )
 
 link() {
@@ -56,14 +55,8 @@ done
 link "$repo/home/agents/AGENTS.md" "$target_home/.claude/CLAUDE.md"
 link "$repo/home/agents/AGENTS.md" "$target_home/.codex/AGENTS.md"
 
-pi_extension="$repo/home/pi/agent/extensions/agent"
-if command -v bun >/dev/null && [ ! -d "$pi_extension/node_modules" ]; then
-  (cd "$pi_extension" && bun install --silent)
-  printf 'deps    pi extension\n'
-fi
-
 missing=""
-for dep in jq rg bun secret-tool python3; do
+for dep in jq rg secret-tool python3; do
   command -v "$dep" >/dev/null || missing="$missing $dep"
 done
 if [ -n "$missing" ]; then
