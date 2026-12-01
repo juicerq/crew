@@ -2,22 +2,22 @@
 set -uo pipefail
 
 query=$(jq -r '.query // ""')
+root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
+prefix=$(git rev-parse --show-prefix 2>/dev/null)
+
+query=${query#"$root"/}
+query=${query#./}
 
 if [[ -z "$query" ]]; then
   exit 0
 fi
 
-build_regex() {
-  local q="$1"
-  echo "$q" | sed 's/./&.*/g'
+fuzzy_regex() {
+  printf '%s' "$1" | sed 's/[^^]/[&].*/g; s/\^/\\^.*/g'
 }
 
-regex=$(build_regex "$query")
-
-git_root=$(git rev-parse --show-toplevel 2>/dev/null || echo ".")
-
 list_entries() {
-  rg --files --follow --hidden --glob '!.git' "$1" 2>/dev/null | awk '{
+  rg --files --follow --hidden --glob '!.git' "$@" 2>/dev/null | awk '{
     print
     n = split($0, a, "/")
     p = ""
@@ -28,13 +28,15 @@ list_entries() {
   }'
 }
 
+cd "$root" || exit 0
+
 results=$(
   {
-    list_entries "$PWD"
-    if [[ "$git_root" != "$PWD" ]]; then
-      list_entries "$git_root"
+    if [[ -n "$prefix" ]]; then
+      list_entries "$prefix"
     fi
-  } | grep -iE "$regex" | awk '!seen[$0]++' | sed "s|^$git_root/||" | awk '{print length, $0}' | sort -n | cut -d' ' -f2- | head -20
+    list_entries
+  } | grep -iE -e "$(fuzzy_regex "$query")" | awk '!seen[$0]++ {print length, $0}' | sort -n | cut -d' ' -f2- | head -20
 )
 
 printf '%s\n' "$results"
