@@ -127,7 +127,7 @@
     "code-simplifier@claude-plugins-official": true
   },
   "outputStyle": "Human",
-  "language": "Portuguese",
+  "language": "Brazilian Portuguese",
   "feedbackDrafts": "off",
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
