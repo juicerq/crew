@@ -108,47 +108,6 @@
           }
         ]
       }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -sS --max-time 0.2 -X POST --data-binary @- http://127.0.0.1:47820/hooks || true"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -sS --max-time 0.2 -X POST --data-binary @- http://127.0.0.1:47820/hooks || true"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -sS --max-time 0.2 -X POST --data-binary @- http://127.0.0.1:47820/hooks || true"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "curl -sS --max-time 0.2 -X POST --data-binary @- http://127.0.0.1:47820/hooks || true"
-          }
-        ]
-      }
     ]
   },
   "attribution": {

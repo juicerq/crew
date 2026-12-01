@@ -20,7 +20,6 @@ The installer is idempotent. Before it links a path, it moves anything already t
 home/      everything here is linked into your home directory
   agents/  -> ~/.agents   global AGENTS.md, skills
   claude/  -> ~/.claude   settings, hooks, themes, output styles, statusline
-  codex/   -> ~/.codex    hooks
   pi/      -> ~/.pi       worktree and subagent extension
 ```
 
@@ -54,13 +53,10 @@ What one account alone should have stays in its directory, never in the repo:
 
 - `jq`, `rg`: hooks and statusline
 - `bun`: the Pi extension
-- `curl`: event forwarding hooks
 - `secret-tool` (libsecret): keyring lookups for agent-browser
 - `python3`: the session digest script
 
 The Pi extension is built and tested against `@earendil-works/pi-coding-agent` `0.80.6`.
-
-The `curl` hooks send session events to [`@juicerq/bankai`](https://www.npmjs.com/package/@juicerq/bankai). Without it they do nothing: each call has a 0.2 s timeout and ignores failure.
 
 ## Personal parts
 

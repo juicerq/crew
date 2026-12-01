@@ -8,8 +8,6 @@ backup="$target_home/.crew-backup-$(date +%Y%m%d-%H%M%S)"
 links=(
   agents/AGENTS.md
   agents/skills
-  codex/hooks.json
-  codex/hooks
   pi/agent/extensions/agent
 )
 
@@ -65,7 +63,7 @@ if command -v bun >/dev/null && [ ! -d "$pi_extension/node_modules" ]; then
 fi
 
 missing=""
-for dep in jq rg curl bun secret-tool python3; do
+for dep in jq rg bun secret-tool python3; do
   command -v "$dep" >/dev/null || missing="$missing $dep"
 done
 if [ -n "$missing" ]; then
