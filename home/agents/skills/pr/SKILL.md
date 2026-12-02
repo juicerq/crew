@@ -49,7 +49,17 @@ Use **How it works:** or **Como funciona:** only when the view leaves the reason
 
 Use screenshots for static results and video for sequence, movement, or waiting. Use both only when each explains a separate point; omit them when there is no relevant visible result.
 
-For web interfaces, always capture each screenshot at three viewports: mobile at 390×844, laptop at 1366×768, and desktop at 1920×1080. Add another, such as 768×1024, when the layout changes at a breakpoint between them in a way that shows the change. Keep each before/after pair at the same viewport, and name the viewport in its caption.
+For web interfaces, always capture each screenshot at three viewports: mobile at 390×844, laptop at 1366×768, and desktop at 1920×1080. Add another, such as 768×1024, when the layout changes at a breakpoint between them in a way that shows the change. Keep each before/after pair at the same viewport.
+
+Lay out web screenshots as one table per screen state, so the reviewer compares viewports side by side instead of scrolling through full-width images. Above each table, write a one-line caption naming the state, such as `Depois de "Ver vendas":`. The header row names each viewport with its size, such as `Celular (390×844)`, and the single body row holds one image per viewport. Keep the same column order in every table, so a before/after pair lines up in the same column. Give each image alt text naming the state and viewport. Put videos below the tables, outside them.
+
+~~~
+Aviso na fila de impressão:
+
+| Celular (390×844) | Notebook (1366×768) | Desktop (1920×1080) |
+| --- | --- | --- |
+| ![Aviso no celular](/tmp/pr/aviso-390.png) | ![Aviso no notebook](/tmp/pr/aviso-1366.png) | ![Aviso no desktop](/tmp/pr/aviso-1920.png) |
+~~~
 
 Reuse captures of the final revision made earlier in the task. If captures are missing, use [agent-browser](../agent-browser/SKILL.md), which prefers product-native tools, against the changed checkout. Capture the relevant action and outcome, adding before/after views when they clarify the result. Inspect screenshots, play videos, and inspect converted files before attaching them.
 
