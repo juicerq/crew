@@ -44,7 +44,7 @@ Keep concise scratch notes of coverage, missing prerequisites, confirmed drift, 
 - **changed:** one PR or commit ships proven corrections in the verification skill.
 - **blocked:** coverage could not finish or a proven correction could not ship safely; name the blocker.
 
-For changed work, reread every edited file and resolve its owning repository before shipping. A project skill may be a symlink hidden by `.git/info/exclude`; editing through it changes the source repository, leaving a product PR empty. Resolve it with:
+For changed work, resolve the owning repository of every edited file before shipping. A project skill may be a symlink hidden by `.git/info/exclude`; editing through it changes the source repository, leaving a product PR empty. Resolve it with:
 
 ```sh
 git -C "$(readlink -f <skill-dir>)" rev-parse --show-toplevel
