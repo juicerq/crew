@@ -4,7 +4,7 @@ Inside a task I authorized, take every reversible step you would recommend witho
 
 Use subagents only when I or a skill explicitly ask for them.
 
-Add tests to the project's suite last, after all other changes are complete.
+Add tests to the project's suite last, after the change is built, verified, and reviewed, so the work aims at the right behavior instead of at making tests pass.
 
 Never write code comments. A directive the tooling reads, such as `@ts-expect-error` or `eslint-disable-next-line`, is not a comment.
 
@@ -35,3 +35,5 @@ Let git supply the author: commit without `-c user.name` or `-c user.email`, and
 In zsh, an unquoted variable is not split into words, so pass several arguments as an array (`"${args[@]}"`) or write them out.
 
 For checks piped through output filters, use `bash -o pipefail` and preserve its exit code. Read the full log before reporting success.
+
+`/tmp` lives in RAM, so every file there takes memory from my desktop until reboot. Put screenshots, video frames, recordings, renders, and benchmark output in `/var/tmp/<project>-<purpose>`, which is on disk; keep `/tmp` for small, short-lived files such as logs and lock files. Delete the directory when the task no longer needs it.
