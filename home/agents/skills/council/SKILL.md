@@ -68,8 +68,8 @@ If the PR is open, edit the description. Do not post a comment for this.
 If there is no PR, put the same results in the final reply only.
 
 If you agree with their recommendations, make the changes and request a fresh
-review after. Continue this process until all delegates are satisfied with the
-outcome.
+review after. Stop when no delegate raises a problem you agree with, or after
+5 rounds, and report what stays open.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited. A redesign that reaches beyond the code the request
