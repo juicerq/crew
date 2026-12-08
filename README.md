@@ -52,6 +52,7 @@ What one account alone should have stays in its directory, never in the repo:
 - `jq`, `rg`: hooks and statusline
 - `secret-tool` (libsecret): keyring lookups for agent-browser
 - `python3`: the session digest script
+- `firecrawl-local`: reads web pages as markdown for every agent. Install it with `cargo install firecrawl-local --root ~/.local`, which needs Rust and a C compiler
 
 ## Personal parts
 

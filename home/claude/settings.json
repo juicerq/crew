@@ -9,6 +9,9 @@
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "433000",
     "CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS": "1"
   },
+  "attribution": {
+    "commit": ""
+  },
   "permissions": {
     "allow": [
       "Bash(bun --version)"
@@ -109,9 +112,6 @@
         ]
       }
     ]
-  },
-  "attribution": {
-    "commit": ""
   },
   "disableArtifact": true,
   "statusLine": {

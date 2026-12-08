@@ -56,10 +56,13 @@ link "$repo/home/agents/AGENTS.md" "$target_home/.claude/CLAUDE.md"
 link "$repo/home/agents/AGENTS.md" "$target_home/.codex/AGENTS.md"
 
 missing=""
-for dep in jq rg secret-tool python3; do
+for dep in jq rg secret-tool python3 firecrawl-local; do
   command -v "$dep" >/dev/null || missing="$missing $dep"
 done
 if [ -n "$missing" ]; then
   printf '\nmissing dependencies:%s\n' "$missing"
   printf 'the setup still works; the features that need them degrade until installed.\n'
+  case "$missing" in
+    *firecrawl-local*) printf 'install firecrawl-local with: cargo install firecrawl-local --root ~/.local\n' ;;
+  esac
 fi
