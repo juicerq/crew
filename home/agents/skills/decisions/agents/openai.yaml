@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decisions"
+  short_description: "Walk through open decisions one per message"
+  default_prompt: "Use $decisions to walk me through the open decisions."

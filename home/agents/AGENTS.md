@@ -1,6 +1,6 @@
 # Work
 
-Inside a task I authorized, take every reversible step you would recommend without asking. Stop only for a decision that is mine or an action that cannot be undone.
+Inside a task I authorized, take every reversible step you would recommend without asking. Stop only for a decision that is mine or an action that cannot be undone, and present it with the `decisions` skill.
 
 Use subagents only when I or a skill explicitly ask for them.
 

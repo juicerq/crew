@@ -45,6 +45,7 @@
     "plugin-authoring": "off",
     "agent-browser": "on",
     "council": "on",
+    "decisions": "on",
     "domain-modeling": "on",
     "frontend-design": "on",
     "improve-codebase-architecture": "on",
