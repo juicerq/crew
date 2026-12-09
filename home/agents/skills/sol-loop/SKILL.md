@@ -7,12 +7,12 @@ description: Review completed code changes or a pull request with Sol in a bound
 
 This is a T3 Code workflow for making your code changes more correct before
 (or sometimes after) filing a pull request. Use OpenAI's GPT Sol to review
-your code in a loop. Rounds 1 and 2 run two Sol reviewers in parallel: the
+your code in a loop. Round 1 runs two Sol reviewers in parallel: the
 correctness reviewer looks for bugs, regressions, and a design that invites
-them, and the quality reviewer holds the code to the repo's code conventions
-and to an exceptional standard of simplicity, elegance, ease of change, and
-robustness. From round 3 on only correctness runs, and only
-correctness gives the approval. You decide every quality finding.
+them, and the quality reviewer looks for rules kept in more than one place,
+code that reimplements what exists, and code the change can drop. From round
+2 on only correctness runs, and only correctness gives the approval. You
+decide every quality finding.
 
 Make the most minimal possible changes to appease the Sol reviewers. Be careful
 of scope creep and don't be scared to push back.
@@ -153,11 +153,11 @@ Conventions: <abs paths, or none>. Read them in full, with the files they point 
 for the code in the change, and the repo's AGENTS.md. They are the base of this
 review: check every rule that applies against each changed file and quote the rule
 each violation breaks. Where they conflict with a check below, they win.
-The bar is exceptional, not acceptable. Code that works is still a finding when it
-is more complex, harder to change, or more fragile than the intent requires.
-Go through every changed file and apply each check below to it. Report every
-finding, not only the main ones: later rounds do not reopen code that did not
-change, so what you miss now stays.
+Go through every changed file and apply each check below to it. You review once:
+no later round reopens this code. Rank findings by what they prevent, most first.
+The findings worth most name one rule kept in more than one place that can drift
+apart, a helper or module the change reimplements, or code the change can drop.
+Report a nit only when its fix deletes code; leave out the rest.
 Simplicity: flag overengineering, meaning code, tests, or guards the intent does not
 need, such as an abstraction with one use or an option no caller passes. Name what
 can go and the simpler form that keeps the intent. Search the repo for helpers,
@@ -199,8 +199,10 @@ Conventions read: <every file, or none>
 
 Check each finding and severity yourself. Another path or a rare case is a
 nit, whatever label it came with. Call a cost small only after you measure it
-or count how often it runs. Severity decides whether a round opens, not
-whether you fix: a correct nit is still yours to fix. Check that `Checked:`
+or count how often it runs. A quality finding whose fix only moves, renames,
+or reshapes working code is a nit, whatever label it came with, unless it
+breaks a repo convention. Severity decides whether a round opens, not whether
+you fix. Check that `Checked:`
 lists every changed file and `Conventions read:` lists every path you sent; ask
 the quality reviewer again for any it skipped.
 
@@ -211,12 +213,14 @@ the quality reviewer again for any it skipped.
   or moves that breaks a repo convention is in scope, whatever label or round
   it came with.
 - Disagree: say why, with evidence (file:line, test, output).
-- Nit in this change: fix it when the code ends up simpler, clearer, or
-  cheaper. Decline it when it is wrong, when the fix adds more code than the
-  problem is worth, or when it is a preference with no better result; name
-  which, with evidence. "It is a detail" or "it does not affect behavior" is
-  not a reason: code that checks the same value twice gets the second check
-  deleted.
+- Correctness nit in this change: fix it when the code ends up simpler,
+  clearer, or cheaper. Decline it when it is wrong, when the fix adds more
+  code than the problem is worth, or when it is a preference with no better
+  result; name which, with evidence. "It is a detail" or "it does not affect
+  behavior" is not a reason.
+- Quality nit in this change: fix it when the fix deletes code, such as a
+  second check of the same value or an unused export. Decline the rest in one
+  line.
 - Out of scope: decline in one line. List as follow-up.
 - Follow-up from a later round: fix it now when the fix is comment, doc,
   format, rename, or deletion only, or when it is the convention case above;
@@ -227,7 +231,7 @@ Check each `S` suspicion yourself. Record one you disprove as `disagree:` with
 the evidence. Put one you confirm or cannot settle in the next correctness
 brief for that reviewer to judge; fix a confirmed one first.
 
-After quality's last round, settle every open quality finding yourself, before
+After quality's round, settle every open quality finding yourself, before
 any next correctness round, so that round covers the fixes. Fix the ones you agree
 with and decline the rest with evidence. They need no reviewer's agreement.
 
@@ -246,19 +250,16 @@ review grew the diff, cut first. Do not agree just to end the loop.
 Start one only if budget remains and a correctness blocker or should is open,
 a suspicion is unsettled, behavior code changed, or approval does not cover
 the current behavior diff. A test-only fix recorded under Budget is none of
-these. Round 2 runs both reviewers, even one with no open ids, because a fix
-for one reviewer's finding can create a finding for the other. Round 3 and
-later run only correctness. Use a fresh `delegate_task` for each. Send each its
+these. Round 2 and later run only correctness, which checks the quality
+fixes too. Use a fresh `delegate_task` for each. Send each its
 round 1 brief, the whole ledger (`fixed:` / `disagree:` / `declined:` /
 `follow-up:` + evidence), the same base diff, and the change since last round.
 
 Tell correctness: its open ids, the suspicions sent to it, and changed code
-only, with no design questions on code that did not change. Tell quality, in
-round 2: read the whole base diff for context, but raise new findings only on
-code changed since last round and on leftovers a fix created, such as a wrapper
-or check no longer needed. A new finding on unchanged code is labeled `follow-up` unless it is
-a bug. Do not re-raise declined ids. Each marks its old ids `resolved` or
-`still open: <reason>`.
+only, with no design questions on code that did not change, and leftovers a
+fix created, such as a wrapper or check no longer needed. A new finding on
+unchanged code is labeled `follow-up` unless it is a bug. Do not re-raise
+declined ids. Mark old ids `resolved` or `still open: <reason>`.
 
 Keep later briefs neutral. Send the diff and ledger, not your case for the
 change. When a change relies on a guarantee, write "The author claims <X>;
