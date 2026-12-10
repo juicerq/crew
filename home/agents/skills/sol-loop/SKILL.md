@@ -22,7 +22,7 @@ report stay in the user's language.
 
 ## Budget
 
-- Default: 3 rounds total. Round 1 is full and finds everything it can.
+- Default: 2 rounds total. Round 1 is full and finds everything it can.
   Later rounds check only changed code and open findings.
 - Visual change: 1 round total. The whole diff changes only what the screen
   shows: layout, styles, markup, text, drawing, shaders, or animation, plus
@@ -31,7 +31,7 @@ report stay in the user's language.
   in part, gets the default. If a finding shows or a fix makes the change more
   than visual, the default applies from there. Check every fix on the running
   screen, then finish under step 5.
-- Extend to 5 only for security, permissions, auth, data loss, or
+- Extend to 3 only for security, permissions, auth, data loss, or
   state/concurrency, while a correctness blocker or should stays open with
   evidence. Or when the user asks.
 - The budget limits reviews, not fixes. Judge each finding as if a round
