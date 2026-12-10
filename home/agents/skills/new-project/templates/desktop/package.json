@@ -1,0 +1,33 @@
+{
+	"name": "__NAME__",
+	"version": "0.0.1",
+	"private": true,
+	"description": "__DESCRIPTION__",
+	"author": "__AUTHOR__",
+	"homepage": "https://github.com/__OWNER__/__NAME__",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/__OWNER__/__NAME__.git"
+	},
+	"productName": "__PRODUCT_NAME__",
+	"appId": "io.github.__OWNER__.__NAME__",
+	"desktopName": "__NAME__.desktop",
+	"type": "module",
+	"main": "./out/main/index.js",
+	"packageManager": "bun@__BUN_VERSION__",
+	"scripts": {
+		"postinstall": "node node_modules/electron/install.js",
+		"dev": "env -u ELECTRON_RUN_AS_NODE electron-vite dev",
+		"build": "electron-vite build",
+		"preview": "env -u ELECTRON_RUN_AS_NODE electron-vite preview",
+		"dist": "electron-vite build && electron-builder --publish never",
+		"dist:linux": "electron-vite build && electron-builder --linux --publish never",
+		"dist:win": "electron-vite build && electron-builder --win --publish never",
+		"typecheck": "tsc --build",
+		"check": "juicerq-check",
+		"prepare": "simple-git-hooks"
+	},
+	"simple-git-hooks": {
+		"pre-commit": "bun run check"
+	}
+}

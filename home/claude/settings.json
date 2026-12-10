@@ -79,7 +79,8 @@
     "full-takecare": "on",
     "full-yolo": "on",
     "write-for-me": "on",
-    "show-options": "on"
+    "show-options": "on",
+    "new-project": "on"
   },
   "disableBundledSkills": true,
   "hooks": {

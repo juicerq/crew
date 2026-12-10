@@ -1,0 +1,5 @@
+interface:
+  display_name: "New project"
+  short_description: "Scaffold a project from the user's standards"
+policy:
+  allow_implicit_invocation: false
