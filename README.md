@@ -45,6 +45,10 @@ What one account alone should have stays in its directory, never in the repo:
 - **Hand-off modes.** `full-takecare` takes a task to a PR ready to merge. `full-yolo` takes it through the merge. `sol-loop` reviews a change in a bounded loop.
 - **agent-browser.** Browser automation through T3 Code's preview tools, with the `agent-browser` CLI as a fallback. It keeps a local, gitignored `auth.md` that maps your apps to environments, emails, and login URLs. Passwords stay in the OS keyring.
 
+## Worktree disk use
+
+Run `tools/worktree-space.sh` to list linked worktrees under `~/.t3/worktrees` and `~/worktrees` by size. It reports local changes, ignored files and commits outside the last known default branch of `origin`. A `?` means the value is unknown. The script never fetches or deletes. Check active tasks, ignored files and PR state separately before cleanup. Squash merges can leave commits outside the base, and hard-linked files may share storage.
+
 ## Dependencies
 
 Install `jq` and `flock` (util-linux) before running `install.sh`. The account hook merges settings with `jq` and uses `flock` to keep simultaneous sessions from changing one account at the same time.
