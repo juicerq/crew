@@ -32,13 +32,13 @@ Before the first browser action, read [agent-browser](../agent-browser/SKILL.md)
 
 Build one page with one block per option: its label, the visual, and one line on what it changes. Mark your pick on its label.
 
-The reply frame is 728 px wide on desktop. Put options side by side only when the detail that decides stays readable at that width; otherwise crop each capture to the region that changes, or stack the blocks. When that region is small on the screen, show the whole screen once for context, then one crop per option at the same framing.
+The reply frame is 728 px wide on desktop. Put options side by side only when the deciding detail stays readable at that width. Otherwise stack the blocks. Show the full viewport for each option when comparing scale or placement. When only a small detail matters, show the whole screen once for context, then matching crops.
 
 ## Show it in the chat
 
 Keep the page and the captures outside the repository until the user decides; a later round reuses them.
 
-In T3 Code, run `html_preview`, inspect its image and console messages, fix what they show, then call `html_render`, whose description owns the frame rules.
+In T3 Code, start the file with `<!doctype html>` and let content set the height. Run `html_preview`, inspect its image and console messages, fix what they show, then call `html_render`, whose description owns the frame rules.
 
 - An image referenced by absolute path is inlined, including an animated WebP or GIF.
 - A `<video>` that points at a local file fails with `ERR_ACCESS_DENIED`. Embed a short loop as an animated WebP or as a base64 `data:` URI, and put a longer clip in the reply as `![](/absolute/path/clip.mp4)` under its label.

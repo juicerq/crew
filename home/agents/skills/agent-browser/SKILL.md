@@ -3,9 +3,11 @@ name: agent-browser
 description: Use before the first browser action of a task to drive T3's preview tools, with the agent-browser CLI only as a named fallback, for UI flows, logins, rendered checks, screenshots, and recordings.
 ---
 
-Drive the browser through T3's preview tools. Switch to `agent-browser` on PATH only when the session has no preview tools, the user asks for the CLI, a login must read its password from the keyring, or the preview still reports no automation host after the recovery below. Name that reason in your report. A failed step or a tab logged in as someone else is not a reason to switch: correct the step, or open a tab with another profile. Read the host's current tool capabilities rather than assuming that a closed tab means automation is unavailable.
+Use T3 preview for requested browser work. Use the `agent-browser` CLI when the user requests it, preview tools are absent, or the host allows a switch for recovery or private login. Report why you switched. When preview is reserved for user requests, use the project's headless checks or the CLI for your own verification.
 
 Start desktop verification and capture at 1920×1080. For a capture that will go in a PR, use the viewports in [pr's media procedure](../pr/SKILL.md#media) from the start. Choose another viewport when the behavior requires it, and set it before recording. Keep one size throughout a clip; use separate clips to compare widths.
+
+For viewport comparisons, check the saved image dimensions against the intended size and pixel ratio. If resizing fails or the dimensions disagree, check `[innerWidth, innerHeight, devicePixelRatio]` in the target tab.
 
 ## Work in T3's shared browser
 
@@ -13,16 +15,16 @@ Call `preview_status` first. If no automation-capable tab is attached, call `pre
 
 Read the page with `preview_snapshot` before acting; request the image only when you need to see the layout. Target each element with `locator='aria-ref=<ref>'` from that snapshot. A CSS or text selector guessed from the source can match nothing or a hidden copy, such as the twin of a responsive field, and the action then waits out its whole timeout. Take a new snapshot after a navigation or a DOM change; refs die with them.
 
-Send an action alone when the next one depends on its result, and read that result first. Calls sent together run one after another, so when the first misses, each later call still waits its full timeout. Two reads of unrelated panels can go together; clicking a button and typing into the dialog it opens cannot.
+Send dependent actions separately and read each result before continuing. Navigate or reload in one call and inspect the new page in another. In `preview_evaluate`, wrap local declarations in `(() => { … })()` to avoid redeclarations across calls.
 
-Pass `timeoutMs: 5000` to `preview_act` and at most `10000` to `preview_wait_for`; both default to 15000. A local page that has not rendered an element by then will not render it after a longer wait. Raise the limit only for a step known to be slow, such as a request to an external service. Wait only for what the current state will produce: if the snapshot shows the tab logged in, a sign-up form will never appear. Use `preview_wait_for` for a condition instead of a polling loop in `preview_evaluate`, which fails at 15 s.
+Pass `timeoutMs: 5000` to `preview_act` and at most `10000` to `preview_wait_for`. Raise the limit only for a step known to be slow. Wait for a condition the current state can produce. Use `preview_wait_for` for that condition because a polling loop in `preview_evaluate` times out at 15 s.
 
-After a timeout, inspect before retrying; never repeat the call with a longer timeout. Take a snapshot and act on what it shows:
+After a timeout, take a fresh snapshot instead of retrying with a longer timeout.
 
 - The element is missing, hidden, or covered: target a ref from the new snapshot, or close what covers it.
-- A loader or overlay stays over content that the snapshot already lists: its exit animation is stalled because the tab is in the background. Apply the motion style from "Capture a settled page" and take a new snapshot. This is not a failing app.
-- A loader over an empty page, a blank area, or a framework error stays after one `preview_navigate` reload: the app is failing. Investigate it through the project's verification skill instead of waiting.
-- The call reports no automation host: call `preview_status`, reopen the tab with `preview_open` if it is gone, and repeat the step once. If the host is still missing, the CLI fallback applies.
+- If an overlay blocks loaded content, check whether a background animation stalled before changing styles. Investigate the app if the overlay persists.
+- For a persistent loader, blank page or framework error, inspect failed requests and follow the project's verification skill. Reload only if it preserves the state you need.
+- If the automation host disappears, check `preview_status` and reopen a missing tab with `preview_open`. Follow the host's recovery rules.
 
 ### Capture a settled page
 
@@ -46,8 +48,6 @@ ffmpeg -i <path> -vf "scale=in_range=full:out_range=limited,format=yuv420p,setpa
 
 The conversion is done when `ffprobe -v error -select_streams v:0 -show_entries stream=pix_fmt,color_range,color_transfer <out>.mp4` reports `yuv420p`, `tv`, and `bt709`.
 
-Follow the host's recovery rules for failed preview calls. A failure that different arguments would fix never justifies the CLI. The screenshot and recording paths are local evidence; use [pr's media procedure](../pr/SKILL.md#media) when an authorized PR needs them.
-
 ## Drive with the CLI
 
 Use this section only under a fallback named at the top. Read `agent-browser --help` for supported commands and capture options. The daemon preserves browser state between invocations. A typical navigation and interaction uses:
@@ -66,6 +66,8 @@ For captures, `screenshot --full` includes the full page and `--annotate` labels
 
 ## Select the account before submitting
 
+Immediately before sending, publishing or changing remote data, verify the active account and destination on the page.
+
 Check this directory's local `auth.md` for the app's repo path, local URL, and environment table with email, login URL, and password source. It is a machine-specific notebook, never committed. After a successful first login to an app, create or extend its entry with those fields. Store only a seed-file or keyring reference, never the password. Select the environment and role that the task needs; an existing login for another account is not interchangeable.
 
 For an unknown repo or a failed attempt, follow [login.md](login.md) before changing credentials, data, or database settings.
@@ -76,7 +78,7 @@ Staging passwords live in the OS keyring. Check presence without exposing the va
 secret-tool lookup service agent-browser env <env> >/dev/null 2>&1
 ```
 
-Exit zero confirms a stored value. Read it inside the command consuming it so the transcript never receives it. This needs the CLI, because a preview tool would carry the value in its arguments:
+Exit zero confirms a stored value. Keep it out of preview arguments and the transcript. If the host requires preview and offers no private way to sign in, ask the user to sign in there. When the CLI is allowed, read the value inside the command consuming it.
 
 ```sh
 agent-browser fill @e2 "$(secret-tool lookup service agent-browser env <env>)"

@@ -29,7 +29,7 @@ Finish the user's goal with the smallest change that satisfies it. Verify every 
 
 - For a bug, reproduce the original failure and repeat the same action after the fix.
 - Run the repository checks covering the change, including the relevant CI checks when available.
-- For UI or runtime behavior, run the app and exercise the changed flow. Inspect screenshots or recordings before using them as evidence.
+- For UI or runtime behavior, run the app and exercise the changed flow. If a fix changes a shared action, verify that the main flow still produces the expected result. Inspect screenshots or recordings before using them as evidence.
 - Use a temporary script outside the repository when it gives direct evidence without adding tests to the suite. Delete it when finished.
 
 If the environment prevents a check, distinguish what passed from what remains unverified. Do not call the PR ready when proof is missing.
