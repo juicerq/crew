@@ -5,6 +5,13 @@ repo="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 target_home="${CREW_HOME:-$HOME}"
 backup="$target_home/.crew-backup-$(date +%Y%m%d-%H%M%S)"
 
+for dep in jq flock; do
+  if ! command -v "$dep" >/dev/null; then
+    printf 'Install %s before running install.sh\n' "$dep" >&2
+    exit 1
+  fi
+done
+
 links=(
   agents/AGENTS.md
   agents/skills
@@ -31,13 +38,7 @@ for path in "${links[@]}"; do
   link "$repo/home/$path" "$target_home/.$path"
 done
 
-claude_links=(
-  statusline-command.sh
-  hooks
-  scripts
-  themes
-  output-styles
-)
+source "$repo/home/claude/scripts/account-links.sh"
 
 accounts=("$target_home/.claude")
 for dir in "$target_home"/.claude-*/; do
@@ -56,7 +57,7 @@ link "$repo/home/agents/AGENTS.md" "$target_home/.claude/CLAUDE.md"
 link "$repo/home/agents/AGENTS.md" "$target_home/.codex/AGENTS.md"
 
 missing=""
-for dep in jq rg secret-tool python3 firecrawl-local; do
+for dep in rg secret-tool python3 firecrawl-local; do
   command -v "$dep" >/dev/null || missing="$missing $dep"
 done
 if [ -n "$missing" ]; then

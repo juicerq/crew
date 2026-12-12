@@ -26,11 +26,11 @@ One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each
 
 ## Claude accounts
 
-Every Claude config directory gets the same setup: `~/.claude` and each `~/.claude-*` directory that holds a `.claude.json`, such as one per account set through `CLAUDE_CONFIG_DIR`. `install.sh` links the hooks, scripts, themes, output styles, and statusline into each one. At every session start, `scripts/sync-account.sh` keeps three things current in the account it runs in:
+The installer sets up `~/.claude` and each `~/.claude-*` directory that holds a `.claude.json`. It links the hooks, scripts, themes, output styles, and statusline listed in `home/claude/scripts/account-links.sh`. At session start, `scripts/sync-account.sh` restores missing links without replacing local files and syncs the active account.
 
 - `skills/` is a real directory with one link per skill in `~/.agents/skills`. A skill added to the repo shows up in every account, and a removed one disappears. Skills that claude.ai syncs stay in that account's `skills/synced`, outside the repo and out of Codex's sight.
-- `settings.json` links to `home/claude/settings.json` in `~/.claude`. In every other account, or when the account has a `settings.conta.json`, it is generated instead: the base merged with that file, which wins on conflicts. In other accounts it also excludes `~/.claude/CLAUDE.md`, which Claude Code would otherwise read as project instructions for every project in the home directory and, because of it, skip each project's `AGENTS.md`.
-- `CLAUDE.md` in every other account links to `home/agents/AGENTS.md`, unless the account already has one.
+- `settings.json` links to `home/claude/settings.json` in `~/.claude`. Other accounts and accounts with a `settings.conta.json` get the base merged with that file, which wins on conflicts. Secondary accounts always add `~/.claude/CLAUDE.md` to the account's exclusions so Claude Code can load each project's `AGENTS.md`.
+- If an account has no `CLAUDE.md`, the hook links it to `home/agents/AGENTS.md`.
 
 What one account alone should have stays in its directory, never in the repo:
 
@@ -47,9 +47,11 @@ What one account alone should have stays in its directory, never in the repo:
 
 ## Dependencies
 
-`install.sh` warns when one of these is missing:
+Install `jq` and `flock` (util-linux) before running `install.sh`. The account hook merges settings with `jq` and uses `flock` to keep simultaneous sessions from changing one account at the same time.
 
-- `jq`, `rg`: hooks and statusline
+`install.sh` warns about missing optional tools.
+
+- `rg`: file suggestions
 - `secret-tool` (libsecret): keyring lookups for agent-browser
 - `python3`: the session digest script
 - `firecrawl-local`: reads web pages as markdown for every agent. Install it with `cargo install firecrawl-local --root ~/.local`, which needs Rust and a C compiler
