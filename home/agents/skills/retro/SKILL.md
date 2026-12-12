@@ -8,7 +8,7 @@ Use the session to find changes that would improve a future decision. A retrospe
 
 ## Establish what happened
 
-Read primary sources for the session the user names, defaulting to the current session. For past work, use conversation tools or local logs. Claude Code stores logs under `~/.claude/projects/`; Codex stores them under `~/.codex/sessions/` and `~/.codex/archived_sessions/`. Match both project and session before attributing a failure, and state missing evidence.
+Read primary sources for the session the user names, defaulting to the current session. For past work, use conversation tools or local logs. Claude stores logs in `~/.claude/projects/` and `~/.claude-*/projects/`, Codex in `~/.codex/sessions/` and `~/.codex/archived_sessions/`. Match the project and session across sources to avoid double counting. Check authorship before treating a message as a user request. State missing evidence.
 
 Trace the decision that caused the observed cost or mistake. Read the proposed target and its relevant checks before recommending a change. Distinguish observed failures from opportunities; a category without evidence needs no finding.
 

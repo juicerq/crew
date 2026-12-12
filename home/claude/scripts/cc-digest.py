@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 import json
 import sys
-from datetime import datetime
 
 
 def text_of(content):
@@ -14,10 +13,6 @@ def text_of(content):
                 continue
             if b.get("type") == "text":
                 out.append(b.get("text", ""))
-            elif b.get("type") == "tool_result":
-                c = b.get("content")
-                if isinstance(c, str):
-                    out.append(c)
         return "\n".join(out)
     return ""
 
@@ -28,14 +23,15 @@ def digest(path):
     user_msgs = []
     last_assistant_text = ""
     files = {}
+    pending = {}
     todos = []
     first_ts = None
     last_ts = None
 
-    for line in open(path, encoding="utf-8"):
+    for line in open(path, "rb"):
         try:
             d = json.loads(line)
-        except Exception:
+        except ValueError:
             continue
         t = d.get("type")
         ts = d.get("timestamp")
@@ -47,9 +43,17 @@ def digest(path):
         elif t == "last-prompt":
             last_prompt = d.get("lastPrompt") or last_prompt
         elif t == "user":
-            m = d.get("message", {})
-            txt = text_of(m.get("content")).strip()
-            if txt and not txt.startswith("<") and "tool_result" not in txt[:30]:
+            content = d.get("message", {}).get("content")
+            for block in content if isinstance(content, list) else []:
+                if not isinstance(block, dict) or block.get("type") != "tool_result":
+                    continue
+                fp = pending.pop(block.get("tool_use_id"), None)
+                if fp and not block.get("is_error"):
+                    files[fp] = files.get(fp, 0) + 1
+            if d.get("isMeta") or d.get("isCompactSummary") or d.get("promptSource") in ("system", "harness"):
+                continue
+            txt = text_of(content).strip()
+            if txt and not txt.startswith("<"):
                 user_msgs.append(txt)
         elif t == "assistant":
             m = d.get("message", {})
@@ -62,31 +66,30 @@ def digest(path):
                     name = b.get("name")
                     inp = b.get("input", {})
                     if name in ("Edit", "Write", "NotebookEdit"):
-                        fp = inp.get("file_path")
-                        if fp:
-                            files[fp] = files.get(fp, 0) + 1
+                        fp = inp.get("file_path") or inp.get("notebook_path")
+                        if fp and b.get("id"):
+                            pending[b["id"]] = fp
                     if name in ("TodoWrite",) and isinstance(inp.get("todos"), list):
                         todos = inp["todos"]
 
-    real_user = [u for u in user_msgs if u != last_prompt]
     print(f"# {title or '(sem título)'}")
     print(f"Período: {(first_ts or '?')[:16]} → {(last_ts or '?')[:16]}")
     print()
-    print("## Primeira mensagem do usuário")
-    print((real_user[0] if real_user else "(nenhuma)")[:600])
+    print("## Primeira mensagem de entrada")
+    print((user_msgs[0] if user_msgs else "(nenhuma)")[:600])
     print()
-    print("## Últimas mensagens do usuário (até 5)")
+    print("## Últimas mensagens de entrada (até 5)")
     for u in user_msgs[-5:]:
         print(f"- {u[:300]}")
     print()
-    print("## Último prompt digitado (onde parou)")
+    print("## Último prompt registrado")
     print((last_prompt or "(nenhum)")[:600])
     print()
-    print("## Arquivos editados (count)")
+    print("## Edições confirmadas por ferramenta")
     for fp, n in sorted(files.items(), key=lambda x: -x[1])[:25]:
         print(f"- {n}x {fp}")
     if not files:
-        print("(nenhum arquivo editado)")
+        print("(nenhuma edição confirmada)")
     print()
     if todos:
         print("## Estado do TODO no fim")
