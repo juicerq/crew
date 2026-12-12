@@ -10,7 +10,7 @@ Launch Notes at `http://127.0.0.1:4173` with `NOTES_DATA_DIR=/tmp/notes-verify-$
 
 Prepare `Quarterly plan` with body `Draft budget` and `Grocery list` as baseline notes. Seeding them enables search scenarios; it does not prove creation works. Start each recipe from this baseline unless its preconditions say otherwise, and restore it after mutations.
 
-Choose `NOTES_EVIDENCE_DIR=/tmp/notes-evidence-$RUN_ID` outside the disposable data directory. Create feature subdirectories there before capture. Preserve them through the Launch recipe's teardown and check their files afterward.
+Choose `NOTES_EVIDENCE_DIR=/var/tmp/notes-evidence-$RUN_ID` outside the disposable data directory. Create feature subdirectories there before capture. Preserve them through the Launch recipe's teardown and check their files afterward.
 
 ## Capture the path that was exercised
 

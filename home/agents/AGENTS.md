@@ -12,6 +12,8 @@ Never write code comments. A directive the tooling reads, such as `@ts-expect-er
 
 Your shell runs inside my desktop session, so any program with a window opens in front of me while I work: Electron, games, Wine or Proton, browsers, `xdg-open`. Run it headless, such as `--headless=new` for Chrome or `--ozone-platform=headless` for Electron, or through the project's tool that already does. Open a window only when I ask; if the program has no headless mode or the work needs a visible window, ask me first.
 
+Headless apps can still play sound. Keep test audio off my speakers and headphones, using a virtual output when the test needs sound.
+
 Never start `kwin_wayland` on my session bus: when it exits it kills my desktop shortcuts. Run it as `XDG_CONFIG_HOME=$(mktemp -d) dbus-run-session kwin_wayland --virtual ...`.
 
 # Web

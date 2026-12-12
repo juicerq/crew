@@ -58,7 +58,7 @@ Aviso na fila de impressão:
 
 | Celular (390×844) | Notebook (1366×768) | Desktop (1920×1080) |
 | --- | --- | --- |
-| ![Aviso no celular](/tmp/pr/aviso-390.png) | ![Aviso no notebook](/tmp/pr/aviso-1366.png) | ![Aviso no desktop](/tmp/pr/aviso-1920.png) |
+| ![Aviso no celular](/var/tmp/notes-pr/aviso-390.png) | ![Aviso no notebook](/var/tmp/notes-pr/aviso-1366.png) | ![Aviso no desktop](/var/tmp/notes-pr/aviso-1920.png) |
 ~~~
 
 Reuse captures of the final revision made earlier in the task. If captures are missing, use [agent-browser](../agent-browser/SKILL.md), which prefers product-native tools, against the changed checkout. Capture the relevant action and outcome, adding before/after views when they clarify the result. Inspect screenshots, play videos, and inspect converted files before attaching them.
