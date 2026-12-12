@@ -38,7 +38,7 @@ report stay in the user's language.
   remained, and make the fix you would have made in round 1. These are no
   reason to relabel it, decline it, defer it, or hand it to the user: no round
   left, the round a fix would open, a fix that would go unreviewed, losing
-  `Sol verdict: approved`, or another thread about to touch the same code.
+  the approval line, or another thread about to touch the same code.
   Leave a fix out for this only when you cannot verify it in this session.
 - Stop early if a round returns only nits or follow-ups, once the ones you
   agree with are fixed and no fix changed behavior code. Declined nits,
@@ -62,8 +62,9 @@ Otherwise stop and ask.
 
 Find the base after `git fetch origin`:
 
-- PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch
-  only if clean. Confirm `HEAD` is the PR head, or ahead only by this
+- PR: use the host's PR tools for the base branch and head SHA, or
+  `gh pr view <n> --json baseRefName,headRefOid` if unavailable. Check out
+  the branch only if clean. Confirm `HEAD` is the PR head, or ahead only by this
   change. Base: `git merge-base HEAD origin/<baseRefName>`.
 - Local: `git merge-base HEAD origin/<default-branch>`. No remote: a base
   the user names, or `HEAD` for uncommitted changes only.
@@ -75,7 +76,9 @@ missing or pre-failing checks in the brief.
 
 ## 2. Start Sol
 
-Call `orchestrator_capabilities`. Select GPT-6.2 Sol (`gpt-6.2-sol`) unless
+Use the thread's `orchestrator_capabilities` result. If missing, call it
+once even if unlisted. Follow the host's refresh rules.
+Select GPT-6.2 Sol (`gpt-6.2-sol`) unless
 the user named another version, and use the same model for both reviewers.
 Each round, start its reviewers with `delegate_task`
 (`role: "review"`, `mode: "async"`), one call per reviewer. On every call,
@@ -92,20 +95,25 @@ Save each `taskId`. New `clientRequestId` per call.
 `childThreadId` is storage, not the next target. Do not use
 `t3_thread_send`, `create_threads`, or `t3_thread_launch` for review.
 
-If T3 tools are not listed, try one direct capability call. If no route
-runs Sol with both settings, run both reviewers on Claude Opus 5.5
-(`claude-opus-5-5`) with `target.options` set to `{"effort": "high"}`, and
-tell the user Sol was unavailable and why. If Opus is unavailable too, report
-the blocker. Do not use any other model or silently change the effort or
-service tier.
+When a quota error gives a reset time, record it in the ledger for the
+affected provider instance, model and account if known. Until then, retry
+that route only at the user's request or on evidence of recovery. A model
+listing does not show quota.
+
+If Sol cannot run with both settings, tell the user why. Only when the
+host and user allow fallback, run the round's reviewers on Claude Opus 5.5
+(`claude-opus-5-5`) with `target.options` set to `{"effort": "high"}`.
+If fallback is prohibited or unavailable, report the blocker. Do not use
+any other model or silently change the effort or service tier.
 
 Do not edit scoped files while review runs. Wait for the notice of every
 reviewer in the round. Do not poll or start other reviewers. Each turn you end to wait is a
 message the user skips: write one line with the round, a few words on what
 you fixed, and the reviewers you wait on. Findings, fixes, checks, and
 commits go only in the final report. Timeout, error, or no reply is not
-approval. When a reviewer fails, cancel it, verify it stopped, and restart
-only that reviewer with the ledger.
+approval. For a transient failure, stop the failed reviewer and restart only
+that reviewer with the ledger. For a model change, stop outstanding work
+from that round before restarting it.
 
 Round 1 briefs (T3 children get no history). Resolve the repo's code
 conventions to absolute paths for the quality brief. Look for a root
@@ -290,21 +298,23 @@ Do not push during the loop. Push after Agreed or Closed without approval only
 if the user asked to push, ship, or update the PR. If you push to a PR, add
 above the model blurb:
 
-`Reviewed with sol-loop: <N> rounds with <model>. Sol verdict: approved`.
+`Reviewed with sol-loop: <N> rounds with <model>.`
 
-Add `on <effort>` only if verified. Closed without approval leaves out
-`Sol verdict: approved`, and the report names each fix no round covers.
+List the models used. Add `on <effort>` only if verified. For Agreed,
+append `<model> verdict: approved` naming the correctness reviewer that
+approved the final behavior diff. For Closed without approval, omit the
+verdict and name each fix no round covers in the report.
 
-The approval covers only the diff Sol reviewed. When behavior code changes
+The approval covers only the reviewed diff. When behavior code changes
 after the loop ends, whichever way it ended, such as a follow-up request, a fix
 after approval, or a rebase conflict, review the change since the last reviewed diff in a new loop
 with both reviewers before the next push or merge, within the per-PR total
-under Budget. With that total spent, remove `Sol verdict: approved` from the PR
+under Budget. With that total spent, remove the approval verdict from the PR
 body and judge the change as Closed without approval or Stuck. Send each its
 round 1 brief, the previous ledger, and that change, scoped and worded as in
 step 4, except that correctness questions the design of that change, then
 update the review line to the total rounds. If the user asks to push or merge without that review,
-remove `Sol verdict: approved` from the PR body and tell the user which
+remove the approval verdict from the PR body and tell the user which
 change the approval does not cover.
 
 Report: rounds, model, what each reviewer changed, diff size before/after,

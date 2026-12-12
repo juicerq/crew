@@ -13,7 +13,7 @@ Cover the path the user names, defaulting to the whole repository. Read the proj
 Search in two ways, because each misses what the other finds:
 
 - A structural scan with the project's linter, `ast-grep`, or `rg` for syntax such as nested ternaries, long `&&`/`||` chains, reassigned parameters, and `useEffect` calls that only set state.
-- Reading by area with subagents, one area each with disjoint paths, such as API, front-end routes, and components with hooks. Reading finds what syntax cannot show: the same create and edit flow implemented twice, label, color, and tooltip decided in separate switches for one classification, or keys and values split into parallel arrays and rejoined by index.
+- Read by area. Keep part of the investigation yourself and delegate only independent areas with disjoint paths that warrant parallel work. Reading finds what syntax cannot show, such as two implementations of the same edit flow or separate switches for the label, color, and tooltip of one classification.
 
 A scan hit is a candidate, not a finding. Read each one in its file and drop the ones the code needs, such as an effect that synchronizes with something outside React. Merge occurrences of one pattern into a single finding that lists every location.
 
@@ -29,7 +29,7 @@ Skip a change that is only shorter or that splits code into functions to reduce 
 
 Work in an isolated worktree based on the main branch. Keep the cleanup in its own PR. Unrelated feature work stays out of it even when it touches the same files.
 
-When areas are independent, split them among subagents with disjoint files. Keep the lint configuration and the final integration with the parent agent.
+When possible, have the same agents implement and verify the changes in their areas. The parent owns lint configuration, integration and the checks on the combined change.
 
 Put mechanical formatting in its own commit, apart from logic changes. Then a syntax-tree comparison can show that the formatting commit changed nothing else, and the logic diff stays small enough to review.
 
