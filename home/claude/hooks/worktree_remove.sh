@@ -16,5 +16,4 @@ git_common=$(git -C "$path" rev-parse --path-format=absolute --git-common-dir 2>
 
 repo_root=$(dirname "$git_common")
 
-git -C "$repo_root" worktree remove --force "$path" >&2
-git -C "$repo_root" worktree prune >&2
+git -C "$repo_root" worktree remove "$path" >&2

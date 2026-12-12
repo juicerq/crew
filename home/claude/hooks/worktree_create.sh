@@ -20,13 +20,15 @@ repo_root=$(git -C "$cwd" rev-parse --show-toplevel 2>/dev/null) || {
 repo=$(basename "$repo_root")
 dir="$HOME/worktrees/$repo/${name//\//-}"
 
-if git -C "$repo_root" worktree list --porcelain | grep -qxF "worktree $dir"; then
-  echo "$dir"
-  exit 0
-fi
-
-if [[ -e $dir ]]; then
-  echo "WorktreeCreate: $dir already exists and is not a worktree of $repo_root" >&2
+if [[ -e $dir || -L $dir ]]; then
+  if [[ -f "$dir/.git" && ! -L "$dir" ]] &&
+    git -C "$repo_root" worktree list --porcelain -z | grep -zxF "worktree $dir" >/dev/null &&
+    [[ $(git -C "$dir" symbolic-ref --quiet HEAD) == "refs/heads/$name" ]] &&
+    [[ $(git -C "$dir" rev-parse --path-format=absolute --git-common-dir) -ef $(git -C "$repo_root" rev-parse --path-format=absolute --git-common-dir) ]]; then
+    echo "$dir"
+    exit 0
+  fi
+  echo "WorktreeCreate: $dir is occupied. Expected a worktree of $repo_root on branch $name." >&2
   exit 1
 fi
 
