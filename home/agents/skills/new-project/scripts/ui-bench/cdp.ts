@@ -6,14 +6,14 @@ interface Target {
 interface Reply {
 	id?: number;
 	result?: { result?: { value?: unknown }; exceptionDetails?: unknown };
+	error?: { message: string };
 }
 
-export interface Session {
+interface Session extends AsyncDisposable {
 	evaluate: (expression: string) => Promise<unknown>;
-	close: () => Promise<void>;
 }
 
-async function freePort(): Promise<number> {
+function freePort(): number {
 	const probe = Bun.listen({ hostname: "127.0.0.1", port: 0, socket: { data() {} } });
 	const port = probe.port;
 	probe.stop(true);
@@ -21,62 +21,67 @@ async function freePort(): Promise<number> {
 	return port;
 }
 
-async function pageTarget(port: number): Promise<Target> {
-	for (let attempt = 0; attempt < 200; attempt++) {
+async function pageTarget(port: number, app: Bun.Subprocess): Promise<Target> {
+	const signal = AbortSignal.timeout(3000);
+
+	while (!signal.aborted && app.exitCode === null) {
 		try {
-			const targets: Target[] = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+			const targets: Target[] = await (await fetch(`http://127.0.0.1:${port}/json`, { signal })).json();
 			const page = targets.find((candidate) => candidate.type === "page");
 
 			if (page) {
 				return page;
 			}
 		} catch {
-			await Bun.sleep(50);
+			if (signal.aborted) {
+				break;
+			}
 		}
+		await Bun.sleep(25);
 	}
 
-	throw new Error("no page appeared");
+	throw new Error("no window appeared");
 }
 
-export async function launch(
-	command: readonly string[],
-	cwd: string,
-	extraEnv: Record<string, string>,
-): Promise<Session> {
-	const port = await freePort();
-	const env = {
-		...Object.fromEntries(Object.entries(process.env).filter(([name]) => name !== "ELECTRON_RUN_AS_NODE")),
-		...extraEnv,
-	};
-	const app = Bun.spawn(
-		[...command, "--ozone-platform=headless", "--disable-gpu", `--remote-debugging-port=${port}`],
-		{ cwd, env, stdout: "ignore", stderr: "ignore" },
-	);
-
-	const page = await pageTarget(port);
-	const socket = new WebSocket(page.webSocketDebuggerUrl);
-	await new Promise((resolve) => socket.addEventListener("open", resolve, { once: true }));
-
+async function connect(socket: WebSocket): Promise<Session["evaluate"]> {
+	const ready = Promise.withResolvers<void>();
+	const pending = new Map<number, PromiseWithResolvers<unknown>>();
 	let nextId = 0;
-	const pending = new Map<number, (reply: Reply) => void>();
 
-	socket.addEventListener("message", (event) => {
+	socket.onopen = () => ready.resolve();
+	socket.onclose = socket.onerror = () => {
+		const error = new Error("Electron debugger disconnected");
+		ready.reject(error);
+		for (const request of pending.values()) {
+			request.reject(error);
+		}
+	};
+	socket.onmessage = (event) => {
 		const reply: Reply = JSON.parse(String(event.data));
-		const resolve = reply.id === undefined ? undefined : pending.get(reply.id);
-		resolve?.(reply);
-	});
+		const request = reply.id === undefined ? undefined : pending.get(reply.id);
+		if (reply.error || reply.result?.exceptionDetails) {
+			request?.reject(new Error(reply.error?.message ?? JSON.stringify(reply.result?.exceptionDetails).slice(0, 400)));
+		} else {
+			request?.resolve(reply.result?.result?.value);
+		}
+	};
 
-	const evaluate = (expression: string) =>
-		new Promise<unknown>((resolve, reject) => {
-			const id = ++nextId;
-			pending.set(id, (reply) => {
-				if (reply.result?.exceptionDetails) {
-					reject(new Error(JSON.stringify(reply.result.exceptionDetails).slice(0, 400)));
-					return;
-				}
+	const timer = setTimeout(() => ready.reject(new Error("Electron debugger did not connect")), 3000);
+	try {
+		await ready.promise;
+	} finally {
+		clearTimeout(timer);
+	}
 
-				resolve(reply.result?.result?.value);
-			});
+	async function evaluate(expression: string): Promise<unknown> {
+		if (socket.readyState !== WebSocket.OPEN) {
+			throw new Error("Electron debugger disconnected");
+		}
+		const id = ++nextId;
+		const request = Promise.withResolvers<unknown>();
+		pending.set(id, request);
+		const timer = setTimeout(() => request.reject(new Error(`Renderer timed out: ${expression.slice(0, 100)}`)), 10000);
+		try {
 			socket.send(
 				JSON.stringify({
 					id,
@@ -84,13 +89,62 @@ export async function launch(
 					params: { expression, awaitPromise: true, returnByValue: true },
 				}),
 			);
-		});
+			return await request.promise;
+		} finally {
+			clearTimeout(timer);
+			pending.delete(id);
+		}
+	}
 
-	const close = async () => {
-		socket.close();
+	return evaluate;
+}
+
+export async function launch(
+	command: readonly string[],
+	cwd: string,
+	extraEnv: Record<string, string> = {},
+): Promise<Session> {
+	await using cleanup = new AsyncDisposableStack();
+	const port = freePort();
+	const env = { ...process.env, ...extraEnv };
+	delete env.ELECTRON_RUN_AS_NODE;
+	const app = Bun.spawn(
+		[...command, "--ozone-platform=headless", "--mute-audio", "--disable-gpu", `--remote-debugging-port=${port}`],
+		{ cwd, env, stdout: "ignore", stderr: "pipe" },
+	);
+
+	let diagnostics = "";
+	const log = new AbortController();
+	const sink = new WritableStream<Uint8Array>({
+		write(chunk) {
+			if (diagnostics.length < 600) {
+				diagnostics += new TextDecoder().decode(chunk.subarray(0, 600 - diagnostics.length));
+			}
+		},
+	});
+	void app.stderr.pipeTo(sink, { signal: log.signal }).catch((error) => {
+		if (!log.signal.aborted) {
+			console.error(error);
+		}
+	});
+
+	cleanup.defer(async () => {
 		app.kill();
+		const timer = setTimeout(() => app.kill("SIGKILL"), 1000);
 		await app.exited;
-	};
+		clearTimeout(timer);
+		log.abort();
+	});
 
-	return { evaluate, close };
+	const page = await pageTarget(port, app).catch((error) => {
+		if (diagnostics) {
+			console.error(diagnostics);
+		}
+		throw error;
+	});
+	const socket = new WebSocket(page.webSocketDebuggerUrl);
+	cleanup.defer(() => socket.close());
+	const evaluate = await connect(socket);
+	const session = cleanup.move();
+	return { evaluate, [Symbol.asyncDispose]: () => session.disposeAsync() };
 }

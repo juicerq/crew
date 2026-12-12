@@ -5,7 +5,7 @@ Speed is a requirement of every project, set when the project starts and checked
 ## Measure
 
 - Startup: `bun ~/.agents/skills/new-project/scripts/electron-smoke.ts <app-dir | packaged executable> "<text>" --runs 15` prints the median time from launch until the window shows the text. Compare it with an empty Electron app measured the same way, since Electron's own start dominates.
-- Renderer throughput: `scripts/ui-bench` renders and updates a 1,000 and 10,000 row table in effect/ui and in React, and prints the median of each operation. Copy it to `/var/tmp/ui-bench`, run `bun add --exact effect`, `bun add react react-dom`, `bun add -d vite electron`, `node node_modules/electron/install.js` (Bun skips Electron's own install script), `bunx vite build`, then `bun run.ts react` and `bun run.ts effect`.
+- Renderer throughput: `scripts/ui-bench` renders and updates a 1,000 and 10,000 row table in effect/ui and in React, and prints the median of each operation across 15 rounds by default. Copy it to a fresh directory under `/var/tmp`, run `bun add --exact effect`, `bun add react react-dom`, `bun add -d vite electron`, `node node_modules/electron/install.js` (Bun skips Electron's own install script), `bunx vite build`, then `bun run.ts react` and `bun run.ts effect`.
 
 ## Startup
 
@@ -47,23 +47,22 @@ The client must set `concurrency`. Its default is one call in flight, which turn
 
 ## Renderer
 
-Each operation rendered a table of keyed rows to a settled DOM and a forced layout, in headless Electron, median of 15 rounds, repeated three times. React was 19.3.1 production with `memo` rows and `useReducer`. effect/ui used `h.lazy` rows, as its guide shows.
+Historical measurements from headless Electron with keyed rows and a forced layout. In the original script, a 15-round run measured the 10,000-row operations seven times and the counter twice. The replacement measurement is omitted because the old script could finish before the rows changed. React was 19.3.1 production with `memo` rows and `useReducer`. effect/ui used `h.lazy` rows, as its guide shows.
 
 | Operation | React | effect/ui |
 | --- | --- | --- |
 | create 1,000 rows | 13.7 ms | 12.4 ms |
-| replace 1,000 rows | 15.9 ms | 14.1 ms |
 | update every 10th of 1,000 | 2.0 ms | 1.8 ms |
 | select a row | 0.4 ms | 0.3 ms |
 | swap two rows | 13.4 ms | 1.6 ms |
 | remove a row | 1.6 ms | 1.4 ms |
 | append 1,000 rows | 14.7 ms | 13.9 ms |
-| clear 2,000 rows | 5.7 ms | 3.5 ms |
+| clear 1,999 rows | 5.7 ms | 3.5 ms |
 | create 10,000 rows | 261 ms | 142 ms |
 | clear 10,000 rows | 28 ms | 17 ms |
 | 10,000 clicks on a counter | 54 ms | 27 ms |
 
-effect/ui matched or beat React on every operation, with the widest gaps in swaps, large lists, and bursts of messages. The same table minified is 180 kB for effect/ui and 220 kB for React, and the template's renderer is 324 kB (110 kB gzipped) with effect/rpc and Schema. This does not cover real GPU painting, `VirtualList`, a long-running session, or Windows.
+The largest gaps in these runs favored effect/ui for swaps, large lists, and bursts of messages. The same table minified is 180 kB for effect/ui and 220 kB for React, and the template's renderer is 324 kB (110 kB gzipped) with effect/rpc and Schema. This does not cover real GPU painting, `VirtualList`, a long-running session, or Windows.
 
 The rules that keep a screen fast:
 

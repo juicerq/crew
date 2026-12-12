@@ -1,9 +1,10 @@
 import { launch } from "./cdp.ts";
+import { median } from "./stats.ts";
 
 const page = process.argv[2];
 const rounds = Number(process.argv[3] ?? 15);
 
-if (page !== "react" && page !== "effect") {
+if ((page !== "react" && page !== "effect") || !Number.isInteger(rounds) || rounds < 1) {
 	console.error("usage: bun run.ts <react|effect> [rounds]");
 	process.exit(2);
 }
@@ -27,10 +28,6 @@ const harness = `
 				}
 			});
 			observer.observe(document.getElementById("app"), { childList: true, subtree: true, characterData: true, attributes: true });
-			if (done()) {
-				observer.disconnect();
-				resolve();
-			}
 		});
 		document.getElementById(buttonId).click();
 		await finished;
@@ -42,7 +39,10 @@ const harness = `
 	}
 
 	window.__bench = {
-		create: (buttonId, count) => run(buttonId, () => rows().length === count),
+		create: (buttonId, count) => {
+			const previous = id(0);
+			return run(buttonId, () => rows().length === count && id(0) !== previous);
+		},
 		update10th: () => run("update10th", () => label(990).endsWith("!!!") && label(0).endsWith("!!!")),
 		select: (buttonId, index) => run(buttonId, () => rows()[index]?.className === "danger"),
 		swap: () => {
@@ -86,21 +86,26 @@ const harness = `
 })()
 `;
 
-const median = (values: number[]): number => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)] ?? 0;
 const samples: Record<string, number[]> = {};
 
-const session = await launch([`${here}/node_modules/electron/dist/electron`, "."], `${here}/host`, {
+await using session = await launch([`${here}/node_modules/electron/dist/electron`, "."], `${here}/host`, {
 	BENCH_PAGE: `${here}/dist/${page}.html`,
 });
 
-for (let attempt = 0; attempt < 100 && !(await session.evaluate("!!document.getElementById('create1k')").catch(() => false)); attempt++) {
+for (let attempt = 0; !(await session.evaluate("!!document.getElementById('create1k')")); attempt++) {
+	if (attempt >= 100) {
+		throw new Error(`Benchmark did not load: ${page}`);
+	}
 	await Bun.sleep(50);
 }
 
 await session.evaluate(harness);
 
 async function measure(name: string, call: string): Promise<void> {
-	const elapsed = Number(await session.evaluate(`window.__bench.${call}`));
+	const elapsed = await session.evaluate(`window.__bench.${call}`);
+	if (typeof elapsed !== "number" || !Number.isFinite(elapsed)) {
+		throw new Error(`Invalid measurement: ${name}`);
+	}
 	(samples[name] ??= []).push(elapsed);
 }
 
@@ -118,21 +123,20 @@ for (let round = 0; round < rounds; round++) {
 	await measure("swap two rows of 1,000", "swap()");
 	await measure("remove a row of 1,000", "remove()");
 	await measure("append 1,000 rows to 999", "append()");
-	await measure("clear 2,000 rows", "clear()");
+	await measure("clear 1,999 rows", "clear()");
 }
 
-for (let round = 0; round < Math.max(5, Math.floor(rounds / 2)); round++) {
+for (let round = 0; round < rounds; round++) {
 	await measure("create 10,000 rows", "create('create10k', 10000)");
 	await measure("clear 10,000 rows", "clear()");
 }
 
-await measure("10,000 clicks on a counter", "increment(10000)");
-await measure("10,000 clicks on a counter, again", "increment(10000)");
+for (let round = 0; round < rounds; round++) {
+	await measure("10,000 clicks on a counter", "increment(10000)");
+}
 
 await session.evaluate("window.__bench.create('create10k', 10000)");
 const heap = Number(await session.evaluate("window.__bench.heapMB()"));
-await session.close();
 
 const medians = Object.fromEntries(Object.entries(samples).map(([name, values]) => [name, Math.round(median(values) * 10) / 10]));
-console.log(JSON.stringify({ page, medianMs: medians, heapMBWith10000Rows: Math.round(heap * 10) / 10 }));
-process.exit(0);
+console.log(JSON.stringify({ page, rounds, medianMs: medians, heapMBWith10000Rows: Math.round(heap * 10) / 10 }));

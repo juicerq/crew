@@ -19,7 +19,7 @@ For a kind without a template, apply the bases, say which base is missing, and s
 
 ## Scaffold a desktop app
 
-1. `cp -a templates/desktop ~/projects/<name>`, then `git init` inside it. The hook installer needs the repository before any install.
+1. `cp -a templates/desktop/. ~/projects/<name>/`, then `git init` inside it. The hook installer needs the repository before any install.
 2. Replace the placeholders in every file `grep -rlE '__[A-Z_]+__' .` lists: `__NAME__` is the directory name, `__PRODUCT_NAME__` the display name, `__DESCRIPTION__` one sentence, `__OWNER__` is `juicerq`, `__AUTHOR__` is `git config user.name` followed by `<git config user.email>`, `__BUN_VERSION__` is `bun --version`. The same grep must then find nothing. Do not write the email anywhere else.
 3. Install in this order, as [toolchain](bases/toolchain.md) explains:
 
@@ -37,7 +37,7 @@ Do not commit, create a GitHub repository, or push; the user decides when. Repor
 
 ## The renderer is effect/ui
 
-The template renders with `effect/ui`, Effect's own UI framework. It is experimental and can break in a patch release, which [effect](bases/effect.md) explains. When the user asks for the React stack instead, use `~/projects/bankai` as the reference, since no template exists for it.
+The template renders with `effect/ui`, Effect's own UI framework. It is experimental and can break in a patch release, which [effect](bases/effect.md) explains. When the user asks for React, adapt the renderer in the desktop template. There is no separate React template.
 
 ## Keep the bases current
 

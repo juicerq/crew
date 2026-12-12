@@ -1,6 +1,6 @@
 # Toolchain
 
-Shared by every TypeScript project. Each statement here comes from the user's current projects (bankai, mimo, mimo-tui, check) or was verified by scaffolding `templates/desktop` and running it.
+Shared by every TypeScript project.
 
 ## Versions
 
