@@ -53,7 +53,7 @@
     "prototype": "on",
     "restate": "on",
     "retro": "on",
-    "sol-loop": "on",
+    "loop-review": "on",
     "teach": "on",
     "writing-for-agents": "on",
     "anthropic-skills:built-in-browser": "off",
@@ -78,8 +78,8 @@
     "pr": "on",
     "full-takecare": "on",
     "full-yolo": "on",
-    "write-for-me": "on",
     "show-options": "on",
+    "standards": "on",
     "new-project": "on"
   },
   "disableBundledSkills": true,

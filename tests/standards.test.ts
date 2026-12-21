@@ -1,0 +1,132 @@
+import { expect, test } from "bun:test";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+
+const root = resolve(import.meta.dir, "..");
+const skills = join(root, "home/agents/skills");
+const read = (path: string) => readFileSync(path, "utf8");
+
+function destinations(source: string) {
+	const links = new Set<string>();
+	Bun.markdown.render(read(source), {
+		link(label, { href }) {
+			if (/^[a-z][\w+.-]*:/i.test(href)) {
+				return label;
+			}
+			const [path, anchor] = href.split("#");
+			const target = path ? resolve(dirname(source), decodeURIComponent(path)) : source;
+			expect(existsSync(target), `${source} → ${href}`).toBe(true);
+			if (anchor) {
+				const html = Bun.markdown.html(read(target), { headings: { ids: true } });
+				expect(html, `${source} → ${href}`).toContain(`id="${decodeURIComponent(anchor)}"`);
+			}
+			links.add(target);
+			return label;
+		},
+	}, { tables: true });
+	return links;
+}
+
+test("the index reaches every engineering guide and local links resolve from the reader's path", () => {
+	const index = join(skills, "standards/INDEX.md");
+	const reachable = new Set([index]);
+	for (const page of reachable) {
+		for (const destination of destinations(page)) {
+			if (destination.endsWith(".md")) {
+				reachable.add(destination);
+			}
+		}
+	}
+	const files = new Bun.Glob("standards/**/*.md").scanSync({ cwd: root });
+	for (const relative of files) {
+		if (relative === "standards/SKILL.md" || relative.startsWith("standards/templates/")) {
+			continue;
+		}
+		expect(reachable).toContain(join(skills, relative));
+	}
+	expect(destinations(join(skills, "standards/SKILL.md"))).toContain(index);
+	expect(destinations(join(skills, "new-project/SKILL.md"))).toContain(index);
+});
+
+test("an earlier scaffold can follow each original path into the shared library", () => {
+	const guides = {
+		code: "code.md",
+		desktop: "technologies/electron.md",
+		effect: "technologies/effect.md",
+		performance: "technologies/electron-performance.md",
+		toolchain: "technologies/bun.md",
+	};
+	for (const [topic, guide] of Object.entries(guides)) {
+		const file = join(skills, "new-project/bases", topic + ".md");
+		expect(destinations(file)).toContain(join(skills, "standards", guide));
+	}
+});
+
+test("agents can discover standards while scaffolding stays manual", () => {
+	for (const name of ["standards", "new-project"]) {
+		const path = join(skills, name);
+		const header = read(join(path, "SKILL.md")).split(/^---$/m)[1];
+		if (!header) {
+			throw new Error(`Missing frontmatter in ${path}/SKILL.md`);
+		}
+		const manual = name === "new-project";
+		const metadata = Bun.YAML.parse(header);
+		expect(metadata).toMatchObject({ name, description: expect.any(String) });
+		if (manual) {
+			expect(metadata).toHaveProperty("disable-model-invocation", true);
+		} else {
+			expect(metadata).not.toHaveProperty("disable-model-invocation", true);
+		}
+		const codex = Bun.YAML.parse(read(join(path, "agents/openai.yaml")));
+		expect(codex).toHaveProperty("policy.allow_implicit_invocation", !manual);
+	}
+});
+
+test("the desktop typecheck follows references and detects edits even with a check script", () => {
+	const cwd = mkdtempSync("/var/tmp/crew-typecheck-");
+	try {
+		const desktop = join(skills, "standards/templates/desktop");
+		const { scripts } = JSON.parse(read(join(desktop, "package.json")));
+		writeFileSync(
+			join(cwd, "package.json"),
+			JSON.stringify({ scripts: { typecheck: scripts.typecheck, check: "exit 29" } }),
+		);
+		writeFileSync(join(cwd, "tsconfig.json"), JSON.stringify({ files: [], references: [{ path: "./app.json" }] }));
+		writeFileSync(join(cwd, "app.json"), JSON.stringify({ compilerOptions: { noEmit: true }, files: ["app.ts"] }));
+		const check = (value: string) => {
+			writeFileSync(join(cwd, "app.ts"), `export const count: number = ${value};\n`);
+			return Bun.spawnSync([process.execPath, "run", "typecheck"], { cwd });
+		};
+		expect(check("1").success).toBe(true);
+		const invalid = check('"oops"');
+		expect(invalid.success).toBe(false);
+		expect(invalid.stdout.toString() + invalid.stderr.toString()).toContain("TS2322");
+		expect(check("2").success).toBe(true);
+	} finally {
+		rmSync(cwd, { recursive: true, force: true });
+	}
+});
+
+test("AOT comparison forwards arguments and refuses to time a command whose output changes", () => {
+	const cwd = mkdtempSync("/var/tmp/crew-compare-");
+	try {
+		const script = join(skills, "standards/scripts/compare-aot.ts");
+		const entry = join(cwd, "program.ts");
+		const compare = () => Bun.spawnSync([process.execPath, script, entry, "two words"], { cwd });
+		writeFileSync(entry, 'if (Bun.argv[2] !== "two words") process.exit(2);\nconsole.log(Bun.argv[2]);\n');
+		const result = compare();
+		expect(result.success, result.stderr.toString()).toBe(true);
+		expect(JSON.parse(result.stdout.toString())).toMatchObject({
+			buildMs: expect.any(Number),
+			sourceMs: { median: expect.any(Number) },
+			aotMs: { median: expect.any(Number) },
+		});
+		writeFileSync(entry, "console.error(process.pid);\n");
+		const unstable = compare();
+		expect(unstable.success).toBe(false);
+		expect(unstable.stderr.toString()).toContain("Output changed");
+		expect(unstable.stdout.byteLength).toBe(0);
+	} finally {
+		rmSync(cwd, { recursive: true, force: true });
+	}
+});

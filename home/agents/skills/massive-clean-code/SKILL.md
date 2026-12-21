@@ -49,6 +49,6 @@ For each logic change, run the old and new versions on enumerated inputs with a 
 
 When a test fails, reproduce it on the base branch before calling it pre-existing. Report the reproduction with the result.
 
-Review the final diff at a named commit SHA through [sol-loop](../sol-loop/SKILL.md). Follow its rules for reviewing later changes. Publish through [pr](../pr/SKILL.md). Merge only when the user authorizes it.
+Review the final diff at a named commit SHA through [loop-review](../loop-review/SKILL.md). Follow its rules for reviewing later changes. Publish through [pr](../pr/SKILL.md). Merge only when the user authorizes it.
 
 In the final report, group the changes by pattern with their locations, name the lint rules added, list the checks and their results, and state any finding left out with its reason.

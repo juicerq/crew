@@ -9,7 +9,17 @@ trap 'rm -rf -- "$CREW_HOME"' EXIT
 account="$CREW_HOME/.claude-extra"
 mkdir -p "$account/skills/pr"
 touch "$account/.claude.json" "$account/CLAUDE.md" "$account/skills/pr/SKILL.md"
+ln -s "$CREW_HOME/.agents/skills/project-docs" "$account/skills/project-docs"
 ./install.sh >/dev/null
+test ! -L "$account/skills/project-docs"
+test "$account/skills/standards/INDEX.md" -ef standards/INDEX.md
+test "$account/skills/new-project/scripts/electron-smoke.ts" -ef standards/scripts/electron-smoke.ts
+test "$account/skills/new-project/templates/desktop/package.json" -ef standards/templates/desktop/package.json
+for skill in home/agents/skills/*/SKILL.md; do
+  path="${skill#home/agents/}"
+  test "$CREW_HOME/.agents/$path" -ef "$skill"
+  test "$CREW_HOME/.claude/$path" -ef "$skill"
+done
 rm "$CREW_HOME/.claude/CLAUDE.md"
 home/claude/scripts/sync-account.sh "$CREW_HOME/.claude"
 test "$CREW_HOME/.claude/CLAUDE.md" -ef home/agents/AGENTS.md
@@ -25,6 +35,7 @@ test ! -L "$account/CLAUDE.md"
 test ! -L "$account/skills/pr"
 jq -e --arg path "$CREW_HOME/.claude/CLAUDE.md" '
   .claudeMdExcludes == ["local", $path] and .skillOverrides.pr == "off"
+  and .skillOverrides.standards == "on" and (.skillOverrides | has("project-docs") | not)
 ' "$account/settings.json" >/dev/null
 
 repo="$CREW_HOME/test repo"
@@ -74,3 +85,9 @@ python3 home/claude/scripts/cc-digest.py "$CREW_HOME/session.jsonl" > "$CREW_HOM
 grep -qx 'request' < <(grep -A1 '^## Primeira mensagem' "$CREW_HOME/digest")
 grep -qx -- '- 1x saved' "$CREW_HOME/digest"
 if grep -E 'failed|private output|summary' "$CREW_HOME/digest"; then exit 1; fi
+
+if command -v bun >/dev/null; then
+  bun test tests/standards.test.ts
+else
+  printf 'Skipped standards tests. Install Bun 1.5 to run them.\n' >&2
+fi

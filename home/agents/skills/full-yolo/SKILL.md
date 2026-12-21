@@ -5,7 +5,7 @@ description: The user says "full-yolo", or asks to merge yolo in any wording suc
 
 Take the user's task from its current state to a merged PR. Only an explicit "full-yolo" or merge-yolo request ("mergeia yolo", "mergear yolo") grants the merge; any other handoff uses [full-takecare](../full-takecare/SKILL.md), which leaves the merge to the user. Installing or discussing the skill does not invoke it.
 
-Follow [full-takecare](../full-takecare/SKILL.md) from the start through its readiness check, with the changes below. Its rules for scope, verification, Sol review, publication, review threads, watching, and questions still apply.
+Follow [full-takecare](../full-takecare/SKILL.md) from the start through its readiness check, with the changes below. Its rules for scope, verification, review, publication, review threads, watching, and questions still apply.
 
 ## Merge authorization
 
@@ -31,4 +31,4 @@ When branch protection requires a billing-failed check and refuses the merge, le
 
 Merge when full-takecare's readiness requirements hold on the final head, with local runs replacing billing-failed checks. After merging, read the PR again to confirm its state and merge commit, then call `unwatch_pull_request` in T3 Code.
 
-Report one verdict: **Merged**, or **Blocked** with the actual blocker and what is needed. Include the PR link, the merge commit or final head SHA, verification evidence, the billing-failed checks with the local commands and results that replaced them, unverified steps, the Sol outcome, and decisions made for the user.
+Report one verdict: **Merged**, or **Blocked** with the actual blocker and what is needed. Include the PR link, the merge commit or final head SHA, verification evidence, the billing-failed checks with the local commands and results that replaced them, unverified steps, the review outcome, and decisions made for the user.

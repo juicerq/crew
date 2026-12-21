@@ -1,0 +1,6 @@
+[fmt]
+useTabs = true
+printWidth = 120
+
+[lint]
+typeAware = true

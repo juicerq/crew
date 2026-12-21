@@ -1,6 +1,7 @@
 ---
 name: decisions
-description: "Walk the user through open decisions strictly one per message in plain Markdown: pick at the top, spaced prose, concrete visuals, no question widgets or trigger boilerplate."
+description: Walk through open decisions one message at a time.
+disable-model-invocation: true
 ---
 
 # Decisions

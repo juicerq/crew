@@ -5,7 +5,7 @@ description: The user says "full-takecare" or "toma conta", or explicitly asks y
 
 Take the user's task from its current state to an open PR ready for the user to merge, unless "When the task is an error" ends it without one. Do not stop to discuss the approach; ask only under the conditions in "Readiness and handoff". Installing or discussing the skill does not invoke it.
 
-This skill, the skills it loads, and the Sol reviewers' replies are in English. Every progress note and the final report still go to the user in their language.
+This skill, the skills it loads, and the reviewers' replies are in English. Every progress note and the final report still go to the user in their language.
 
 ## Authorization and scope
 
@@ -36,9 +36,9 @@ If the environment prevents a check, distinguish what passed from what remains u
 
 ## Review and publish
 
-When [pr](../pr/SKILL.md) requires a Sol review, use [sol-loop](../sol-loop/SKILL.md) on the final diff and fix supported findings under its rules, including when its round budget ends. Follow its rules for later changes; an exhausted review budget is not approval.
+When [pr](../pr/SKILL.md) requires a review, use [loop-review](../loop-review/SKILL.md) on the final diff and fix supported findings under its rules, including when its round budget ends. Follow its rules for later changes; an exhausted review budget is not approval.
 
-Fetch the target branch and rebase onto its latest commit before publication. Recheck behavior changes and meaningful conflict fixes, and have Sol review them when its rules require it. If an existing PR targets a feature branch, preserve that target.
+Fetch the target branch and rebase onto its latest commit before publication. Recheck behavior changes and meaningful conflict fixes, and review them again when `loop-review` requires it. If an existing PR targets a feature branch, preserve that target.
 
 Use [pr](../pr/SKILL.md) to prepare the title and description, publish the PR, and confirm its state. Keep the description consistent with that skill's format. Keep verification evidence in the handoff or CI.
 
@@ -58,13 +58,13 @@ Fetch the target branch and read the live PR again. Confirm its head and base ma
 
 - Evidence covers the final diff, including fixes made after review or rebase.
 - Required checks passed and review bots finished; findings are fixed or dismissed with written reasons.
-- sol-loop ended as Agreed or Closed without approval for the current behavior diff, and is not Stuck. After Closed without approval, the handoff names each fix no round covers. A diff that changes no behavior needs no approval; the handoff says the review was skipped.
+- loop-review ended as Agreed or Closed without approval for the current behavior diff, and is not Stuck. After Closed without approval, the handoff names each fix no round covers. A diff that changes no behavior needs no approval; the handoff says the review was skipped.
 - No human review requests changes and no review thread remains unresolved.
 - The branch is current with its target and GitHub reports it as mergeable.
 - The PR is open, is not a draft, and has neither auto-merge nor merge queue enabled.
 
 Check whether target commits landed after the checks ran; overlapping changes need fresh verification. If someone else merged or closed the PR, report its actual state.
 
-Report one verdict: **Ready to merge**, **Waiting for required approval** when only human approval remains, or **Blocked** with the actual blocker and what is needed. Include the PR link, final head SHA, verification evidence, Sol outcome, remaining risks, and decisions made for the user. State whether the PR is still open and unmerged.
+Report one verdict: **Ready to merge**, **Waiting for required approval** when only human approval remains, or **Blocked** with the actual blocker and what is needed. Include the PR link, final head SHA, verification evidence, review outcome, remaining risks, and decisions made for the user. State whether the PR is still open and unmerged.
 
 Ask only when a missing decision or access prevents progress, verification cannot establish readiness, or the next action exceeds this request, such as changing production, deleting data, closing a PR, or force-pushing another branch. Use an available question tool with the blocker, PR link, and recommended option. If an answer is required, wait for it; otherwise leave the PR open and explain the limitation.

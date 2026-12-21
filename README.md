@@ -17,6 +17,7 @@ The installer is idempotent. Before it links a path, it moves anything already t
 ## Layout
 
 ```
+standards/ engineering library, desktop template and measurements
 home/      everything here is linked into your home directory
   agents/  -> ~/.agents   global AGENTS.md, skills
   claude/  -> ~/.claude   settings, hooks, themes, output styles, statusline
@@ -39,10 +40,20 @@ What one account alone should have stays in its directory, never in the repo:
 - Instructions: a real `CLAUDE.md` in the account directory, in place of the link. Import the shared file in it with `@~/.agents/AGENTS.md`.
 - Skills: a real directory inside its `skills/`. It wins over a repo skill with the same name. To turn a repo skill off, set it to `"off"` under `skillOverrides` in `settings.conta.json`.
 
+## Engineering standards
+
+The [engineering index](standards/INDEX.md) is the starting point for personal engineering decisions. The [standards skill](standards/SKILL.md) uses the same directory through `~/.agents/skills/standards`. Both Claude Code and Codex can discover it. Local rules own decisions already made by a project.
+
+- In an existing repository, try `$standards Compare our verification workflow with my defaults. Show the gaps.` In Claude Code, use `/standards`.
+- To keep a lesson, say “incorpora isso nos meus padrões”. Change the relevant guide once. Applying it to other projects is a separate request.
+- For a new project, invoke [new-project](home/agents/skills/new-project/SKILL.md) explicitly. It uses the library's [desktop template](standards/templates/desktop). Earlier scaffolds still resolve their original guide and tool paths through links.
+
+Run `tests/crew.sh` to check installation and migration in a temporary home. With Bun 1.5 installed, it also checks [guide links, skill activation, the desktop type checker and the AOT comparison](tests/standards.test.ts). These tests need no package install.
+
 ## Highlights
 
 - **Engineering workflow.** Shared skills for design, implementation, investigation, review, and verification, with ideas adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). Project skills add the local business rules.
-- **Hand-off modes.** `full-takecare` takes a task to a PR ready to merge. `full-yolo` takes it through the merge. `sol-loop` reviews a change in a bounded loop.
+- **Hand-off modes.** `full-takecare` takes a task to a PR ready to merge. `full-yolo` takes it through the merge. `loop-review` reviews a change in a bounded loop.
 - **agent-browser.** Browser automation through T3 Code's preview tools, with the `agent-browser` CLI as a fallback. It keeps a local, gitignored `auth.md` that maps your apps to environments, emails, and login URLs. Passwords stay in the OS keyring.
 
 ## Worktree disk use
