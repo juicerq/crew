@@ -77,10 +77,10 @@ missing or pre-failing checks in the brief.
 Use the thread's `orchestrator_capabilities` result. If missing, call it
 once even if unlisted. Follow the host's refresh rules.
 Use the same model for both reviewers. Unless the user specifies otherwise,
-use Claude Opus 5.5 on Claude (`claude-opus-5-5`) with `target.options`
-set to `{"effort": "high"}`.
+use Claude Opus 5.6 on Claude (`claude-opus-5-6`) with `target.options`
+set to `{"effort": "xhigh"}`.
 
-If Opus is unavailable at high effort, including when quota runs out, tell
+If Opus is unavailable at xhigh effort, including when quota runs out, tell
 the user why and switch to GPT-6.3 Astra on Codex (`gpt-6.3-astra`) with
 `target.options` set to `{"reasoningEffort": "medium", "serviceTier": "default"}`.
 Restart the affected round on Astra and use it for the remaining rounds.
