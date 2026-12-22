@@ -35,7 +35,7 @@ For a proposed prevention, identify the real past mistake it would reject and wh
 
 Coding conventions belong in the project's `code-practices` skill or its existing `CODE_STANDARDS.md`. Follow the same conventions during implementation and review. Add to the one the project already has and do not start the other beside it.
 
-For a lesson confined to one project, propose [its local home](../standards/documentation.md). For a reusable decision, propose the relevant [standards topic](../standards/INDEX.md) and name a case where it would apply elsewhere. Use this setup's `home/agents/AGENTS.md` only for shared preferences that hold for both Claude Code and Codex. The installer links it as `~/.codex/AGENTS.md`, `~/.agents/AGENTS.md`, and `~/.claude/CLAUDE.md`.
+For a lesson confined to one project, propose [its local home](../standards/documentation.md). For a reusable decision, propose the relevant [standards topic](../standards/INDEX.md) and name a case where it would apply elsewhere. Use this setup's `home/agents/AGENTS.md` only for shared preferences that hold for both Claude Code and Codex. A Claude account with its own `CLAUDE.md` needs to import `@~/.agents/AGENTS.md` to receive those preferences.
 
 Reuse existing references and commands. When discovery failed, improve the pointer or skill description before expanding its body. Implementation and review may be performed by one agent or separate agents. [loop-review](../loop-review/SKILL.md) owns the review process. Base a finding on what the relevant stage actually missed.
 

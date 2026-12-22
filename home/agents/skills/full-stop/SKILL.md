@@ -1,6 +1,6 @@
 ---
-name: full-takecare
-description: The user says "full-takecare" or "toma conta", or explicitly asks you to take a task on your own through to a PR ready for them to merge.
+name: full-stop
+description: The user hands off a task with "full-stop" or "toma conta", or explicitly asks you to take it through to a PR ready for them to merge.
 ---
 
 Take the user's task from its current state to an open PR ready for the user to merge, unless "When the task is an error" ends it without one. Do not stop to discuss the approach; ask only under the conditions in "Readiness and handoff". Installing or discussing the skill does not invoke it.

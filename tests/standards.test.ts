@@ -62,24 +62,58 @@ test("an earlier scaffold can follow each original path into the shared library"
 	}
 });
 
+function skillMetadata(name: string) {
+	const path = join(skills, name);
+	const header = read(join(path, "SKILL.md")).split(/^---$/m)[1];
+	if (!header) {
+		throw new Error(`Missing frontmatter in ${path}/SKILL.md`);
+	}
+	const metadata = Bun.YAML.parse(header);
+	expect(metadata).toMatchObject({ name, description: expect.any(String) });
+	const codex = Bun.YAML.parse(read(join(path, "agents/openai.yaml")));
+	return { metadata, codex };
+}
+
 test("agents can discover standards while scaffolding stays manual", () => {
 	for (const name of ["standards", "new-project"]) {
-		const path = join(skills, name);
-		const header = read(join(path, "SKILL.md")).split(/^---$/m)[1];
-		if (!header) {
-			throw new Error(`Missing frontmatter in ${path}/SKILL.md`);
-		}
+		const { metadata, codex } = skillMetadata(name);
 		const manual = name === "new-project";
-		const metadata = Bun.YAML.parse(header);
-		expect(metadata).toMatchObject({ name, description: expect.any(String) });
 		if (manual) {
 			expect(metadata).toHaveProperty("disable-model-invocation", true);
 		} else {
 			expect(metadata).not.toHaveProperty("disable-model-invocation", true);
 		}
-		const codex = Bun.YAML.parse(read(join(path, "agents/openai.yaml")));
 		expect(codex).toHaveProperty("policy.allow_implicit_invocation", !manual);
 	}
+});
+
+test("conversational skills expose their Portuguese triggers for implicit invocation", () => {
+	const triggers = {
+		taste: ["quero fazer um taste review", "taste explore", "taste learn"],
+		"full-stop": ["full-stop", "toma conta"],
+		"full-yolo": ["full-yolo", "pode mergear yolo"],
+		"improve-codebase": ["roda o improve codebase"],
+	};
+	for (const [name, phrases] of Object.entries(triggers)) {
+		const { metadata, codex } = skillMetadata(name);
+		expect(metadata).not.toHaveProperty("disable-model-invocation", true);
+		expect(codex).not.toHaveProperty("policy.allow_implicit_invocation", false);
+		expect(codex).toHaveProperty("interface.default_prompt", expect.stringContaining(`$${name}`));
+		for (const phrase of phrases) {
+			expect(metadata).toHaveProperty("description", expect.stringContaining(phrase));
+		}
+	}
+});
+
+test("skill authors can reach the trigger guidance and the refactor preview", () => {
+	expect(destinations(join(skills, "writing-for-agents/SKILL-MECHANICS.md"))).toContain(join(skills, "standards/documentation.md"));
+	expect(destinations(join(skills, "improve-codebase/SKILL.md"))).toContain(join(skills, "improve-codebase/HTML-REPORT.md"));
+});
+
+test("taste reaches the preference guide and full-yolo inherits the full-stop workflow", () => {
+	expect(destinations(join(skills, "taste/SKILL.md"))).toContain(join(skills, "standards/principles.md"));
+	expect(destinations(join(skills, "full-yolo/SKILL.md"))).toContain(join(skills, "full-stop/SKILL.md"));
+	expect(destinations(join(skills, "full-stop/SKILL.md"))).toContain(join(skills, "pr/SKILL.md"));
 });
 
 test("the desktop typecheck follows references and detects edits even with a check script", () => {

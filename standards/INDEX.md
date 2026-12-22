@@ -11,12 +11,13 @@ Para consultar ou rever um projeto, use `$standards` no Codex ou `/standards` no
 | Como evitar um erro recorrente ou decidir se vale criar uma regra no CI? | [Princípios e qualidade](principles.md) |
 | Como escrever a função, representar estados, validar dados e tratar erros? | [Código](code.md) |
 | Quem decide a regra? Vale criar outra camada ou caminho? | [Arquitetura](architecture.md) |
-| Como provar a mudança? O que precisa de app, modelo real ou teste permanente? | [Verificação](verification.md) |
+| Quando usar tipos, TLA-ts, testes de integração, E2E ou unitários? O que manter na suíte? | [Verificação](verification.md) |
 | Como reduzir a espera sem perder funcionalidades? | [Desempenho](performance.md) |
 | Como reduzir filas, preparar worktrees e tirar atrito das ferramentas? | [Trabalho dos agentes](agent-experience.md) |
 | Como mostrar o que já aconteceu e o que a pessoa pode fazer? | [Produto e interface](design.md) |
 | Como entregar o trabalho, explicar o que mudou e respeitar o fluxo de PR? | [Entrega](agent-experience.md#hand-off-the-result) |
 | O que entra no AGENTS.md, no README ou em um guia? | [Documentação](documentation.md) |
+| Quando uma skill deve ser acionada e como escrever sua `description`? | [Gatilhos de skills](documentation.md#write-a-skill-trigger) |
 | Como achar o conceito pelo termo que eu uso e chegar ao código? | [Domínio e glossário](domain.md) |
 
 ## Por tecnologia
@@ -25,6 +26,7 @@ Para consultar ou rever um projeto, use `$standards` no Codex ou `/standards` no
 | --- | --- |
 | Bun 1.5, TypeScript, dependências, lint, formatação, testes e CI | [Bun e ferramentas](technologies/bun.md) |
 | Quando vale compilar um comando que roda muitas vezes? | [Medir AOT no Bun](technologies/bun-aot.md) |
+| TLA-ts para verificar invariantes sob concorrência, reenvios e reinícios | [Verificação de estados](verification.md#check-event-order-with-tla-ts) |
 | Effect, serviços, contratos, RPC e testes | [Effect](technologies/effect.md) |
 | Desktop, Electron, processos, effect/ui e distribuição | [Electron](technologies/electron.md) |
 | Abertura do app, chamadas entre processos e listas grandes | [Medições no Electron](technologies/electron-performance.md) |

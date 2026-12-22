@@ -9,7 +9,7 @@ For an existing product, use its tokens, components, and established patterns. F
 
 For example, when a page asks the user to resolve a failed payment, its status, amount, and recovery action need a clear relationship. Making every card equally prominent hides that relationship even when each card looks polished in isolation.
 
-Inspect the actual product at the widths and reachable states affected by the change when the user asked for a rendered check or the task is a hand-off that must prove UI behavior, such as full-takecare. Otherwise open no browser and say the render was not inspected.
+Inspect the actual product at the widths and reachable states affected by the change when the user asked for a rendered check or the task is a hand-off that must prove UI behavior, such as full-stop. Otherwise open no browser and say the render was not inspected.
 
 When you inspect, read [agent-browser](../agent-browser/SKILL.md) before the first browser action. Check realistic long content, feedback, and empty or error states when they occur in the flow. Confirm keyboard access, visible focus, readable contrast, and reduced-motion behavior. A static component preview cannot establish the behavior of the page around it.
 

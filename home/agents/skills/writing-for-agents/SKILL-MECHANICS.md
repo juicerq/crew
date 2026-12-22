@@ -4,7 +4,7 @@ Use this reference when creating a skill or changing its metadata, discovery, or
 
 ## Package the instructions
 
-Give each skill a `SKILL.md` with YAML frontmatter containing `name` and `description`. Make the description identify the situations that need the skill. For an automatic skill, name the decision that should trigger it; a broad topic name alone gives the selector little guidance.
+Give each skill a `SKILL.md` with YAML frontmatter containing `name` and `description`. For automatic invocation, [write and check the trigger](../standards/documentation.md#write-a-skill-trigger).
 
 Keep supporting files beside the skill. Link each procedure where the reader decides whether to use it. Resolve paths from the file containing the link, including links in generated examples.
 
@@ -25,4 +25,4 @@ Preserve invocation policy during editorial changes. If the task changes that po
 
 Follow the setup's existing registration and linking conventions. When Claude configuration uses `skillOverrides`, keep registrations consistent with the installed skills and verify discovery rather than inferring it from filenames.
 
-Use a fresh session to confirm that a new or renamed skill is discoverable. Check explicit invocation for manual skills. If a host cannot be exercised, report that limitation separately from checks of the files themselves.
+Use a fresh session to confirm that a new or renamed skill is discoverable. Check what the model sees. When a host initially lists only names, distinguish a request from a mention at the start of a conversational skill. Check explicit invocation for manual skills. If a host cannot be exercised, report that limitation separately from checks of the files themselves.

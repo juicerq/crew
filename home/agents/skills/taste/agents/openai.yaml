@@ -1,0 +1,6 @@
+interface:
+  display_name: "Taste"
+  short_description: "Discover what drives your choices and where to record it"
+  default_prompt: "Use $taste review to find patterns in my recent decisions and propose what my agents should learn."
+policy:
+  allow_implicit_invocation: true

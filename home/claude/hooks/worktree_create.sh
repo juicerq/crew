@@ -37,9 +37,14 @@ mkdir -p "$(dirname "$dir")"
 if git -C "$repo_root" show-ref --verify --quiet "refs/heads/$name"; then
   git -C "$repo_root" worktree add "$dir" "$name" >&2
 else
-  base=HEAD
-  if default=$(git -C "$repo_root" symbolic-ref --quiet --short refs/remotes/origin/HEAD); then
-    git -C "$repo_root" fetch --quiet origin "${default#origin/}" >&2 && base=$default
+  if base=$(git -C "$repo_root" symbolic-ref --quiet refs/remotes/origin/HEAD); then
+    git -C "$repo_root" fetch --quiet origin "+refs/heads/${base#refs/remotes/origin/}:$base" >&2
+  elif git -C "$repo_root" remote get-url origin >/dev/null 2>&1; then
+    git -C "$repo_root" fetch --quiet origin >&2
+    git -C "$repo_root" remote set-head origin --auto >&2
+    base=$(git -C "$repo_root" symbolic-ref refs/remotes/origin/HEAD)
+  else
+    base=HEAD
   fi
   git -C "$repo_root" worktree add "$dir" -b "$name" "$base" >&2
 fi

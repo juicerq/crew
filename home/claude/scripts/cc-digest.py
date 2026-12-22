@@ -1,19 +1,36 @@
 #!/usr/bin/env python3
 import json
+import re
 import sys
+
+
+INTERNAL_PREFIXES = (
+    "<command-name>",
+    "<command-message>",
+    "<local-command-caveat>",
+    "<local-command-stdout>",
+    "<local-command-stderr>",
+    "<system-reminder>",
+    "<task-notification>",
+    "<teammate-message ",
+    "Delegated task node:",
+    "[T3 Code:",
+    "Context handoff (",
+)
 
 
 def text_of(content):
     if isinstance(content, str):
-        return content
+        text = content.strip()
+        if text.startswith(INTERNAL_PREFIXES) or re.match(r"Update on pull request #\d+ \(https?://", text):
+            return ""
+        return text
     if isinstance(content, list):
-        out = []
-        for b in content:
-            if not isinstance(b, dict):
-                continue
-            if b.get("type") == "text":
-                out.append(b.get("text", ""))
-        return "\n".join(out)
+        return "\n".join(
+            text_of(block.get("text"))
+            for block in content
+            if isinstance(block, dict) and block.get("type") == "text"
+        ).strip()
     return ""
 
 
@@ -41,7 +58,13 @@ def digest(path):
         if t == "ai-title":
             title = d.get("aiTitle") or title
         elif t == "last-prompt":
-            last_prompt = d.get("lastPrompt") or last_prompt
+            last_prompt = text_of(d.get("lastPrompt")) or last_prompt
+        elif t == "attachment":
+            item = d.get("attachment") or {}
+            if item.get("type") == "queued_command" and item.get("commandMode") == "prompt":
+                txt = text_of(item.get("prompt"))
+                if txt:
+                    user_msgs.append(txt)
         elif t == "user":
             content = d.get("message", {}).get("content")
             for block in content if isinstance(content, list) else []:
@@ -52,8 +75,8 @@ def digest(path):
                     files[fp] = files.get(fp, 0) + 1
             if d.get("isMeta") or d.get("isCompactSummary") or d.get("promptSource") in ("system", "harness"):
                 continue
-            txt = text_of(content).strip()
-            if txt and not txt.startswith("<"):
+            txt = text_of(content)
+            if txt:
                 user_msgs.append(txt)
         elif t == "assistant":
             m = d.get("message", {})

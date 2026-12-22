@@ -12,7 +12,15 @@
 git clone https://github.com/juicerq/crew && cd crew && ./install.sh
 ```
 
-The installer is idempotent. Before it links a path, it moves anything already there to `~/.crew-backup-<timestamp>/`.
+Running the installer again is safe. Before replacing a shared path it moves the previous one to a unique `~/.crew-backup-*` directory. Claude accounts keep their own instructions and settings backups.
+
+## Update
+
+```sh
+git pull --ff-only && ./install.sh --sync
+```
+
+Claude Code lists commands before its session hook finishes. Run `./install.sh --sync` in the installed checkout after adding, renaming or removing skills, before opening Claude. It refreshes every account without reinstalling the shared paths. If the checkout moved, run `./install.sh` instead.
 
 ## Layout
 
@@ -23,7 +31,7 @@ home/      everything here is linked into your home directory
   claude/  -> ~/.claude   settings, hooks, themes, output styles, statusline
 ```
 
-One rule: `home/claude/hooks` becomes `~/.claude/hooks`. `install.sh` lists each linked path and adds two extra links: `~/.claude/CLAUDE.md` and `~/.codex/AGENTS.md` point to `home/agents/AGENTS.md` (other Claude accounts get theirs from `sync-account.sh`), because Claude Code reads no global `AGENTS.md`.
+For example, `home/claude/hooks` becomes `~/.claude/hooks`. Codex reads the shared instructions through `~/.codex/AGENTS.md`. Claude Code reads them through each account's `CLAUDE.md` because it reads no global `AGENTS.md`.
 
 ## Claude accounts
 
@@ -31,12 +39,12 @@ The installer sets up `~/.claude` and each `~/.claude-*` directory that holds a 
 
 - `skills/` is a real directory with one link per skill in `~/.agents/skills`. A skill added to the repo shows up in every account, and a removed one disappears. Skills that claude.ai syncs stay in that account's `skills/synced`, outside the repo and out of Codex's sight.
 - `settings.json` links to `home/claude/settings.json` in `~/.claude`. Other accounts and accounts with a `settings.conta.json` get the base merged with that file, which wins on conflicts. Secondary accounts always add `~/.claude/CLAUDE.md` to the account's exclusions so Claude Code can load each project's `AGENTS.md`.
-- If an account has no `CLAUDE.md`, the hook links it to `home/agents/AGENTS.md`.
+- If an account has no `CLAUDE.md`, the hook links it to `~/.agents/AGENTS.md`. A personal file stays active across reinstalls.
 
 What one account alone should have stays in its directory, never in the repo:
 
 - MCP servers: add them with `claude mcp add -s user` while `CLAUDE_CONFIG_DIR` points to that account. They land in its `.claude.json`.
-- Settings: `settings.conta.json`. A change made through `/config` or `/model` in a generated `settings.json` lasts until the next session.
+- Settings: `settings.conta.json`. Changes to a generated `settings.json` last until the next sync. Before replacing a personal or edited file, the sync saves a private `settings.json.bak-*` beside it. It uses `.crew-settings.sha256` to recognize its own unmodified output.
 - Instructions: a real `CLAUDE.md` in the account directory, in place of the link. Import the shared file in it with `@~/.agents/AGENTS.md`.
 - Skills: a real directory inside its `skills/`. It wins over a repo skill with the same name. To turn a repo skill off, set it to `"off"` under `skillOverrides` in `settings.conta.json`.
 
@@ -53,16 +61,20 @@ Run `tests/crew.sh` to check installation and migration in a temporary home. Wit
 ## Highlights
 
 - **Engineering workflow.** Shared skills for design, implementation, investigation, review, and verification, with ideas adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). Project skills add the local business rules.
-- **Hand-off modes.** `full-takecare` takes a task to a PR ready to merge. `full-yolo` takes it through the merge. `loop-review` reviews a change in a bounded loop.
+- **[Improve Codebase](home/agents/skills/improve-codebase/SKILL.md).** Say “roda o improve codebase” or add a scope like “no checkout”. The agent previews, implements and verifies one change that eliminates a workaround or simplifies what callers need to know.
+- **Hand-off modes.** `full-stop` (“toma conta”) leaves the PR ready for you to merge. `full-yolo` takes it through the merge. `loop-review` reviews a change in a bounded loop.
+- **[Taste](home/agents/skills/taste/SKILL.md).** Say “quero fazer um taste review” to find patterns in past decisions, “taste explore” to try alternatives, or “taste learn” to unpack a choice you just made. Saving a preference requires your request.
 - **agent-browser.** Browser automation through T3 Code's preview tools, with the `agent-browser` CLI as a fallback. It keeps a local, gitignored `auth.md` that maps your apps to environments, emails, and login URLs. Passwords stay in the OS keyring.
 
 ## Worktree disk use
+
+When the Claude hook creates a branch in a repo with `origin`, it fetches the default branch first. If the fetch fails, creation stops. Existing local branches and repositories without `origin` still work offline.
 
 Run `tools/worktree-space.sh` to list linked worktrees under `~/.t3/worktrees` and `~/worktrees` by size. It reports local changes, ignored files and commits outside the last known default branch of `origin`. A `?` means the value is unknown. The script never fetches or deletes. Check active tasks, ignored files and PR state separately before cleanup. Squash merges can leave commits outside the base, and hard-linked files may share storage.
 
 ## Dependencies
 
-Install `jq` and `flock` (util-linux) before running `install.sh`. The account hook merges settings with `jq` and uses `flock` to keep simultaneous sessions from changing one account at the same time.
+Install `jq`, `flock` (util-linux) and `sha256sum` (coreutils) before running `install.sh`. The account hook merges settings with `jq` and uses `flock` to keep simultaneous sessions from changing one account at the same time.
 
 `install.sh` warns about missing optional tools.
 

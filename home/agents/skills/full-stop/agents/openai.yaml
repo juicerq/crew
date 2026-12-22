@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full Stop"
+  short_description: "Take over the task until a complete PR is ready for your merge"
+  default_prompt: "Use $full-stop to take this over until the PR is ready for me to merge."

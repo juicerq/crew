@@ -1,0 +1,6 @@
+interface:
+  display_name: "Improve Codebase"
+  short_description: "Remove a workaround or simplify what callers need to know"
+  default_prompt: "Use $improve-codebase to choose, preview, implement and verify one structural improvement."
+policy:
+  allow_implicit_invocation: true

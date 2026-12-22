@@ -22,6 +22,14 @@ Use these locations only when the project has no equivalent.
 
 Use [verification](verification.md) when deciding what evidence the project needs. A local guide should explain the choices that depend on this product and point to the commands that exercise them.
 
+## Write a skill trigger
+
+Write the `description` of an automatically available skill as the condition that activates it. Keep the procedure in the body.
+
+For a workflow the user starts in conversation, name the specific request and quote the words they use. Pick wording they would say deliberately and rarely use in ordinary work. For example, “roda o improve codebase no checkout” starts the workflow. “Melhora esse código” is a routine request, and “o que faz o improve codebase?” asks for an explanation. Check all three cases when revising the trigger.
+
+For guidance an agent needs while working, name the precise decision that calls for it, such as choosing a new runtime. Preserve explicit-only skills unless the user asks to change how they start.
+
 ## Migrate and verify
 
 Preserve live rules, exceptions, owners, and permission boundaries. Prefer a pointer to an enforced check over repeating its logic. Before retiring a duplicate or temporary study, move any lasting decision and its reason to their owner and repair incoming links. Leave historical records with a continuing purpose intact.

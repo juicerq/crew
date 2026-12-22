@@ -64,6 +64,18 @@ agent-browser get text @e1
 
 For captures, `screenshot --full` includes the full page and `--annotate` labels elements; confirm supported options in help. The interactive snapshot returns handles such as `@e1`. Inspect again after navigation or a DOM change before trusting old handles. Drop `-i` when noninteractive text matters. A stable named control can be reached directly, for example `agent-browser find role button click --name Submit`. Use `get url` or `is visible @e1` when those observations answer the check. Commands can be chained with `&&` when each depends on the previous one succeeding.
 
+Close the session with `agent-browser close` after its last check. An idle Chrome holds from 400 MB to 2 GB until its timeout.
+
+`~/.agent-browser/config.json` starts this Chrome with reduced motion, because an animated page left open takes most of a CPU core. When the motion itself is under test or recorded, turn it on for that session with `agent-browser set media light no-preference`, or `dark` for a dark page.
+
+Chrome draws on the CPU by default. For WebGL, 3D, or a page heavy with blur, draw on the GPU by exporting this in the same shell call as every command of the session:
+
+```sh
+export AGENT_BROWSER_ARGS='--use-angle=vulkan,--enable-features=Vulkan,--ignore-gpu-blocklist'
+```
+
+A command with different launch arguments, including one that omits them, relaunches the browser on a blank page and loses the login.
+
 ## Select the account before submitting
 
 Immediately before sending, publishing or changing remote data, verify the active account and destination on the page.
