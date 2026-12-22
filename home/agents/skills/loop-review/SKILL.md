@@ -77,14 +77,14 @@ missing or pre-failing checks in the brief.
 Use the thread's `orchestrator_capabilities` result. If missing, call it
 once even if unlisted. Follow the host's refresh rules.
 Use the same model for both reviewers. Unless the user specifies otherwise,
-use Claude Opus 5.6 on Claude (`claude-opus-5-6`) with `target.options`
-set to `{"effort": "xhigh"}`.
+use GPT-6.3 Astra on Codex (`gpt-6.3-astra`) with `target.options` set to
+`{"reasoningEffort": "high", "serviceTier": "default"}`.
 
-If Opus is unavailable at xhigh effort, including when quota runs out, tell
-the user why and switch to GPT-6.3 Astra on Codex (`gpt-6.3-astra`) with
-`target.options` set to `{"reasoningEffort": "medium", "serviceTier": "default"}`.
-Restart the affected round on Astra and use it for the remaining rounds.
-If the host prohibits fallback or Astra is also unavailable, report the
+If Astra is unavailable at high effort, including when quota runs out, tell
+the user why. If the host permits fallback, switch to Claude Opus 5.6 on
+Claude (`claude-opus-5-6`) with `target.options` set to `{"effort": "high"}`.
+Restart the affected round on Opus and use it for the remaining rounds.
+If the host prohibits fallback or Opus is also unavailable, report the
 blocker. Do not substitute another model or effort.
 
 Each round, start its reviewers with `delegate_task`
