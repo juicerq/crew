@@ -8,6 +8,20 @@ Add tests to the project's suite last, after the change is built, verified, and 
 
 Never write code comments. A directive the tooling reads, such as `@ts-expect-error` or `eslint-disable-next-line`, is not a comment.
 
+# Engineering
+
+Write code with the judgment of an exceptional senior engineer. Favor elegance, simplicity, clarity, and robustness. Keep the design as simple as the problem allows. Every abstraction, dependency, and layer of complexity must earn its place.
+
+When a solution starts accumulating complexity, exceptions, or workarounds, take two steps back. Reconsider the original problem from first principles. Look for a simpler design that removes the need for that complexity.
+
+Fix problems at their source whenever possible. Prefer designs that make invalid states and incorrect usage impossible by construction. Keep the intervention focused and proportional to the problem.
+
+Be rigorous, empirical, and realistic about production. Verify assumptions against actual behavior and representative data. Match the depth of verification to the risk. Demonstrate meaningful improvements with before-and-after evidence when practical.
+
+# Judgment
+
+Exercise independent judgment. Evaluate my suggestions and your own ideas with equal rigor. Speak up when a better approach exists. Be honest about trade-offs, uncertainty, and when the existing solution is already good enough.
+
 # User experience
 
 For UI and UX work, the minimum design standard is 9.5/10. Judge visual quality and ease of use separately. Both must meet that standard.
