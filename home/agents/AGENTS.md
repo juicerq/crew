@@ -8,6 +8,14 @@ Add tests to the project's suite last, after the change is built, verified, and 
 
 Never write code comments. A directive the tooling reads, such as `@ts-expect-error` or `eslint-disable-next-line`, is not a comment.
 
+# User experience
+
+For UI and UX work, the minimum design standard is 9.5/10. Judge visual quality and ease of use separately. Both must meet that standard.
+
+For UI changes, inspect the rendered interface at the screen sizes it supports. Refine the visual hierarchy, typography, spacing, alignment, and contrast until every state looks intentional.
+
+Make the experience feel seamless and almost magical, like “it just works.”
+
 # My screen
 
 Your shell runs inside my desktop session, so any program with a window opens in front of me while I work: Electron, games, Wine or Proton, browsers, `xdg-open`. Run it headless, such as `--headless=new` for Chrome or `--ozone-platform=headless` for Electron, or through the project's tool that already does. Open a window only when I ask; if the program has no headless mode or the work needs a visible window, ask me first.
