@@ -24,6 +24,13 @@ In T3 Code, use `orchestrator_capabilities` to resolve the models, then
 the harness's subagent tools. If a member is unavailable, report it instead
 of substituting.
 
+T3 can leave a delegate at `starting` forever, with no error or notice, when
+its provider has no quota. Delegates normally start within 15 seconds. One
+minute after starting them, timed with `sleep 60` in the background if you have
+no other work, call `task_status` once for each. This one check is the user's
+exception to the host's rule against polling. Cancel any still `starting` with
+`task_cancel`, treat it as unavailable, and continue with the other delegate.
+
 Give each delegate the request and relevant context. For review or feedback,
 keep their work read-only. Collect their responses and summarize the useful
 findings, disagreements, and recommended next steps.

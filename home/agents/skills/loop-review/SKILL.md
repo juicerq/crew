@@ -80,9 +80,6 @@ Use the same model for both reviewers. Unless the user specifies otherwise,
 use GPT-6.3 Astra on Codex (`gpt-6.3-astra`) with `target.options` set to
 `{"reasoningEffort": "high", "serviceTier": "default"}`.
 
-Codex has no quota until 2026-12-26 19:47 (America/Sao_Paulo). Before that
-time, start on the fallback below.
-
 The fallback is Claude Opus 5.6 on Claude (`claude-opus-5-6`) with
 `target.options` set to `{"effort": "high"}`. Use it when Astra is unavailable
 at high effort, runs out of quota, or does not start. This is the user's
