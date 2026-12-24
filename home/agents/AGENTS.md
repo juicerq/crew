@@ -64,4 +64,13 @@ In zsh, an unquoted variable is not split into words, so pass several arguments 
 
 For checks piped through output filters, use `bash -o pipefail` and preserve its exit code. Read the full log before reporting success.
 
+To wait for something, run `tocaia` instead of `sleep` or a polling loop. It returns the moment the thing happens:
+
+- `tocaia pid <pid>...` or `tocaia proc '<regex>'`: the processes exited. `proc` ignores your own shell, which `pgrep -f` would match.
+- `tocaia log <file> '<regex>'`: a line matched, and it prints that line. Write a regex that also matches failure, such as `'^exit=|error'`, and add `--while-pid <pid>` to stop if the process that writes the log dies.
+- `tocaia file <path>`: the file has content.
+- `tocaia cmd '<command>'`: the command succeeded, such as `curl -sf <url>`.
+
+It exits 124 after 9 minutes; change that with `--timeout 30m`. When your harness reports a background command's end by itself, end your turn instead of waiting for it.
+
 `/tmp` lives in RAM, so every file there takes memory from my desktop until reboot. Put screenshots, video frames, recordings, renders, and benchmark output in `/var/tmp/<project>-<purpose>`, which is on disk; keep `/tmp` for small, short-lived files such as logs and lock files. Delete the directory when the task no longer needs it.

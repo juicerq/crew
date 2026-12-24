@@ -81,6 +81,7 @@ Install `jq`, `flock` (util-linux) and `sha256sum` (coreutils) before running `i
 - `rg`: file suggestions
 - `secret-tool` (libsecret): keyring lookups for agent-browser
 - `python3`: the session digest script
+- `tocaia`: waits for a process, a log line, a file or a command, so agents stop sleeping for a guessed time. It lives in [tools/tocaia](tools/tocaia/main.blood) and is written in [Blood](https://github.com/anomalyco/blood). Install Blood, then run `cd tools/tocaia && blood build -o ~/.local/bin/tocaia`
 - `firecrawl-local`: reads web pages as markdown for every agent. Install it with `cargo install firecrawl-local --root ~/.local`, which needs Rust and a C compiler
 
 ## Personal parts

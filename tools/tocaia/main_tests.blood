@@ -1,0 +1,56 @@
+namespace tocaia
+
+fn next_line(mut trail: Trail, pattern: str) -> Option<str> needs { std.sys.Fs } fails { Escaped, std.sys.IoError } {
+    let wanted = matcher(pattern)?
+    let got = trail.follow("run.log")?
+    trail.first_match(wanted, got == 0)
+}
+
+test "a duration takes seconds, minutes and hours" {
+    assert duration("90")? == 90 * SECOND
+    assert duration("90s")? == 90 * SECOND
+    assert duration("9m")? == 540 * SECOND
+    assert duration("2h")? == 7200 * SECOND
+}
+
+test "a duration that says nothing is refused" {
+    for text in ["", "m", "0s", "abc", "-1s"] {
+        let refused = try { duration(text)? == 0 } catch { Escaped.Invalid { .. } => true, Escaped.TimedOut { .. } | Escaped.GuardExited { .. } => false }
+        assert refused
+    }
+}
+
+test "a line is found once it is written" {
+    provide { std.sys.MemFs } {
+        let trail = Trail { read: 0, pending: std.bytes.Bytes.new() }
+        std.sys.write_text("run.log", "starting\n")?
+        assert next_line(mut trail, "^exit=\\d+")? is .None
+        std.sys.write_text("run.log", "starting\nexit=0\n")?
+        assert (next_line(mut trail, "^exit=\\d+")? ?? "") == "exit=0"
+    }
+}
+
+test "an unfinished line matches only after the writer pauses" {
+    provide { std.sys.MemFs } {
+        let trail = Trail { read: 0, pending: std.bytes.Bytes.new() }
+        std.sys.write_text("run.log", "ready")?
+        assert next_line(mut trail, "ready$")? is .None
+        assert (next_line(mut trail, "ready$")? ?? "") == "ready"
+    }
+}
+
+test "a log that starts over is read from the beginning" {
+    provide { std.sys.MemFs } {
+        let trail = Trail { read: 0, pending: std.bytes.Bytes.new() }
+        std.sys.write_text("run.log", "a long line from the previous run\n")?
+        assert next_line(mut trail, "^done")? is .None
+        std.sys.write_text("run.log", "done\n")?
+        assert (next_line(mut trail, "^done")? ?? "") == "done"
+    }
+}
+
+test "a long command line is cut at a whole character" {
+    assert shortened("bun test") == "bun test"
+    let long = "é".repeat(100)
+    assert shortened(long).ends_with("é…")
+}

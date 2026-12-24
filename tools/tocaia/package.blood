@@ -1,0 +1,7 @@
+Package {
+    name: "tocaia"
+    entry: "tocaia.main"
+    toolchain: "0.0.21"
+    deps: [Dep { name: "regex", source: .Blood }]
+    ffi: Ffi { symbols: ["syscall"] }
+}

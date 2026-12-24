@@ -1,0 +1,376 @@
+namespace tocaia
+
+const SECOND: u64 = 1_000_000_000
+const LOOK_EVERY: u64 = 100_000_000
+const RETRY_MIN: u64 = 200_000_000
+const RETRY_MAX: u64 = 10_000_000_000
+const READ_SIZE: u64 = 1_048_576
+const LABEL_MAX: u64 = 120
+const PIDFD_OPEN: i64 = 434
+
+extern service Kernel {
+    fn pidfd_open(nr: i64, ...pid: i64, flags: i64) -> i64 fails { std.os.Errno } = "syscall"
+}
+
+@derive(cli.Command)
+pub struct Limits {
+    @cli.Command(value_name: "PID", help: "Give up as soon as this process exits")
+    while_pid: Option<u32>,
+    @cli.Command(help: "Give up after this long: 90s, 9m, 2h", default: "9m")
+    timeout: str,
+}
+
+@derive(cli.Command)
+@cli.Command(
+    name: "tocaia",
+    about: "Wait for one thing and return the moment it happens",
+    version: "1.0.0",
+    after_help: "Exit status: 0 it happened, 1 the --while-pid process exited first, 2 bad arguments, 124 timed out.",
+)
+pub enum Ambush {
+    @cli.Command(help: "Wait until every process has exited")
+    Pid {
+        @cli.Command(positional: true, value_name: "PID")
+        pids: Vec<u32>,
+        limits: Limits,
+    },
+    @cli.Command(help: "Wait until the processes whose command line matches now have exited")
+    Proc {
+        @cli.Command(positional: true, value_name: "REGEX")
+        pattern: str,
+        limits: Limits,
+    },
+    @cli.Command(help: "Wait until a line of the file matches, and print it")
+    Log {
+        @cli.Command(positional: true, value_name: "FILE")
+        path: str,
+        @cli.Command(positional: true, value_name: "REGEX")
+        pattern: str,
+        limits: Limits,
+    },
+    @cli.Command(help: "Wait until the file exists and is not empty")
+    File {
+        @cli.Command(positional: true, value_name: "FILE")
+        path: str,
+        limits: Limits,
+    },
+    @cli.Command(help: "Wait until the shell command succeeds, and print its output")
+    Cmd {
+        @cli.Command(positional: true, value_name: "COMMAND")
+        command: str,
+        limits: Limits,
+    },
+}
+
+@derive(Show)
+pub enum Escaped {
+    TimedOut { waiting_for: str },
+    GuardExited { guard: str, waiting_for: str },
+    Invalid { reason: str },
+}
+
+struct Process {
+    label: str,
+    fd: Option<i32>,
+}
+
+struct Hunt {
+    deadline: u64,
+    guard: Option<Process>,
+}
+
+fn duration(text: str) -> u64 fails { Escaped } {
+    let digits = text.len()
+    let unit = SECOND
+    if text.ends_with("s") {
+        digits -= 1
+    } else if text.ends_with("m") {
+        digits -= 1
+        unit = 60 * SECOND
+    } else if text.ends_with("h") {
+        digits -= 1
+        unit = 3600 * SECOND
+    }
+    let amount = std.num.parse_u64(text[0..digits]) ?? 0
+    if amount == 0 || amount > 1_000_000 {
+        fail .Invalid("'$text' is not a duration; write 90s, 9m or 2h")
+    }
+    amount * unit
+}
+
+fn matcher(pattern: str) -> regex.Matcher fails { Escaped } {
+    try {
+        regex.Matcher.compile(pattern, regex.CompileOptions {})?
+    } catch {
+        regex.Refused { .. } => fail .Invalid("'$pattern' is not a supported regex"),
+    }
+}
+
+fn track(pid: u32, label: str) -> Process needs { Kernel } fails { Escaped } {
+    try {
+        Process { label: label.clone(), fd: .Some(Kernel.pidfd_open(PIDFD_OPEN, pid.to_i64(), 0)?.to_i32()) }
+    } catch {
+        std.os.Errno { code } => {
+            if code != std.os.ESRCH {
+                fail .Invalid("cannot watch pid $pid (errno $code)")
+            }
+            Process { label: label.clone(), fd: .None }
+        },
+    }
+}
+
+fn exited(process: Process, wait_ns: u64) -> bool needs { std.os.Libc } {
+    let .Some(fd) = process.fd else { return true }
+    let batch = std.os.poll_batch(fd, std.os.POLLIN)
+    let wait_ms = (wait_ns / 1_000_000).to_i32()
+    try { std.os.Libc.poll(mut batch, std.ffi.CNfds.from_u64(1), wait_ms)? > 0 } catch { std.os.Errno { .. } => false }
+}
+
+fn Hunt.guard_gone(hunt: Hunt) -> bool needs { std.os.Libc } {
+    if hunt.guard is .Some(guard) { exited(guard, 0) } else { false }
+}
+
+fn Hunt.escape(hunt: Hunt, guard_gone: bool, waiting_for: str) needs { std.sys.Clock } fails { Escaped } {
+    if guard_gone && hunt.guard is .Some(guard) {
+        fail .GuardExited { guard: guard.label.clone(), waiting_for: waiting_for.clone() }
+    }
+    if std.sys.Clock.now() >= hunt.deadline {
+        fail .TimedOut(waiting_for.clone())
+    }
+}
+
+fn Hunt.nap(hunt: Hunt, wait_ns: u64) needs { std.sys.Clock } {
+    let now = std.sys.Clock.now()
+    if now < hunt.deadline {
+        std.sys.Clock.sleep(std.time.nanos(std.num.min(wait_ns, hunt.deadline - now)))
+    }
+}
+
+fn start(limits: Limits) -> Hunt needs { std.sys.Clock, Kernel } fails { Escaped } {
+    let deadline = std.sys.Clock.now() + duration(limits.timeout)?
+    let guard: Option<Process> = .None
+    if limits.while_pid is .Some(pid) {
+        guard = .Some(track(pid, "pid $pid")?)
+    }
+    Hunt { deadline, guard }
+}
+
+fn await_exits(hunt: Hunt, processes: Vec<Process>) needs { std.sys.Clock, std.os.Libc } fails { Escaped } {
+    for process in processes {
+        loop {
+            let guard_gone = hunt.guard_gone()
+            if exited(process, LOOK_EVERY) {
+                break
+            }
+            hunt.escape(guard_gone, "${process.label} to exit")?
+        }
+    }
+}
+
+fn await_pids(hunt: Hunt, pids: Vec<u32>) -> str needs { std.sys.Clock, std.os.Libc, Kernel } fails { Escaped } {
+    if pids.is_empty() {
+        fail .Invalid("pid needs at least one PID")
+    }
+    let processes: Vec<Process> = []
+    for pid in pids {
+        processes.push(track(pid, "pid $pid")?)
+    }
+    await_exits(hunt, processes)?
+    ""
+}
+
+fn command_line(pid: u32) -> str needs { std.sys.Fs } {
+    let raw = std.sys.Fs.read("/proc/$pid/cmdline") ?? []
+    for i in 0..raw.len() {
+        if raw[i] == 0 {
+            raw[i] = ' '
+        }
+    }
+    std.sys.decode_utf8_lossy(raw).trim()
+}
+
+fn shortened(line: str) -> str {
+    if line.len() <= LABEL_MAX {
+        return line.clone()
+    }
+    let end = line.floor_char_boundary(LABEL_MAX)
+    let head: view str = line[0..end]
+    "$head…"
+}
+
+fn parent(pid: u32) -> u32 needs { std.sys.Fs } {
+    let stat = std.sys.Fs.read_text("/proc/$pid/stat") ?? ""
+    let fields = stat.split(") ")
+    if fields.is_empty() {
+        return 0
+    }
+    let after_name = fields[fields.len() - 1].split(" ")
+    if after_name.len() < 2 {
+        return 0
+    }
+    (std.num.parse_u64(after_name[1]) ?? 0).to_u32()
+}
+
+fn ancestry() -> Set<u32> needs { std.sys.Fs, std.sys.Process } {
+    let line: Set<u32> = Set.new()
+    let pid = std.sys.Process.pid()
+    while pid > 1 && line.insert(pid) {
+        pid = parent(pid)
+    }
+    line
+}
+
+fn await_matching(hunt: Hunt, pattern: str) -> str needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.os.Libc, Kernel } fails { Escaped } {
+    let wanted = matcher(pattern)?
+    let own = ancestry()
+    let processes: Vec<Process> = []
+    let entries = try { std.sys.Fs.list("/proc")? } catch { std.sys.IoError { .. } => fail .Invalid("cannot list /proc") }
+    for entry in entries {
+        let pid = (std.num.parse_u64(entry.name) ?? 0).to_u32()
+        if pid == 0 || own.contains(pid) {
+            continue
+        }
+        let line = command_line(pid)
+        if regex.is_match(wanted, line) && !line.contains("tocaia proc") {
+            processes.push(track(pid, "pid $pid (${shortened(line)})")?)
+        }
+    }
+    if processes.is_empty() {
+        return "no process matches '$pattern' now\n"
+    }
+    await_exits(hunt, processes)?
+    ""
+}
+
+fn text(bytes: [u8]) -> str {
+    let owned = std.bytes.Bytes.new()
+    owned.push_bytes(bytes)
+    std.sys.decode_utf8_lossy(std.bytes.Bytes.into_vec(move owned))
+}
+
+struct Trail {
+    read: u64,
+    pending: std.bytes.Bytes,
+}
+
+fn Trail.follow(mut trail: Trail, path: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError } {
+    let fd = std.sys.Fs.open(path, .Read)?
+    defer std.sys.Fs.close_quiet(move fd)
+    if std.sys.Fs.stat_fd(fd)?.len < trail.read {
+        trail.read = 0
+        trail.pending.clear()
+    }
+    let got = std.sys.Fs.read_at(fd, trail.read, READ_SIZE, mut trail.pending)?
+    trail.read += got
+    got
+}
+
+fn Trail.first_match(mut trail: Trail, wanted: regex.Matcher, settled: bool) -> Option<str> {
+    let bytes = trail.pending.view_of()
+    let from: u64 = 0
+    for i in 0..bytes.len() {
+        if bytes[i] == '\n' {
+            if regex.is_match_bytes(wanted, bytes[from..i]) {
+                return .Some(text(bytes[from..i]))
+            }
+            from = i + 1
+        }
+    }
+    if settled && from < bytes.len() && regex.is_match_bytes(wanted, bytes[from..bytes.len()]) {
+        return .Some(text(bytes[from..bytes.len()]))
+    }
+    let rest = std.bytes.Bytes.new()
+    rest.push_bytes(bytes[from..bytes.len()])
+    trail.pending = rest
+    .None
+}
+
+fn await_line(hunt: Hunt, path: str, pattern: str) -> str needs { std.sys.Clock, std.sys.Fs, std.os.Libc } fails { Escaped } {
+    let wanted = matcher(pattern)?
+    let trail = Trail { read: 0, pending: std.bytes.Bytes.new() }
+    loop {
+        let guard_gone = hunt.guard_gone()
+        let got = trail.follow(path) ?? 0
+        if trail.first_match(wanted, got == 0) is .Some(line) {
+            return "$line\n"
+        }
+        hunt.escape(guard_gone && got == 0, "a line matching '$pattern' in $path")?
+        if got == 0 {
+            hunt.nap(LOOK_EVERY)
+        }
+    }
+}
+
+fn has_content(path: str) -> bool needs { std.sys.Fs } {
+    try { std.sys.Fs.stat_follow_os(std.path.OsPath.from_str(path))?.len > 0 } catch { std.sys.IoError { .. } => false }
+}
+
+fn await_file(hunt: Hunt, path: str) -> str needs { std.sys.Clock, std.sys.Fs, std.os.Libc } fails { Escaped } {
+    loop {
+        let guard_gone = hunt.guard_gone()
+        if has_content(path) {
+            return ""
+        }
+        hunt.escape(guard_gone, path)?
+        hunt.nap(LOOK_EVERY)
+    }
+}
+
+fn await_success(hunt: Hunt, command: str) -> str needs { std.sys.Clock, std.sys.Process, std.os.Libc } fails { Escaped } {
+    let started = std.sys.Clock.now()
+    let last = "it is still running"
+    loop {
+        let guard_gone = hunt.guard_gone()
+        let now = std.sys.Clock.now()
+        let shell = std.sys.command("sh")
+        shell.args.push("-c")
+        shell.args.push(command.clone())
+        shell.timeout_ns = if hunt.deadline > now { hunt.deadline - now } else { 1 }
+        try {
+            let output = std.sys.Process.run_status(shell)?
+            if output.status is .Code(0) {
+                return output.stdout
+            }
+            last = "last try: ${output.status} ${output.stderr.trim()}"
+        } catch {
+            std.sys.IoError { kind, .. } => if kind != .TimedOut { last = "last try: $kind" },
+        }
+        hunt.escape(guard_gone, "`$command` to succeed; $last")?
+        hunt.nap(std.num.clamp((std.sys.Clock.now() - started) / 20, RETRY_MIN, RETRY_MAX))
+    }
+}
+
+fn ambush(plan: Ambush) -> str needs { std.sys.Clock, std.sys.Fs, std.sys.Process, std.os.Libc, Kernel } fails { Escaped } {
+    match plan {
+        .Pid { pids, limits } => await_pids(start(limits)?, pids)?,
+        .Proc { pattern, limits } => await_matching(start(limits)?, pattern)?,
+        .Log { path, pattern, limits } => await_line(start(limits)?, path, pattern)?,
+        .File { path, limits } => await_file(start(limits)?, path)?,
+        .Cmd { command, limits } => await_success(start(limits)?, command)?,
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Clock, std.sys.Fs, std.sys.Process } {
+    provide { std.os.Libc, Kernel } {
+        try {
+            let plan = cli.parse<Ambush>(std.os.args())?
+            std.sys.Stdio.write_out(ambush(plan)?)?
+            0
+        } catch {
+            Escaped.TimedOut { waiting_for } => {
+                std.sys.Stdio.eprintln("tocaia: timed out waiting for $waiting_for")
+                124
+            },
+            Escaped.GuardExited { guard, waiting_for } => {
+                std.sys.Stdio.eprintln("tocaia: $guard exited before $waiting_for")
+                1
+            },
+            Escaped.Invalid { reason } => {
+                std.sys.Stdio.eprintln("tocaia: $reason")
+                2
+            },
+            std.sys.IoError { .. } => 1,
+            u => cli.report(u),
+        }
+    }
+}

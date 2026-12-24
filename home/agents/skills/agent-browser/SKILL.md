@@ -53,14 +53,14 @@ The conversion is done when `ffprobe -v error -select_streams v:0 -show_entries 
 Use this section only under a fallback named at the top. Read `agent-browser --help` for supported commands and capture options. The daemon preserves browser state between invocations. A typical navigation and interaction uses:
 
 ```sh
-agent-browser open <url>
-agent-browser wait --load networkidle
-agent-browser snapshot -i
-agent-browser fill @e1 "text"
-agent-browser click @e2
+agent-browser open <url> --observe
+agent-browser fill @e1 "text" --observe
+agent-browser click @e2 --observe
 agent-browser screenshot <path>
 agent-browser get text @e1
 ```
+
+With `--observe`, `open` waits for the page and prints its elements, and each later action prints only what changed, with handles for the new elements. Take a separate `snapshot` only when you did not observe the last action. Leave `--observe` out of `open` on a page with hundreds of links, which can print over 200 KB, and read one part with `snapshot -s <selector>`.
 
 For captures, `screenshot --full` includes the full page and `--annotate` labels elements; confirm supported options in help. The interactive snapshot returns handles such as `@e1`. Inspect again after navigation or a DOM change before trusting old handles. Drop `-i` when noninteractive text matters. A stable named control can be reached directly, for example `agent-browser find role button click --name Submit`. Use `get url` or `is visible @e1` when those observations answer the check. Commands can be chained with `&&` when each depends on the previous one succeeding.
 
