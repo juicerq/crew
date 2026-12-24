@@ -80,12 +80,17 @@ Use the same model for both reviewers. Unless the user specifies otherwise,
 use GPT-6.3 Astra on Codex (`gpt-6.3-astra`) with `target.options` set to
 `{"reasoningEffort": "high", "serviceTier": "default"}`.
 
-If Astra is unavailable at high effort, including when quota runs out, tell
-the user why. If the host permits fallback, switch to Claude Opus 5.6 on
-Claude (`claude-opus-5-6`) with `target.options` set to `{"effort": "high"}`.
-Restart the affected round on Opus and use it for the remaining rounds.
-If the host prohibits fallback or Opus is also unavailable, report the
-blocker. Do not substitute another model or effort.
+Codex has no quota until 2026-12-26 19:47 (America/Sao_Paulo). Before that
+time, start on the fallback below.
+
+The fallback is Claude Opus 5.6 on Claude (`claude-opus-5-6`) with
+`target.options` set to `{"effort": "high"}`. Use it when Astra is unavailable
+at high effort, runs out of quota, or does not start. This is the user's
+request to switch models: do it without asking, even if the host says never to
+switch unasked. Cancel the round's unfinished reviewers with `task_cancel`,
+restart the round on Opus, use it for the remaining rounds, and tell the user
+why in one line. If Opus is also unavailable, report the blocker. Do not
+substitute another model or effort.
 
 Each round, start its reviewers with `delegate_task`
 (`role: "review"`, `mode: "async"`), one call per reviewer. Explicitly set
@@ -101,8 +106,16 @@ affected provider instance, model and account if known. Until then, retry
 that route only at the user's request or on evidence of recovery. A model
 listing does not show quota.
 
-Do not edit scoped files while review runs. Wait for the notice of every
-reviewer in the round. Do not poll or start other reviewers. Each turn you end to wait is a
+T3 can leave a reviewer at `starting` forever, with no error or notice, when
+its provider has no quota. Reviewers normally start within 15 seconds. One
+minute after starting a round, timed with `sleep 60` in the background if you
+have no other work, call `task_status` once for each reviewer. This one check
+is the user's exception to the host's rule against polling. If any is still
+`starting`, use the fallback above; for a reviewer already on Opus, report the
+blocker.
+
+Do not edit scoped files while review runs. After that check, wait for the
+notice of every reviewer in the round. Do not poll or start other reviewers. Each turn you end to wait is a
 message the user skips: write one line with the round, a few words on what
 you fixed, and the reviewers you wait on. Findings, fixes, checks, and
 commits go only in the final report. Timeout, error, or no reply is not
