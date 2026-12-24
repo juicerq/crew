@@ -117,12 +117,24 @@ test("taste reaches the preference guide and full-yolo inherits the full-stop wo
 	expect(destinations(join(skills, "full-stop/SKILL.md"))).toContain(join(skills, "pr/SKILL.md"));
 });
 
-test("full-app reaches the scaffold, the merge workflow, the options and the council's check", () => {
+test("full-app reaches the guide of every step, and each guide reaches what it relies on", () => {
 	const reached = destinations(join(skills, "full-app/SKILL.md"));
-	for (const path of ["new-project/SKILL.md", "full-yolo/SKILL.md", "show-options/SKILL.md", "full-app/READINESS.md"]) {
-		expect(reached).toContain(join(skills, path));
+	expect(reached).toContain(join(skills, "full-yolo/SKILL.md"));
+	const guides = {
+		"PROMISE.md": [],
+		"LOOK.md": ["show-options/SKILL.md"],
+		"FOUNDATION.md": ["new-project/SKILL.md", "full-app/LOOK.md"],
+		"LAP.md": ["full-app/SKILL.md", "full-app/PROMISE.md"],
+		"READINESS.md": ["council/SKILL.md", "full-app/SKILL.md"],
+	};
+	for (const [guide, needs] of Object.entries(guides)) {
+		const path = join(skills, "full-app", guide);
+		expect(reached).toContain(path);
+		const links = destinations(path);
+		for (const need of needs) {
+			expect(links).toContain(join(skills, need));
+		}
 	}
-	expect(destinations(join(skills, "full-app/READINESS.md"))).toContain(join(skills, "council/SKILL.md"));
 });
 
 test("the desktop typecheck follows references and detects edits even with a check script", () => {
