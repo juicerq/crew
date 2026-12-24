@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "$(ls -v "$HOME"/.t3/tools/chrome-headless-shell/*/*/chrome-headless-shell | tail -1)" "$@"

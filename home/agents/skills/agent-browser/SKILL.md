@@ -68,7 +68,11 @@ Close the session with `agent-browser close` after its last check. An idle Chrom
 
 `~/.agent-browser/config.json` starts this Chrome with reduced motion, because an animated page left open takes most of a CPU core. When the motion itself is under test or recorded, turn it on for that session with `agent-browser set media light no-preference`, or `dark` for a dark page.
 
-It also draws on the GPU, as `~/.config/chrome-flags.conf` does for scripts that launch `/usr/bin/google-chrome-stable`. Drawing on the CPU made a 3D page use nine times the processor and drop to 7 frames per second. If a page looks slow, check that WebGL's `UNMASKED_RENDERER_WEBGL` names the NVIDIA card and not SwiftShader.
+It runs [agent-chrome](agent-chrome), which opens the newest `chrome-headless-shell` that T3 installed. A short check takes a third of the time it takes in full Chrome. It draws on the CPU, which is also the lightest choice for ordinary pages. For WebGL or 3D, draw on the GPU by exporting this in the same shell call as every command of the session:
+
+```sh
+export AGENT_BROWSER_ARGS='--force-prefers-reduced-motion,--use-angle=gl-egl,--ignore-gpu-blocklist'
+```
 
 A command with different launch arguments, including one that omits them, relaunches the browser on a blank page and loses the login.
 
