@@ -7,6 +7,8 @@
 - For skill metadata, invocation policy, and registration, follow [Skill mechanics](home/agents/skills/writing-for-agents/SKILL-MECHANICS.md). After adding, renaming or removing skills in the installed checkout, run `./install.sh --sync` before checking discovery in a fresh session.
 - Keep project instructions in `AGENTS.md` only. Claude Code ignores `AGENTS.md` whenever a `CLAUDE.md` sits in the same directory or above it.
 
+Finished work goes to `main` without asking, once the tests covering it in `tests/` pass and you have high confidence in it. Commit only the files of your task. If the user asks for a PR or for full-stop, leave the merge to them.
+
 ## Commit versions
 
 Use `<major>.<minor>.<patch>: <subject>` for commits to `main`, following Semantic Versioning without leading zeros. Continue from the latest versioned commit on `main`; read an older `<major>.<minor>` version as `<major>.<minor>.0`.

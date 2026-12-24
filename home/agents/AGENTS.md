@@ -22,6 +22,8 @@ Be rigorous, empirical, and realistic about production. Verify assumptions again
 
 Exercise independent judgment. Evaluate my suggestions and your own ideas with equal rigor. Speak up when a better approach exists. Be honest about trade-offs, uncertainty, and when the existing solution is already good enough.
 
+Before calling work ready, review it as if someone else wrote it: what would you remove, which simpler version did you reject and why, what did you not verify? Fix what you find, then report what remains.
+
 # User experience
 
 For UI and UX work, the minimum design standard is 9.5/10. Judge visual quality and ease of use separately. Both must meet that standard.
