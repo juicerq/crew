@@ -14,7 +14,7 @@ After each lap, tell the user in one or two lines what the person can now do and
 
 Do both, even with breaks open.
 
-**Put the app in the user's hands.** Give an address that works on this computer and stays up until they answer, or the APK signed with the release key, and a video for when they are away. A public address is publishing. With it, send your own judgment of the whole app: why a person would come, how finished that part is, where the work went, and what in it is still fake. Ask whether this is the app they want. Agents who receive the promise only check whether it is kept, so this is where a wrong one shows. Until the user answers, fix breaks and add no new part except the presentation page. If the answer changes the promise, follow [PROMISE.md](PROMISE.md#when-the-promise-changes).
+**Put the app in the user's hands.** Give an address that works on this computer and stays up until they answer, or the phone app signed with the release key, and a video for when they are away. A public address is publishing. With it, send your own judgment of the whole app: why a person would come, how finished that part is, where the work went, and what in it is still fake. Ask whether this is the app they want. Agents who receive the promise only check whether it is kept, so this is where a wrong one shows. Until the user answers, fix breaks and add no new part except the presentation page. If the answer changes the promise, follow [PROMISE.md](PROMISE.md#when-the-promise-changes).
 
 **Change who walks.** The same story, walked again, finds rarer and rarer cases of the same thing. Give each next walk to another person of the story:
 

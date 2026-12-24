@@ -22,7 +22,7 @@ The walk is the story of one named person, from how they hear about the app unti
 
 - **Who uses it.** Only the user, people they know, or strangers.
 - **Whether it must earn.** Then settle who pays, for what, how much, once or every month, and at which moment of the walk. The price changes the first minutes, the account and the data people expect to keep, so adding it later rebuilds them. Show what the rivals charge. Turn the income the user wants into purchases and visitors a month, say where those visitors would come from and which numbers are guesses, and set the result that would make you change the price or the idea. The published app counts what that takes.
-- **Where it opens.** Recommend the browser first when people arrive by a link, when some of them have an iPhone, or when nobody would install an app to try it. A phone app comes first when the promise needs what only it can do, such as an alarm that rings with the phone locked.
+- **Where it opens.** Recommend the browser first when people arrive by a link, or when nobody would install an app to try it. A phone app comes first when the promise needs what only it can do, such as an alarm that rings with the phone locked. Build it for the phones these people have: Android, iPhone or both. Building for the iPhone takes an Apple Silicon Mac with Xcode, and publishing there takes Apple's paid account. When the user lacks them, list them as outside needs. Until they arrive, people with an iPhone use the browser; if the browser cannot keep the promise, say so in the message.
 
 ## Send one message
 

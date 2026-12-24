@@ -48,9 +48,9 @@ Settle this with the promise. More than one row can hold, and each adds only wha
 | Someone else takes part, such as a guest or a client | a server, a walk as that person |
 | Strangers will use it | names checked before the user picks one, a walk as a stranger, the trust topic |
 | It must earn | a price, a presentation page, a count of the result that keeps or drops the idea |
-| It opens as an Android app | a check on an emulator, a signed release |
+| It opens as a phone app | NitroUI, a check on an emulator or simulator, a signed release |
 
-An app only its owner uses, on one phone, keeps its data there and has no server. Giving them the signed APK is publishing it, and needs no approval.
+An app only its owner uses, on one phone, keeps its data there and has no server. Giving them the signed APK, or installing it on their iPhone, is publishing it, and needs no approval.
 
 ## What earns work
 
@@ -74,15 +74,15 @@ The app is complete when all of this is true on the final commit of the default 
 - The whole check ended, and the app has not changed since. After a later change, two fresh agents on different models finish the walk and leave nothing that earns work.
 - The app is published where the person will open it, and the walk's first day works there at phone size. Publishing to a server or store needs the user's approval.
 - Every outside service the app uses worked there once for real, including a purchase and its refund when it charges.
-- In an Android app, the keyboard, safe areas and back button behave on an emulator in the screens the walk uses.
-- Every notification arrives by itself with the app closed, and on Android with the screen locked.
+- In a phone app, the keyboard, safe areas and going back behave in the screens the walk uses, on an emulator or simulator of each system it ships on.
+- Every notification arrives by itself with the app closed, and on a phone with the screen locked.
 - A backup kept outside the server, or outside the phone when the data lives there, and restored into empty storage brought the data back.
 - The checks pass and no PR is open.
 - `PROGRESS.md` is gone. What still matters is in `AGENTS.md`, and the "later" list is in your report.
 
 Report one verdict: **Complete**, **Ready to publish** when only the user's approval, accounts or data are missing for the rest, or **Blocked** with what is needed. For the last two, keep `PROGRESS.md` and list what the user must do in the order of how long each takes to get. Include:
 
-- how to open the app on a phone, and a video of the walk, recorded with [agent-browser](../agent-browser/SKILL.md) or on the emulator
+- how to open the app on a phone, and a video of the walk, recorded with [agent-browser](../agent-browser/SKILL.md) or on the emulator or simulator
 - the decisions you made for the user
 - when the app must earn, the result that changes the price or the idea and how to read the count
 - what was not tested on a real phone

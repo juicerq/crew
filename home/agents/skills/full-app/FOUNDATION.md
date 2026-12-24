@@ -6,6 +6,7 @@ Follow `base.md` in this directory, a machine-specific note, never committed, th
 
 Decide these before the second screen exists:
 
+- **Phone app.** When the app has one, use [NitroUI](https://nitro-ui.com/docs), which builds Android and iPhone from the same screens. Even when only one ships first, keep the other possible: declare each native module for both, and list in `PROGRESS.md` the side still to be written. If NitroUI cannot do something the promise needs, show the user what is missing and the alternative before leaving it.
 - **Name.** The package id and the domain cannot change after release. When strangers will use the app, offer names based on how people search for it, each already checked in the stores, the domain registry and the trademark registry. Ask in the first lap's report, and work under a provisional name until the user picks.
 - **Ownership.** Where each fact lives and who may change it.
 - **Access.** How the person signs in, and how they recover their data on a new phone.
@@ -16,7 +17,7 @@ Decide these before the second screen exists:
 
 ## Build the rehearsal mode
 
-It is the real app, its server if it has one, a clock you can move, and fake outside services that record what they receive and can fail. For an alarm the phone keeps, the clock is the emulator's. Every walk happens here.
+It is the real app, its server if it has one, a clock you can move, and fake outside services that record what they receive and can fail. For an alarm the phone keeps, the clock is the Android emulator's. An iPhone simulator has no clock of its own, so check what the app scheduled and let a near one arrive. Every walk happens here.
 
 ## Write the documents
 
