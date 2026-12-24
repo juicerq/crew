@@ -1,0 +1,4 @@
+interface:
+  display_name: "Full App"
+  short_description: "Take an app idea until a real person can use it"
+  default_prompt: "Use $full-app to take this idea to an app a real person can use."

@@ -90,6 +90,7 @@ test("agents can discover standards while scaffolding stays manual", () => {
 test("conversational skills expose their Portuguese triggers for implicit invocation", () => {
 	const triggers = {
 		taste: ["quero fazer um taste review", "taste explore", "taste learn"],
+		"full-app": ["full-app", "faz um full-app dessa ideia"],
 		"full-stop": ["full-stop", "toma conta"],
 		"full-yolo": ["full-yolo", "pode mergear yolo"],
 		"improve-codebase": ["roda o improve codebase"],
@@ -114,6 +115,14 @@ test("taste reaches the preference guide and full-yolo inherits the full-stop wo
 	expect(destinations(join(skills, "taste/SKILL.md"))).toContain(join(skills, "standards/principles.md"));
 	expect(destinations(join(skills, "full-yolo/SKILL.md"))).toContain(join(skills, "full-stop/SKILL.md"));
 	expect(destinations(join(skills, "full-stop/SKILL.md"))).toContain(join(skills, "pr/SKILL.md"));
+});
+
+test("full-app reaches the scaffold, the merge workflow, the options and the council's check", () => {
+	const reached = destinations(join(skills, "full-app/SKILL.md"));
+	for (const path of ["new-project/SKILL.md", "full-yolo/SKILL.md", "show-options/SKILL.md", "full-app/READINESS.md"]) {
+		expect(reached).toContain(join(skills, path));
+	}
+	expect(destinations(join(skills, "full-app/READINESS.md"))).toContain(join(skills, "council/SKILL.md"));
 });
 
 test("the desktop typecheck follows references and detects edits even with a check script", () => {
