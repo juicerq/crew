@@ -1,6 +1,6 @@
 # Agree on the promise
 
-When the user has no idea yet, compare a few by who already pays for something like it, how a stranger would find it, how many purchases and visitors a month the income they want would take, and what the user can offer that others cannot. Recommend one and wait for the choice.
+When the app must earn, put the user's idea through the [questions that cut ideas](IDEA.md#cut-by-facts) before writing its promise. If it fails one, show the evidence and what would fix it. The choice stays with the user.
 
 ## Check the pain first
 

@@ -1,6 +1,6 @@
 # Repeat the lap
 
-The first lap builds the thinnest path through the whole walk, on real storage and, when the app has one, the real server. When the app must earn, the second lap also builds its presentation page, once the user picks its [look](LOOK.md): writing for a stranger tests the promise again while changing it is still cheap.
+The first lap builds the thinnest path through the whole walk, on real storage and, when the app has one, the real server. When the app must earn, the second lap also builds its presentation page, once the user picks its [look](LOOK.md), or connects the one that tested the demand: writing for a stranger tests the promise again while changing it is still cheap.
 
 1. **Build.** Fix what waits for this lap and what your own judgment of the whole app found unfinished, worst first, through full-yolo, with one PR for each part that can be reviewed alone. Leave for the next lap what is more than one walk can judge. The walk replaces full-stop's production data, which a new app does not have. Before the PR, look at every screen you changed, in each state, and fix what breaks `DESIGN.md`.
 2. **Walk.** Start a fresh agent that built nothing. Give it the promise, the walk and how to open the app; leave out the code, the PR and your opinion. On the running app, it does only what the person would do. It reports each place where the promise broke, with what it saw, and lists other suggestions apart. Keep that build unchanged until the report arrives.

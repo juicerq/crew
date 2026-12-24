@@ -15,12 +15,13 @@ If the app's repository already has a `PROGRESS.md`, read it first and continue 
 
 | Step | Guide | It ends when |
 | --- | --- | --- |
-| 1. Promise | [PROMISE.md](PROMISE.md) | the user approved the promise and the kind of app |
+| 1. Promise | [IDEA.md](IDEA.md) when the user has no idea yet, then [PROMISE.md](PROMISE.md) | the user approved the promise and the kind of app |
 | 2. Look | [LOOK.md](LOOK.md) | the user picked the look of the main screen |
-| 3. Foundation | [FOUNDATION.md](FOUNDATION.md) | the project opens on real storage and its documents exist |
-| 4. Laps | [LAP.md](LAP.md) | the user answered about the running app, on its current promise, and the laps are over |
-| 5. Whole check | [READINESS.md](READINESS.md) | every topic has at least 9.5, or the user saw what holds a lower one and accepted it |
-| 6. Finish | [below](#finish) | every condition there is true |
+| 3. Demand, when it must earn from strangers | [DEMAND.md](DEMAND.md) | the result passed the bar, or the user chose to continue without it |
+| 4. Foundation | [FOUNDATION.md](FOUNDATION.md) | the project opens on real storage and its documents exist |
+| 5. Laps | [LAP.md](LAP.md) | the user answered about the running app, on its current promise, and the laps are over |
+| 6. Whole check | [READINESS.md](READINESS.md) | every topic has at least 9.5, or the user saw what holds a lower one and accepted it |
+| 7. Finish | [below](#finish) | every condition there is true |
 
 ## Authorization
 
@@ -32,10 +33,11 @@ It does not authorize spending money, creating accounts, using credentials from 
 
 1. The idea, when they have none, and then the promise, what stays out and the kind of app.
 2. The look of the main screen, and of the presentation page when the app has one.
-3. Their try of the running app, the first time and after the promise changes.
-4. Anything the authorization leaves out, or a change to something the user approved above.
-5. What binds the user to someone else: a price, a refund or other promise to customers, a legal text, or the company that will charge, host, send messages or hold data. Recommend one by name, with its cost and the alternative you rejected. Until the user answers, build against a fake of it.
-6. The name when strangers will use the app, a break that came back after three fixes, and a topic left under 9.5.
+3. Whether to test the demand, and what to do with a result that did not pass.
+4. Their try of the running app, the first time and after the promise changes.
+5. Anything the authorization leaves out, or a change to something the user approved above.
+6. What binds the user to someone else: a price, a refund or other promise to customers, a legal text, or the company that will charge, host, send messages or hold data. Recommend one by name, with its cost and the alternative you rejected. Until the user answers, build against a fake of it.
+7. The name when strangers will use the app, a break that came back after three fixes, and a topic left under 9.5.
 
 Decide everything else, record it in `PROGRESS.md`, and keep going. When a new outside need appears, ask in your next report and keep working on what does not depend on it. Ask for each decision once, with your recommendation and what waits for it; later reports only say how many are pending. A stop for the user means there is nothing left to do without the answer.
 
@@ -47,7 +49,7 @@ Settle this with the promise. More than one row can hold, and each adds only wha
 | --- | --- |
 | Someone else takes part, such as a guest or a client | a server, a walk as that person |
 | Strangers will use it | names checked before the user picks one, a walk as a stranger, the trust topic |
-| It must earn | a price, a presentation page, a count of the result that keeps or drops the idea |
+| It must earn | a price, a presentation page, a test of the demand when strangers pay, a count of the result that keeps or drops the idea |
 | It opens as a phone app | NitroUI, a check on an emulator or simulator, a signed release |
 
 An app only its owner uses, on one phone, keeps its data there and has no server. Giving them the signed APK, or installing it on their iPhone, is publishing it, and needs no approval.

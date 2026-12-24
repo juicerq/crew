@@ -121,12 +121,17 @@ test("full-app reaches the guide of every step, and each guide reaches what it r
 	const reached = destinations(join(skills, "full-app/SKILL.md"));
 	expect(reached).toContain(join(skills, "full-yolo/SKILL.md"));
 	const guides = {
-		"PROMISE.md": [],
+		"IDEA.md": ["full-app/PROMISE.md"],
+		"PROMISE.md": ["full-app/IDEA.md"],
+		"DEMAND.md": [],
 		"LOOK.md": ["show-options/SKILL.md"],
 		"FOUNDATION.md": ["new-project/SKILL.md", "full-app/LOOK.md"],
 		"LAP.md": ["full-app/SKILL.md", "full-app/PROMISE.md"],
 		"READINESS.md": ["council/SKILL.md", "full-app/SKILL.md"],
 	};
+	const help = Bun.spawnSync(["bun", join(skills, "full-app/scripts/newcomers.ts"), "--help"]);
+	expect(help.exitCode).toBe(0);
+	expect(help.stdout.toString()).toContain("--missing-in");
 	for (const [guide, needs] of Object.entries(guides)) {
 		const path = join(skills, "full-app", guide);
 		expect(reached).toContain(path);
