@@ -1,6 +1,6 @@
 ---
 name: council
-description: Review or get feedback from a council of GPT Sol and Claude Opus, when the user says "council" or "conselho".
+description: Review or get feedback from a council of GPT Astra and Claude Opus, when the user says "council" or "conselho".
 ---
 
 # Council
@@ -14,9 +14,9 @@ Bring in two delegates to help with the user's request, usually for review
 or feedback. If the user's instructions name council members, use those.
 Otherwise use these two:
 
-- GPT Sol: `gpt-6.2-sol` on Codex, `target.options`
-  `{"reasoningEffort": "xhigh", "serviceTier": "default"}`.
-- Claude Opus: `claude-opus-5-5` on Claude, `target.options`
+- GPT Astra: `gpt-6.3-astra` on Codex, `target.options`
+  `{"reasoningEffort": "high", "serviceTier": "default"}`.
+- Claude Opus: `claude-opus-5-6` on Claude, `target.options`
   `{"effort": "high"}`.
 
 In T3 Code, use `orchestrator_capabilities` to resolve the models, then
@@ -66,7 +66,7 @@ Rounds: 2
 
 | Delegate | Round 1 | Round 2 |
 | --- | --- | --- |
-| GPT Sol | 8/10 | 10/10 |
+| GPT Astra | 8/10 | 10/10 |
 | Claude Opus | 7/10 | 9/10 |
 ```
 
