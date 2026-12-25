@@ -11,7 +11,7 @@ Write code and briefs to other agents in English. Messages to the user and the a
 
 ## The path
 
-If the app's repository already has a `PROGRESS.md`, read it first, in the open PR that last changed it when there is one, and continue from the step it records. Read each guide when its step begins, and again when you resume in the middle of one.
+If the app's repository already exists, read its `AGENTS.md`, its open and recent PRs and the thread that was building it, which `t3_thread_list` finds in T3 Code, and continue from the first step below whose end you cannot confirm. Read each guide when its step begins, and again when you resume in the middle of one.
 
 | Step | Guide | It ends when |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ It does not authorize spending money, creating accounts, using credentials from 
 6. What binds the user to someone else: a price, a refund or other promise to customers, a legal text, or the company that will charge, host, send messages or hold data. Recommend one by name, with its cost and the alternative you rejected. Until the user answers, build against a fake of it.
 7. The name when strangers will use the app, a break that came back after three fixes, and a topic left under 9.5.
 
-Decide everything else, record it in `PROGRESS.md`, and keep going. When a new outside need appears, ask in your next report and keep working on what does not depend on it. Ask for each decision once, with your recommendation and what waits for it; later reports only say how many are pending. A stop for the user means there is nothing left to do without the answer.
+Decide everything else and keep going. When a new outside need appears, ask in your next report and keep working on what does not depend on it. Ask for each decision once, with your recommendation and what waits for it; later reports only say how many are pending. A stop for the user means there is nothing left to do without the answer.
 
 ## What kind of app
 
@@ -65,9 +65,9 @@ What the user asks for earns work. Anything else, from a walk, the council or yo
 
 The rest goes to "later" and does not count against a walk.
 
-## Keep PROGRESS.md
+## Keep what was decided
 
-It holds the current step, the kind of app, the walk, the evidence with its links, the strongest other promise, the sum when the app must earn, what stays out, the decisions the user made and the ones you made for them, what waits for the next lap, who did the last two walks and what each added, the "later" list and the pending outside needs. During the demand test, it also holds the address, the bars, the total cost and the end date; during the whole check, the round, the scores and the declined findings. It describes the present, so replace what changed instead of adding a diary of laps; the history is in the PRs. Update it as soon as a step, a build, a walk or a council round ends, or the user answers, so that a new session can continue from it alone. Use the open PR when there is one, and otherwise a PR that changes only this file.
+The app's `AGENTS.md` holds what a later session cannot recover from the code: the promise, the kind of app, the walk, what stays out, the sum when the app must earn, and the decisions that still bind. Change it in the PR that carries the decision out, or in one of its own when no code follows. The rest, such as open breaks, scores and the "later" list, stays in this thread. Create no file to track progress.
 
 ## Finish
 
@@ -80,9 +80,9 @@ The app is complete when all of this is true on the final commit of the default 
 - Every notification arrives by itself with the app closed, and on a phone with the screen locked. When the promise depends on it, one arrived this way on a real phone, the user's own when the app is for them, because an emulator does not show how a phone's maker limits apps in the background.
 - A backup kept outside the server, or outside the phone when the data lives there, and restored into empty storage brought the data back.
 - The checks pass and no PR is open.
-- `PROGRESS.md` is gone. What still matters is in `AGENTS.md`, and the "later" list is in your report.
+- `AGENTS.md` no longer says that the app is being built.
 
-Report one verdict: **Complete**, **Ready to publish** when only the user's approval, accounts, data or phone are missing for the rest, or **Blocked** with what is needed. For the last two, keep `PROGRESS.md` and list what the user must do in the order of how long each takes to get. Include:
+Report one verdict: **Complete**, **Ready to publish** when only the user's approval, accounts, data or phone are missing for the rest, or **Blocked** with what is needed. For the last two, list what the user must do in the order of how long each takes to get. Include:
 
 - how to open the app on a phone, and a video of the walk, recorded with [agent-browser](../agent-browser/SKILL.md) or on the emulator or simulator
 - the decisions you made for the user

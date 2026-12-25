@@ -39,10 +39,7 @@ Wait for approval.
 
 ## Record it
 
-Create the project's folder and private repository now, under a provisional name, so that every later decision has a place. In T3 Code, register the folder with `t3_project_create`. The app's code waits for the foundation. Commit two documents:
-
-- `AGENTS.md`: the promise and who uses the app. It also says that, while `PROGRESS.md` exists, a session asked to carry the app forward or to change its promise uses this skill, and any other request is an ordinary task that takes a part no open PR touches and updates what it changes in that file.
-- `PROGRESS.md`, with [what it holds](SKILL.md#keep-progressmd).
+Create the project's folder and private repository now, under a provisional name, so that every later decision has a place. In T3 Code, register the folder with `t3_project_create`. The app's code waits for the foundation. Commit an `AGENTS.md` with [what was decided](SKILL.md#keep-what-was-decided). It also says that the app is being built with this skill: a session asked to carry it forward or to change its promise uses the skill, and any other request is an ordinary task that takes a part no open PR touches.
 
 ## When the promise changes
 

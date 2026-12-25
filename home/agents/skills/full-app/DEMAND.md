@@ -14,7 +14,7 @@ Ask only for the contact, say it is for the invitation, and delete it after invi
 
 1. Bring the visitors by the path named in the sum approved with the promise. Friends and relatives do not count. When it is a search inside a store, a page cannot receive those people: buy the same search on Google, and record that the store path stays untested.
 2. Work out the share of visitors who must buy for the sum to close: the cost of one visit divided by what one buyer leaves, over the whole time a subscriber stays. When the visits will be free, use the share the sum assumed.
-3. Write in `PROGRESS.md` the result that continues, the one that stops, and what the range between them means. Expect fewer purchases than reservations, so the bar that continues sits well above the share from step 2.
+3. Write in `AGENTS.md`, until the test ends, the page's address, the end date, the result that continues, the one that stops, and what the range between them means. Expect fewer purchases than reservations, so the bar that continues sits well above the share from step 2.
 4. Plan at least 300 visitors. At a 5% result, 300 visitors leave a margin of about 2.5 points each way, enough to tell something from nothing, not 4% from 6%.
 
 Publishing the page and paying for visits need the user's approval. Give the address, the total cost and the date it ends. In T3 Code, offer in the same message to schedule a session that reads the result on that date. While it runs, continue only with what does not depend on the answer.
