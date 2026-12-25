@@ -92,6 +92,12 @@ if (unknown) {
 	console.error(`Unknown genre "${unknown}". Use: ${Object.keys(genres).join(", ")}`);
 	process.exit(2);
 }
+for (const option of ["months", "max-ratings"] as const) {
+	if (!/^\d+$/.test(values[option])) {
+		console.error(`--${option} takes a whole number, not "${values[option]}".`);
+		process.exit(2);
+	}
+}
 const pending = names.map((name, index) => ({ name, index }));
 const reports: string[] = [];
 await Promise.all(

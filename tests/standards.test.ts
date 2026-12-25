@@ -122,10 +122,10 @@ test("full-app reaches the guide of every step, and each guide reaches what it r
 	expect(reached).toContain(join(skills, "full-yolo/SKILL.md"));
 	const guides = {
 		"IDEA.md": ["full-app/PROMISE.md"],
-		"PROMISE.md": ["full-app/IDEA.md"],
-		"DEMAND.md": [],
-		"LOOK.md": ["show-options/SKILL.md"],
-		"FOUNDATION.md": ["new-project/SKILL.md", "full-app/LOOK.md"],
+		"PROMISE.md": ["full-app/IDEA.md", "full-app/FOUNDATION.md", "full-app/SKILL.md"],
+		"DEMAND.md": ["full-app/FOUNDATION.md", "full-app/LOOK.md"],
+		"LOOK.md": ["show-options/SKILL.md", "full-app/DEMAND.md"],
+		"FOUNDATION.md": ["new-project/SKILL.md"],
 		"LAP.md": ["full-app/SKILL.md", "full-app/PROMISE.md"],
 		"READINESS.md": ["council/SKILL.md", "full-app/SKILL.md"],
 	};

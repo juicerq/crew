@@ -6,7 +6,9 @@ Use [show-options](../show-options/SKILL.md) on the screen where the promise is 
 
 Before you recommend, judge every option against the promise, with the real amount of content, long names, sunlight and a small phone. In the reply, give the strong and the weak points of each, in place of show-options' one line per option. Recommend one, or draw the one that joins their best parts and show it too.
 
-After the user picks, take the other screens in that direction without asking again. The presentation page is the exception: it gets its own options.
+When the app must earn from strangers, read [DEMAND.md](DEMAND.md) before sending the options, and recommend the test, with its cost, in the same message.
+
+After the user picks, commit `DESIGN.md` with the chosen look, its image and the interface rules below. Then take the other screens in that direction without asking again. The presentation page is the exception: it gets its own options.
 
 ## Interface rules
 

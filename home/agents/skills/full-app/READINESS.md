@@ -4,7 +4,7 @@ A council scores the whole app. The members and how to start them come from [cou
 
 ## Prepare
 
-- Freeze a commit whose checks pass. Give each member a copy of it, with its own rehearsal server, data and clock, so one never sees what the other did. When a copy needs an emulator or a native build, build once and let the members take turns.
+- Freeze a commit whose checks pass. Give each member a copy of it, with its own rehearsal server, data and clock, so one never sees what the other did. When a copy needs an emulator or a native build, build once, start the second member only after the first reports, and return the emulator or simulator to its clean state between them, clock included.
 - Drop the topics the app does not have, such as money and the presentation page when it does not earn, or the other side and most of trust when only its owner uses it. For that app, read the scale for one person instead of a thousand. Add the topic that decides this app's success if the list lacks it.
 
 ## Topics

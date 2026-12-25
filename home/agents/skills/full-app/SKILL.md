@@ -11,14 +11,14 @@ Write code and briefs to other agents in English. Messages to the user and the a
 
 ## The path
 
-If the app's repository already has a `PROGRESS.md`, read it first and continue from the step it records. Read each guide when its step begins, and again when you resume in the middle of one.
+If the app's repository already has a `PROGRESS.md`, read it first, in the open PR that last changed it when there is one, and continue from the step it records. Read each guide when its step begins, and again when you resume in the middle of one.
 
 | Step | Guide | It ends when |
 | --- | --- | --- |
-| 1. Promise | [IDEA.md](IDEA.md) when the user has no idea yet, then [PROMISE.md](PROMISE.md) | the user approved the promise and the kind of app |
+| 1. Promise | [IDEA.md](IDEA.md) when the user has no idea yet, then [PROMISE.md](PROMISE.md) | the user approved the promise and the kind of app, and the repository records them |
 | 2. Look | [LOOK.md](LOOK.md) | the user picked the look of the main screen |
 | 3. Demand, when it must earn from strangers | [DEMAND.md](DEMAND.md) | the result passed the bar, or the user chose to continue without it |
-| 4. Foundation | [FOUNDATION.md](FOUNDATION.md) | the project opens on real storage and its documents exist |
+| 4. Foundation | [FOUNDATION.md](FOUNDATION.md) | the app opens on real storage and its documents exist |
 | 5. Laps | [LAP.md](LAP.md) | the user answered about the running app, on its current promise, and the laps are over |
 | 6. Whole check | [READINESS.md](READINESS.md) | every topic has at least 9.5, or the user saw what holds a lower one and accepted it |
 | 7. Finish | [below](#finish) | every condition there is true |
@@ -49,7 +49,7 @@ Settle this with the promise. More than one row can hold, and each adds only wha
 | --- | --- |
 | Someone else takes part, such as a guest or a client | a server, a walk as that person |
 | Strangers will use it | names checked before the user picks one, a walk as a stranger, the trust topic |
-| It must earn | a price, a presentation page, a test of the demand when strangers pay, a count of the result that keeps or drops the idea |
+| It must earn | a price, a presentation page (the store listing when buyers come from a store search), a test of the demand when strangers pay, a count of the result that keeps or drops the idea |
 | It opens as a phone app | NitroUI, a check on an emulator or simulator, a signed release |
 
 An app only its owner uses, on one phone, keeps its data there and has no server. Giving them the signed APK, or installing it on their iPhone, is publishing it, and needs no approval.
@@ -67,22 +67,22 @@ The rest goes to "later" and does not count against a walk.
 
 ## Keep PROGRESS.md
 
-It holds the current step, the kind of app, the walk, what stays out, the decisions the user made and the ones you made for them, what waits for the next lap, who did the last two walks and what each added, the "later" list and the pending outside needs. During the whole check, it also holds the round, the scores and the declined findings. It describes the present, so replace what changed instead of adding a diary of laps; the history is in the PRs. Update it at the end of every lap and every council round, in the next PR, so that a new session can continue from it alone.
+It holds the current step, the kind of app, the walk, the evidence with its links, the strongest other promise, the sum when the app must earn, what stays out, the decisions the user made and the ones you made for them, what waits for the next lap, who did the last two walks and what each added, the "later" list and the pending outside needs. During the demand test, it also holds the address, the bars, the total cost and the end date; during the whole check, the round, the scores and the declined findings. It describes the present, so replace what changed instead of adding a diary of laps; the history is in the PRs. Update it as soon as a step, a build, a walk or a council round ends, or the user answers, so that a new session can continue from it alone. Use the open PR when there is one, and otherwise a PR that changes only this file.
 
 ## Finish
 
 The app is complete when all of this is true on the final commit of the default branch:
 
 - The whole check ended, and the app has not changed since. After a later change, two fresh agents on different models finish the walk and leave nothing that earns work.
-- The app is published where the person will open it, and the walk's first day works there at phone size. Publishing to a server or store needs the user's approval.
+- The app is published where the person will open it, and the walk's first day works there at phone size.
 - Every outside service the app uses worked there once for real, including a purchase and its refund when it charges.
 - In a phone app, the keyboard, safe areas and going back behave in the screens the walk uses, on an emulator or simulator of each system it ships on.
-- Every notification arrives by itself with the app closed, and on a phone with the screen locked.
+- Every notification arrives by itself with the app closed, and on a phone with the screen locked. When the promise depends on it, one arrived this way on a real phone, the user's own when the app is for them, because an emulator does not show how a phone's maker limits apps in the background.
 - A backup kept outside the server, or outside the phone when the data lives there, and restored into empty storage brought the data back.
 - The checks pass and no PR is open.
 - `PROGRESS.md` is gone. What still matters is in `AGENTS.md`, and the "later" list is in your report.
 
-Report one verdict: **Complete**, **Ready to publish** when only the user's approval, accounts or data are missing for the rest, or **Blocked** with what is needed. For the last two, keep `PROGRESS.md` and list what the user must do in the order of how long each takes to get. Include:
+Report one verdict: **Complete**, **Ready to publish** when only the user's approval, accounts, data or phone are missing for the rest, or **Blocked** with what is needed. For the last two, keep `PROGRESS.md` and list what the user must do in the order of how long each takes to get. Include:
 
 - how to open the app on a phone, and a video of the walk, recorded with [agent-browser](../agent-browser/SKILL.md) or on the emulator or simulator
 - the decisions you made for the user

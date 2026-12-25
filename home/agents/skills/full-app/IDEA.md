@@ -33,11 +33,11 @@ Drop an idea when the evidence fails one of these. Do not average scores: a good
 | Do enough people already pay? | you found no paid rival or workaround, or only ones that almost nobody seems to buy |
 | Why not the free option? | a free app, a website, the government or a chat with an AI solves it. People who pay although they know the free option show that it does not |
 | Is there still room? | several rivals from the last 12 months offer the same thing, and you cannot name what this person would leave them for |
-| How does a stranger find it? | you cannot name the exact search, place, person or invitation that brings them. A search inside a store counts when small newcomers get ratings from it |
+| How does a stranger find it? | you cannot name the exact search, place, person or invitation that brings them. A search inside a store counts when small newcomers get ratings in the store this app will be in; `base.md` in this directory, when it exists, says which phones this computer can build for |
 | Can enough of them come? | the sum below needs more visitors than that path seems able to bring, or a buyer costs more than a sale leaves |
 | Who can kill it overnight? | it lives on another company's screen or data without permission, or needs a license the user lacks |
 
-**The sum.** First fit the price to the use: something done once or a few times is paid once, not every month. Then state what one sale leaves after fees, tax and refunds, the sales a month the income takes, or for a subscription the subscribers it takes and the new ones needed each month to replace those who leave, the share of visitors who buy, the visitors that means, and the cost of each one. Mark each number as found, with its link, or guessed, and show what happens when the guessed share is half. When you found no evidence that so many people can be reached, the idea may stay, but that is the belief that could sink it.
+**The sum.** First fit the price to the use: something done once or a few times is paid once, not every month. Then state what one sale leaves after fees (the store's billing among them, for digital purchases in an app from a store), tax and refunds, the sales a month the income takes, or for a subscription the subscribers it takes and the new ones needed each month to replace those who leave, the share of visitors who buy, the visitors that means, and the cost of each one. Mark each number as found, with its link, or guessed, and show what happens when the guessed share is half. When you found no evidence that so many people can be reached, the idea may stay, but that is the belief that could sink it.
 
 ## Try to break the finalists
 
