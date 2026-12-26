@@ -10,6 +10,8 @@ Versão de ensaio para ateliês convidados. O acesso exige senha e a cobrança f
 
 Na demonstração, abre uma vaga na oficina de cerâmica de sábado. A tela anima o envio para a primeira pessoa da fila e termina em “Convite enviado”. O botão “Escolher plano” leva à oferta.
 
+Quem já entrou no painel do ateliê pode repetir a cena em “Testar com minha turma”. O painel diz “Nada muda na sua conta”. Uma inscrição de exemplo já aparece em “1 vaga preenchida” antes de iniciar e continua lá depois do convite. Nenhum convite sai do teste. Ao alterar “Prazo para responder”, a conta passa a usar esse prazo nas próximas turmas.
+
 ## Oferta
 
 > **Uma vaga de R$ 80 já paga o Automático.**

@@ -17,6 +17,16 @@ For each consequential claim, keep the source, conditions and what the product a
 
 Treat channel as a clue. Verify the intent behind it. A search for a brand plus “cancelar” calls for help cancelling.
 
+## Check what a demo proves
+
+An animation, a calculator and a result screen all make claims. First check whether trying the feature can save a setting, contact someone or affect live work. Use an isolated example or follow the code when real effects are possible.
+
+- **Watch without acting.** Which decisions does the demo make for the visitor? Can they still try the alternative?
+- **Change one input.** Pick a case where the result should differ, such as an ineligible item. Check the preview against the rule that delivers the result.
+- **Stop before confirming.** Does the summary credit the visitor for sample activity or work still pending? Check what carries over when they return.
+
+A visitor drafts an invoice and sees “3 faturas enviadas” from the sample account. Label those invoices as examples. For the visitor’s invoice, show “Rascunho salvo. Nada foi enviado.” If payment terms carry over, offer “Usar só nesta fatura” and “Salvar como padrão” as separate choices.
+
 ## Write the path
 
 1. **Ad or search result.** Open with the situation or visible outcome, identify the product early enough to remember, demonstrate one mechanism and give one appropriate next step. For video, make the result legible without sound and check the actual crop and duration. [Google’s creative guidance](https://business.google.com/us/think/future-of-marketing/youtube-video-ad-creative/) is channel-specific.

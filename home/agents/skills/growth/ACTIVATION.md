@@ -13,7 +13,7 @@ Work backwards from a retained or satisfied customer. What output did they use, 
 | AI assistant | Prompt sent | A generated result survived review and was applied to real work | Reuse, corrections, quality failures and inference cost |
 | Monitoring service | Integration connected | A correct signal reached the intended destination in a verified end-to-end check | Ongoing coverage and reliable delivery when a real event occurs |
 
-If acceptance or quality is unobserved, name a proxy and how to validate it. Separate demos. Measure the share of **all eligible entrants** succeeding within the window, plus time among successes, including long waits. A faster median among finishers can coexist with more failures.
+If acceptance or quality is unobserved, name a proxy and how to validate it. [Keep sample activity separate](COPY.md#check-what-a-demo-proves). Measure the share of **all eligible entrants** succeeding within the window, plus time among successes, including long waits. A faster median among finishers can coexist with more failures.
 
 For a proposed predictor of renewal, fix an early milestone window and a later renewal window. Count who did both, who did only one and who did neither in the same mature cohort. If the events barely overlap, check ordering, missing joins and whether the milestone represents value. Few renewals give weak evidence either way. Recheck on a later cohort. Even a strong association may reflect motivation. Test the intervention against the later business outcome.
 
