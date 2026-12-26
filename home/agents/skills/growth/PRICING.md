@@ -18,6 +18,8 @@ Choose a unit customers can predict, verify and influence. Compare its growth wi
 
 Name each buyer, the complete job they can do, an observable reason to upgrade, the allowance and what happens at the limit. Compare realistic invoices at low, typical and high usage for every candidate. Test a team adding a viewer, downgrading, returning after a pause and exporting its data. Check that a higher tier changes something buyers value and a lower one can keep its promise.
 
+For a claim that an upgrade pays for itself, compare the same task on both plans. Show each full bill and the difference over the same period. Count only the gain the upgrade adds. If both plans help recover an order, the order cannot justify the premium on its own. Deduct the buyer’s variable costs before comparing extra sales with the added fee. Label assumptions and show the case with no gain. Keep time saved separate from cash unless the buyer can turn it into income or avoid an expense.
+
 A monthly plan at R$30 and annual plan at R$288 buy the same scope only if allowances and terms match. Twelve months at the monthly price cost R$360. Annual saves R$72, or 20%, and bills R$288 at once. Show the commitment alongside the saving. If a bundle changes the included scope, compare the actual baskets. Avoid fake list prices or a decoy nobody should buy.
 
 ## Decide how much access to give

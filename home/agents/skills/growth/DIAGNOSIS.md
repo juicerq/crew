@@ -6,9 +6,27 @@ Start with a falsifiable account of the problem. “Brazilian Android installs f
 
 1. Identify the person, the occasion, their current alternative, the outcome they came for, the payer and how the product earns. Name a successful use someone could observe. For a PDF utility this could be an accepted document, even if that person never returns.
 2. Choose the decision metric and horizon. If the goal is unclear, state a provisional one tied to the request, such as paying accounts still receiving value after a renewal, or contribution per new eligible visitor after refunds. Track absolute volume beside rates. Include a customer outcome and a cost or harm that would veto the change.
-3. Start a broad audit with [two comparable periods](#choose-the-right-accounting). Reconcile the change in customers and [money kept](ECONOMICS.md#compare-whole-cohorts), including the parts moving in opposite directions. Quantify how much of the swing each movement explains. A record month for new sales can coincide with shrinking subscriptions.
+3. When explaining a change in live results, start with [two comparable periods](#choose-the-right-accounting). Reconcile the change in customers and [money kept](ECONOMICS.md#compare-whole-cohorts), including the parts moving in opposite directions. Quantify how much of the swing each movement explains. A record month for new sales can coincide with shrinking subscriptions.
 4. Walk from a real source through [first use](ACTIVATION.md#observe-the-work), payment and the next occasion. Locate the first meaningful divergence. Check releases, prices, spend, eligibility, outages, seasonality, telemetry and segment mix. Verify the drop against an independent record in [measurement](MEASUREMENT.md).
 5. Separate **what changed** from **what to fix**. A campaign ending can explain last month's decline while a persistent import error costs more to leave in place today. Compare the [recoverable opportunity](#decide-what-earns-work) on each current path. Carry both the business reconciliation and the evidence of customer friction into the answer.
+
+## Before launch
+
+Identify the first [buyer, occasion and current alternative](MARKET.md#choose-the-segment-and-the-promise). Start where that buyer arrives. Check what an outsider sees and follow the intended path in an authorized build or demo. Label simulated steps and anything you could only inspect in code. A closed pilot or missing local credentials cannot establish lost sales. If a public invitation promises access people cannot get, flag that promise and continue reviewing the eligible experience.
+
+**For marketing and conversion**, find the decision with the weakest support. Follow the same person and task across three moments.
+
+1. **Arrival.** What would make this person switch today? Compare the claim that brought them in with the first action and what they can try. Check other important entrances for a different intent.
+2. **Commitment.** At the request for time, data or money, show the result the buyer can verify with their own input. Check the preview against what will actually be delivered, including exclusions. Compare the [extra work and cost of each option](PRICING.md#design-packages). Credit proof already present and check whether the person can see and use it unaided.
+3. **First result.** Follow the click through setup or payment. What still has to happen, who has to act and where can they resume? Distinguish a sample, a configured feature and a [useful outcome](ACTIVATION.md#when-the-next-step-depends-on-someone-else). Before changing a shared screen, check who else lands there. A buyer and an invited teammate may see the same welcome screen but need different next actions.
+
+Lead with one change worth making and what to preserve. Show **before and proposed after** at the same decision with the same input. Give the observed words or action, the doubt they leave open, [replacement copy and placement](COPY.md#write-the-path), the next screen and a way to decline or continue another way. If the experience already answers the doubt, keep it and investigate demand.
+
+For example, an exporter advertises files that fit a portal. Its paywall says “10 arquivos processados”. Only eight meet the limit. Above the price, show “8 de 10 arquivos estão dentro do limite de 2 MB” with the eight names, “Ver opções de compra” and “Revisar os outros 2”. After purchase, resume with those eight selected. If buyers need all ten to submit, fixing the two failures may matter more than the wording.
+
+**Test the doubt.** Choose people facing that decision. Give them the task without naming the feature. Check what they expect to receive and pay, then observe what they do. Specify what would overturn the recommendation. If they already understand the offer but prefer the alternative, [investigate that choice](MARKET.md#reconstruct-the-last-decision). A walkthrough can establish a contradiction. Estimating its frequency or a conversion gain requires customer evidence.
+
+**For launch readiness**, verify [payment, access and reversal](CHECKOUT.md) with an authorized rehearsal when selling. Distinguish plan selection, first payment and changes in [active subscriptions](ECONOMICS.md#reconcile-recurring-revenue). Specify the paths, deadline and conditions for opening access. For a proposed pilot, define recruitment, plausible arrivals by a cutoff, equal follow-up including nonreturners and a fallback for low turnout. Before recommending spend, bound [what one more buyer can cover](ECONOMICS.md#find-the-price-of-growth) after refunds and variable costs. Make unknowns explicit.
 
 ## Choose the right accounting
 

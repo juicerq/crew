@@ -7,9 +7,13 @@ Find what keeps the right customer from getting a result worth paying for. Follo
 
 ## Set the scope
 
-- For an open request such as “descubra o que está travando e resolva”, [diagnose the business and the customer journey together](DIAGNOSIS.md#reconstruct-the-business). Explain the change in paying customers and money. Trace a successful first use and a comparable failure on the current path. [Separate the failure states](DIAGNOSIS.md#explain-a-missing-result) before proposing a remedy.
-- For a specific decision, use the relevant guide below. Inspect the step before and after it. If a different problem explains the symptom better, show the evidence and what it changes for this request. A headline request still gets a finished headline.
-- An audit ends with evidence, a recommendation and how to test it. A request to fix includes implementation within the authorized scope. A question about the skill, a literal translation, a visual restyle or a routine billing bug alone needs no growth audit.
+Start with the decision the user faces and who can use this version today. A private beta can have paying customers. Missing analytics alone says nothing about launch status.
+
+- **Before launch or in a pilot**, [follow the promise through first use](DIAGNOSIS.md#before-launch). For marketing and conversion, show what a prospective buyer can verify before committing and what you would change. Keep release prerequisites separate. If only a concept exists, [test demand](MARKET.md#decide-whether-there-is-enough-demand).
+- **When explaining live results**, [diagnose the business and the customer journey together](DIAGNOSIS.md#reconstruct-the-business). Explain the change in paying customers and money. Trace a successful first use and a comparable failure on the current path. [Separate the failure states](DIAGNOSIS.md#explain-a-missing-result) before proposing a remedy.
+- **For a specific decision at any stage**, use the relevant guide below. Inspect the step before and after it. If a different problem explains the symptom better, show the evidence and what it changes for this request. A headline request still gets a finished headline.
+
+An audit ends with evidence, a recommendation and how to test it. A request to fix includes implementation within the authorized scope. A question about the skill, a literal translation, a visual restyle or a routine billing bug alone needs no growth audit.
 
 Before asking for context, inspect the project instructions, running product, offer, customer evidence and data relevant to the task. For a diagnosis, check which version and [experiments](EXPERIMENTS.md#inspect-an-existing-test) reached this audience. Code can reveal a defect. It cannot establish how many people hit it or why they left.
 
@@ -40,7 +44,7 @@ When asked to fix, repair confirmed defects directly. For uncertain bets, choose
 
 For a product change, inspect affected screens at supported sizes, exercise the intended and recovery paths, and reconcile the visible result with stored state and measurement. Use the project's verification workflow. For a campaign or copy change, check that the destination fulfills the exact promise, in the right language and for the right audience.
 
-## Close a broad diagnosis
+## Close a diagnosis of live results
 
 Of the people stuck on today's path, how many can act, how many try again and what happens afterward? [Freeze eligibility and outcomes at their respective dates](MEASUREMENT.md#reconstruct-the-decision-time). Before writing “then”, [count the same units through the entire sequence](MEASUREMENT.md#check-the-order-of-events). Report separate outcomes after a retry as separate paths.
 
@@ -50,5 +54,6 @@ Write for the person making the decision. Put supporting calculations after the 
 
 - **First action.** Lead with [one executable change or check](DIAGNOSIS.md#make-the-recommendation-usable) and what to keep. Give the immediate verification, the harm that would halt this action and the later result that would change your mind. Apply these to the first move even if the next idea needs more research.
 - **Why this first.** Show what moved in customers and money, where the paths diverge and the strongest competing explanation. Distinguish an accounting breakdown from a causal explanation and a verified repair from a measured business effect.
-- **How to decide.** For a [live test](EXPERIMENTS.md#inspect-an-existing-test), give the allocation check, strength of evidence, next read and consequences of changing course now. [Size a new test](EXPERIMENTS.md#check-feasibility) from the first moment it could affect someone. Use the same entry rule, outcome and deadline in the recommendation and the calculation. If the next step is an investigation, give its scope, timing and decision branches.
+- **What can we compare?** For a [live test](EXPERIMENTS.md#inspect-an-existing-test), give the allocation check, strength of evidence, next read and consequences of changing course now. When paths differ without evidence of random assignment, say where you checked, who gets each path and which inference that rules out. Express checkout offered only to returning buyers cannot show how it would work for new buyers.
+- **How to decide.** [Size a new test](EXPERIMENTS.md#check-feasibility) from the first moment it could affect someone. Use the same entry rule, outcome and deadline in the recommendation and the calculation. For an investigation, give its scope, deadline and decision if too few people arrive.
 - **How to verify.** Give the counts, denominators, windows, sources and assumptions needed to reproduce the decisive numbers. Check each headline against the underlying event, including who did what, for whom and when.
