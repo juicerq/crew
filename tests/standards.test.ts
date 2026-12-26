@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import { Database } from "bun:sqlite";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 
@@ -89,6 +90,7 @@ test("agents can discover standards while scaffolding stays manual", () => {
 
 test("conversational skills expose their Portuguese triggers for implicit invocation", () => {
 	const triggers = {
+		growth: ["descubra por que esse app não decola", "por que ninguém assina?"],
 		taste: ["quero fazer um taste review", "taste explore", "taste learn"],
 		"full-app": ["full-app", "faz um full-app dessa ideia"],
 		"full-stop": ["full-stop", "toma conta"],
@@ -103,6 +105,53 @@ test("conversational skills expose their Portuguese triggers for implicit invoca
 		for (const phrase of phrases) {
 			expect(metadata).toHaveProperty("description", expect.stringContaining(phrase));
 		}
+	}
+});
+
+test("growth links every guide directly and resolves each guide's local references", () => {
+	const folder = join(skills, "growth");
+	const entry = destinations(join(folder, "SKILL.md"));
+	for (const file of new Bun.Glob("*.md").scanSync({ cwd: folder })) {
+		if (file === "SKILL.md") continue;
+		const path = join(folder, file);
+		expect(entry).toContain(path);
+		destinations(path);
+	}
+	expect(destinations(join(folder, "EXPERIMENTS.md"))).toContain(join(folder, "scripts/rates.py"));
+});
+
+test("growth counts each mature workspace once, including nonpayers", () => {
+	const guide = read(join(skills, "growth/MEASUREMENT.md"));
+	const sql = guide.split("```sql\n")[1].split("```")[0];
+	using db = new Database(":memory:");
+	db.exec(`
+		CREATE TABLE first_eligible_workspace(workspace_id, entered_at, source);
+		CREATE TABLE subscription_collections(workspace_id, collected_at);
+		INSERT INTO first_eligible_workspace VALUES (1,0,'a'), (2,0,'a'), (3,1,'a'), (4,0,'b');
+		INSERT INTO subscription_collections VALUES (1,0), (1,7), (2,-1), (2,30*86400), (3,1);
+	`);
+	const rows = db.query(sql).all({ ":start_at": 0, ":end_at": 2, ":complete_until": 30 * 86400 });
+	expect(rows).toHaveLength(2);
+	expect(rows).toContainEqual({ source: "a", eligible: 2, paid: 1, paid_rate: 0.5 });
+	expect(rows).toContainEqual({ source: "b", eligible: 1, paid: 0, paid_rate: 0 });
+});
+
+test("growth distinguishes relative lift from points and reports uncertainty at zero", () => {
+	const run = (...args: string[]) => Bun.spawnSync(["python3", join(skills, "growth/scripts/rates.py"), ...args]);
+	const report = (...args: string[]) => {
+		const result = run(...args);
+		expect(result.success, result.stderr.toString()).toBe(true);
+		return result.stdout.toString();
+	};
+	expect(report("plan", "5%", "6%")).toContain("8,158");
+	expect(report("estimate", "0/30")).toContain("0% to 11.35");
+	const change = report("compare", "80/1600", "96/1600");
+	expect(change).toContain("B - A +1 pp");
+	expect(change).toContain("Relative change +20%");
+	expect(change).toMatch(/-0\.587\d* to \+2\.596/);
+	expect(report("compare", "0/20", "1/20")).toContain("Relative change undefined");
+	for (const args of [["estimate", "0/0"], ["estimate", "3/2"], ["plan", "5%", "5%"], ["plan", "5", "6"]]) {
+		expect(run(...args).exitCode).toBe(2);
 	}
 });
 

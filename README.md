@@ -62,6 +62,7 @@ Run `tests/crew.sh` to check installation and migration in a temporary home. Wit
 
 - **Engineering workflow.** Shared skills for design, implementation, investigation, review, and verification, with ideas adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack/skills). Project skills add the local business rules.
 - **[Improve Codebase](home/agents/skills/improve-codebase/SKILL.md).** Say “roda o improve codebase” or add a scope like “no checkout”. The agent previews, implements and verifies one change that eliminates a workaround or simplifies what callers need to know.
+- **[Growth](home/agents/skills/growth/SKILL.md).** Try “por que ninguém assina?” for a diagnosis or “descubra por que esse app não decola e resolva” for an investigation and a fix. Use `$growth` in Codex or `/growth` in Claude Code.
 - **[Full App](home/agents/skills/full-app/SKILL.md).** Say “full-app” with an idea for a new app, or without one to look for it in market data. You approve the promise, the look and anything that costs money or goes public. The agent builds, uses the app as a real person would and repeats until nothing breaks the promise. You try it early, and a council scores the whole app before the end. A local, gitignored `base.md` names the codebase it starts from.
 - **Hand-off modes.** `full-stop` (“toma conta”) leaves the PR ready for you to merge. `full-yolo` takes it through the merge. `loop-review` reviews a change in a bounded loop.
 - **[Taste](home/agents/skills/taste/SKILL.md).** Say “quero fazer um taste review” to find patterns in past decisions, “taste explore” to try alternatives, or “taste learn” to unpack a choice you just made. Saving a preference requires your request.
@@ -81,7 +82,7 @@ Install `jq`, `flock` (util-linux) and `sha256sum` (coreutils) before running `i
 
 - `rg`: file suggestions
 - `secret-tool` (libsecret): keyring lookups for agent-browser
-- `python3`: the session digest script
+- `python3`: the session digest script and the [Growth calculator](home/agents/skills/growth/EXPERIMENTS.md#check-feasibility) (Python 3.8+)
 - `tocaia`: waits for a process, a log line, a file or a command, so agents stop sleeping for a guessed time. It lives in [tools/tocaia](tools/tocaia/main.blood) and is written in [Blood](https://github.com/anomalyco/blood). Install Blood, then run `cd tools/tocaia && blood build -o ~/.local/bin/tocaia`
 - `firecrawl-local`: reads web pages as markdown for every agent. Install it with `cargo install firecrawl-local --root ~/.local`, which needs Rust and a C compiler
 

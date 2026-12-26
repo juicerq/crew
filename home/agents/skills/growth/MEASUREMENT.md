@@ -1,0 +1,66 @@
+# Establish what happened
+
+Start with the decision a number will change. Look for an existing reliable record. A new event is worth adding when it distinguishes explanations the current data cannot resolve.
+
+## Define the metric in words
+
+Make the population and clock explicit. For example, “Of first-time self-service workspaces eligible in March, what share made a first successful, nonzero subscription payment within 30 elapsed days of eligibility?”
+
+- Unit and stable key. Decide between person, install, workspace, organization, opportunity, invoice, order or job. Keep event counts separate from distinct units.
+- Entry rule, cohort start, exclusions known at entry, channel, identity policy and attribution window. Distinguish a first entry from a re-entry. Preserve the original campaign and assignment through signup where permitted.
+- Success condition and source of truth, sequence, deadlines, clock, timezone, observation cutoff and late-arrival allowance. Choose elapsed intervals or calendar periods explicitly. For refunds or renewal give the outcome enough additional follow-up.
+- Numerator, denominator, handling of missing or duplicate observations, splits, competing routes, guardrails and what constitutes material improvement. A zero denominator is undefined. Keep unknown outcomes visible.
+
+Validate identity with an anonymous visit followed by sign-in, two devices for one account, two people on one device, a shared workspace and logout. [Identity resolution is tool-specific](https://amplitude.com/docs/data/sources/instrument-track-unique-users). Avoid silently merging people, equating a device with a person or mixing users and workspaces. When linking is unavailable or prohibited, report separate bounded funnels and the size of the gap.
+
+## Trace one record through the system
+
+Follow the actual event producer, transport, raw record, transformation and chart. Attach each event to its transition. Reuse project names. This example shows separate facts that often get collapsed.
+
+| Fact | Producer and condition | Key check |
+| --- | --- | --- |
+| Eligible or assigned | Decision service before either path changes | One stable unit, cohort, condition, version and timestamp |
+| Offer shown | Client when the selected offer is actually visible | Placement, plan, eligibility and load errors, including missing exposures |
+| Useful result | Job or client confirming real successful output | Job ID, result class, exclusion of samples and repeats |
+| Order attempted | Checkout records an attempt | Order and attempt IDs, method class, currency and quoted amount |
+| Money collected or reversed | Authoritative billing record | Transaction and reversal IDs, amount in stated units, currency, effective time and original order |
+| Access granted or revoked | Entitlement record and usable feature | Owner, product, scope and effective period |
+
+Define required fields, types, event ID, occurrence and ingestion time, schema version, deduplication key and allowed states. [A tracking plan](https://segment.com/docs/protocols/tracking-plan/) can validate structure. It cannot detect a valid event fired at the wrong time. Replay success, error, dismissal, retry, refresh, duplicate, late confirmation, refund and restored access as relevant. Compare expected counts, order, stored state and the dashboard. Track missing joins and unknown source as their own categories.
+
+Respect permitted purpose and consent. Minimize identifiers and retention, redact examples and limit access. Avoid personal content, raw filenames, full URLs with parameters, free-text payloads and payment details. Consent loss can change the observed sample. Compare coverage to permitted aggregates without trying to identify excluded people. For Brazil, check [ANPD guidance](https://www.gov.br/anpd/pt-br/assuntos/noticias-periodo-eleitoral/anpd-lanca-guia-orientativo-201ccookies-e-protecao-de-dados-pessoais201d) and the current requirements for the actual implementation.
+
+## Build a cohort without dropping failures
+
+Adapt this read-only SQLite example to the verified schema. The entry table has one first eligible row per workspace with source at entry. Times are UTC epoch seconds. The canonical payment table has successful, positive subscription collections. `:complete_until` marks the first instant for which ingestion could be incomplete. Verify that all earlier records have arrived. This measures first collection within the window for a new, unpaid population. Measure later refunds separately.
+
+```sql
+WITH eligible AS (
+  SELECT workspace_id, entered_at, source
+  FROM first_eligible_workspace
+  WHERE entered_at >= :start_at AND entered_at < :end_at
+    AND entered_at + 30 * 86400 <= :complete_until
+),
+outcomes AS (
+  SELECT e.workspace_id, e.source, MIN(p.collected_at) AS first_paid_at
+  FROM eligible AS e
+  LEFT JOIN subscription_collections AS p
+    ON p.workspace_id = e.workspace_id
+   AND p.collected_at >= e.entered_at
+   AND p.collected_at < e.entered_at + 30 * 86400
+  GROUP BY e.workspace_id, e.source
+)
+SELECT source, COUNT(*) AS eligible, COUNT(first_paid_at) AS paid,
+       1.0 * COUNT(first_paid_at) / COUNT(*) AS paid_rate
+FROM outcomes
+GROUP BY source
+```
+
+Keep right-side conditions in the join so people who never paid remain in the denominator. Check that eligible counts match the entry source and report excluded immature units. Deduplicate amounts by transaction before summing money. A many-to-many join between sessions and payments can count one purchase several times.
+
+## Explain disagreement before interpreting movement
+
+- Compare provider totals, internal records and product analytics on the same cohort and date basis. An invoice date and the original install date answer different questions. Inspect unmatched records in both directions.
+- Confirm funnel settings. [Ordered, exact and any-order funnels](https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-how-amplitude-computes) differ. For an ordered path, choose the first valid next event **after** the prior one for the same task. A minimum timestamp per event type can miss a later valid sequence. Handle ties explicitly.
+- Break out channel, release, device, region, tenure, plan and payer role using characteristics known at entry. Check event coverage, sampling, consent changes, bots, test accounts, currency units and backfills. Don't let a changed mix masquerade as a [product regression](DIAGNOSIS.md).
+- Show counts and rates at equal maturity. If a new version affects what is logged, establish comparability or restart the baseline. Unresolved data quality can block a lift claim while leaving a reproducible product repair justified.

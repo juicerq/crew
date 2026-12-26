@@ -1,0 +1,6 @@
+interface:
+  display_name: "Growth"
+  short_description: "Diagnose and improve product growth, conversion and retention"
+  default_prompt: "Use $growth to find what is holding this product back. Show the evidence, fix the main constraint and verify the result."
+policy:
+  allow_implicit_invocation: true

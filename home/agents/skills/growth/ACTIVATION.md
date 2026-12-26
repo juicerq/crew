@@ -1,0 +1,46 @@
+# Get to the first real result
+
+A person can understand the promise, finish setup, receive value and develop a habit at four different times. Design for the earliest honest evidence that the task is succeeding. [Intercom’s milestones](https://www.intercom.com/blog/customer-milestones-framework) illustrate how setup, useful activity and sustained use can be measured separately.
+
+## Define success before changing screens
+
+Work backwards from a retained or satisfied customer. What output did they use, trust or hand to another person? Propose an event with a unit, a time limit, a quality check and exclusions. Confirm the event against real output and the person’s account of what mattered.
+
+| Product | Misleading milestone | Better candidate | Later check |
+| --- | --- | --- | --- |
+| Desktop converter | Download finished | A real input produced a valid, accessible file in the requested format | Used or accepted output, refunds and failures on other input types |
+| Team invoicing SaaS | Workspace created | First accurate invoice delivered from that workspace to a real recipient | Next billing cycle completed with less manual work |
+| AI assistant | Prompt sent | A generated result survived review and was applied to real work | Reuse, corrections, quality failures and inference cost |
+| Monitoring service | Integration connected | A correct signal reached the intended destination in a verified end-to-end check | Ongoing coverage and reliable delivery when a real event occurs |
+
+An acceptance or quality check you cannot observe is a gap. Name a measurable proxy and how to validate it. Keep demo activity separate. Measure the share of **all eligible entrants** succeeding within the window, plus time among successes, including long waits. A faster median among finishers can coexist with more failures. Keep a fixed early observation window and a later outcome window when checking predictors. Recheck on a later cohort. Motivated customers may do more of everything. Intervening on a correlate can fail.
+
+## Observe the work
+
+Start fresh on the actual entry path. Record required decisions, fields, credentials, file preparation, external approvals, permissions, waits and restarts. Separate active effort from elapsed time. Check a returning user and an interrupted one. The [COM-B model](https://pmc.ncbi.nlm.nih.gov/articles/PMC3096582/) suggests a practical diagnostic.
+
+| What stopped the action? | Evidence to look for | Try first |
+| --- | --- | --- |
+| Capability | Repeated errors, unfamiliar inputs, misunderstood output | Accept a common format, show an editable example, make the result inspectable |
+| Opportunity | No file handy, no admin rights, no colleague yet, slow import | Save progress, support a handoff, run work asynchronously and offer a reliable return |
+| Motivation or trust | Refusal after a sensitive request, unclear payoff, risky change | Explain the reason, show a reversible preview and make the limits visible |
+| Product failure | A valid action silently fails or the output is wrong | Fix the path and verify the result before testing persuasion |
+
+A silent exit alone distinguishes none of these. Reproduce with a realistic input or observe a task. [Baymard’s checkout research](https://baymard.com/research-articles/checkout-flow-average-form-fields) suggests counting the work people face as well as screens. Verify transfer to this flow. A well-timed extra confirmation can prevent a costly mistake.
+
+## Change the path
+
+- **Arrival.** Preserve the selected template, campaign task, invite or file through install, sign-in and deep links. After authentication return to the original action. Treat an existing customer opening an invite differently from a new buyer.
+- **Setup.** Keep a question now only if its answer changes the next experience, satisfies a real prerequisite or prevents meaningful harm. Supply safe, visible defaults. Ask for permissions when the benefit is apparent. Explain refusals and recovery without repeated pressure. Preserve safety and eligibility checks.
+- **First task.** Let people act on real material. Offer a clearly labeled sample when real input takes time. Give it a path to replacement and removal. [Apple recommends contextual, interactive instruction](https://developer.apple.com/design/human-interface-guidelines/onboarding). Keep tutorials skippable where possible.
+- **Waiting.** Show what has actually completed, what can safely be closed, how to resume and how to correct partial errors without losing valid work. Avoid fake progress. Preserve edits on reconnect and retry without duplicates.
+- **Result.** Show the correct output, how to verify it and the next natural action, such as sharing, saving a template or scheduling the next event. Announce any [paid boundary](PAYWALL.md) before substantial work. A preview with no usable path forward may be a demonstration only.
+- **Teams.** Give the initiator a useful independent action and a specific handoff for the administrator. Show both parties what is still missing. Follow [the account, including the recipient](SALES.md).
+
+## Test the recovery, too
+
+Exercise empty, malformed, private, slow, conflicting and large inputs as applicable. Resume after closing, declining permission, switching devices or working offline where supported. Verify keyboard order, focus, labels, zoom, reflow, contrast, screen reader feedback and touch targets against [WCAG guidance](https://www.w3.org/WAI/WCAG22/quickref/). Confirm the saved result survives reload.
+
+If losses concentrate on lower-end phones, inspect real-user load, responsiveness and layout stability by device at the [75th percentile](https://web.dev/articles/vitals). Use traces to isolate specific delays. [Vodafone tested a faster landing page against a comparable version](https://web.dev/case-studies/vodafone). Its sales result motivates isolating performance here, without implying a universal exchange rate between milliseconds and sales.
+
+Recheck the first useful result per entrant, errors, time, subsequent use and cost. A tour with fewer drop-offs that leaves more users unable to finish has failed.

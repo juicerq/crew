@@ -34,7 +34,7 @@ for dir in "$primary" "$account"; do
   jq -e '
     .effortLevel == "medium" and (.skillOverrides |
       .taste == "on" and .["full-stop"] == "on" and .["full-yolo"] == "on"
-      and .["improve-codebase"] == "on"
+      and .["improve-codebase"] == "on" and .growth == "on"
       and (has("full-takecare") or has("improve-codebase-architecture") | not))
   ' "$dir/settings.json" >/dev/null
   test ! -L "$dir/skills/full-takecare"

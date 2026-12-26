@@ -1,0 +1,58 @@
+# Find the constraint
+
+Start with a falsifiable account of the problem. “Brazilian Android installs from search stopped becoming paid subscribers within 35 days after the September release” gives you something to investigate. “Our conversion is bad” still needs a population, event, comparison and clock.
+
+## Reconstruct the business
+
+1. Identify the person, the occasion, their current alternative, the outcome they came for, the payer and how the product earns. Name a successful use someone could observe. For a PDF utility this could be an accepted document, even if that person never returns.
+2. Choose the decision metric and horizon. If the goal is unclear, state a provisional one tied to the request, such as paying accounts still receiving value after a renewal, or contribution per new eligible visitor after refunds. Track absolute volume beside rates. Include a customer outcome and a cost or harm that would veto the change.
+3. Walk from a real source through first use, payment and the next occasion. Follow a successful path and a failed one under comparable conditions. Record promises, action, wait, required information, result and evidence at each handoff. Include off-screen work such as getting a file, involving an administrator, opening an email or returning from the bank. Identify paths that legitimately skip steps.
+4. Locate the first meaningful divergence. Compare release dates, prices, spend, eligibility, outages, seasonality, telemetry and segment mix. Verify a drop against an independent record in [measurement](MEASUREMENT.md) before explaining it. Compare equivalent, mature cohorts.
+
+## Choose the right accounting
+
+- For one ordered path, multiply eligible entrants by each conditional rate to reach confirmed customers. The denominator of each factor must be the numerator of the previous one. Split direct purchases from trials and avoid double-counting crossovers.
+- For an active base, reconcile the period end with opening active units plus first-time and returning inactive units, less previously active units that lapsed. Use a meaningful activity and compatible windows. If new customers grow while the base is flat, decompose losses before scaling spend.
+- For a team sale, track distinct accounts through [adoption, evaluation and purchase](SALES.md). For recurring revenue, reconcile the [revenue movements](ECONOMICS.md). A single expanding account can hide many losses.
+- For a marketplace, inspect both sides in the same place, category and time slot. A search with no viable supply cannot be rescued by a better buy button. Look at [match quality](ACQUISITION.md#when-other-people-create-the-value).
+
+## Challenge the first explanation
+
+| Observation | Competing explanations | Smallest useful check |
+| --- | --- | --- |
+| Traffic falls, paid rate improves | Lost low-intent reach, broken acquisition path or measurement loss | Compare spend, impressions, server arrivals and paid counts by source and device |
+| Good-fit visitors leave | [Wrong promise](COPY.md), no urgent need, slow page or an unusable action | Trace the specific ad or query on the failing device, then observe an unprompted attempt |
+| Onboarding completes, few return | [The tracked milestone](ACTIVATION.md) has no value, the job is infrequent or the result is unreliable | Inspect the saved output and follow people to their [next real opportunity](RETENTION.md) |
+| Trials convert poorly | Wrong audience, setup wait, unclear price, weak results or failed collection | Align trial start, first result, decision, invoice and entitlement for the same units |
+| A plan sells better but refunds rise | Offer misunderstanding, failed delivery, changed plan or channel mix | Compare billing disclosures, support reasons and net contribution at equal age |
+| Paid acquisition looks profitable but growth is flat | It captures buyers who would arrive anyway, or losses offset acquisition | Split new and existing buyers, test incrementality, reconcile retained cohorts |
+
+**A mix reversal.** In a hypothetical month, search brings 80 buyers from 800 visits, social 2 from 200. Next month search brings 22 from 200, social 16 from 800. Both rates rise one percentage point, yet total conversion falls from 8.2% to 3.8%. At the old traffic weights the new rates give 9.2%. Investigate the lost search volume and the cost of the new mix before replacing the page. This decomposition describes the change. It cannot tell you what buying more search traffic would yield.
+
+**With no reliable analytics**, inspect the build, receipts, release history, support, sales notes and reviews you can access. Reproduce what you can. A broken sign-in is a finding. “Most customers leave because of sign-in” needs prevalence evidence. If the product works but demand is uncertain, [reconstruct a recent purchase or loss](MARKET.md). Instrument only the missing decision. Do not wait for a dashboard to fix a reproducible failure.
+
+## Follow a symptom to its cause
+
+Suppose 1,000 new Android trial accounts in each of two mature cohorts yield 80 then 50 reported upgrades. The obvious question is whether the offer got worse. Check the same account IDs and window before touching it.
+
+- **80 confirmed first payments, all 80 customers have access, 50 events.** Check consent coverage, definitions and [event delivery](MEASUREMENT.md). Correct a broken event or join if found. A reporting recovery alone cannot count as new purchases.
+- **80 confirmed payments, only 50 of those accounts have access.** Locate the 30 unmatched purchases, verify the correct owners and [repair fulfillment](CHECKOUT.md). Treat paid access as urgent. Measure restored access among the affected accounts.
+- **50 confirmed payments, 50 entitlements.** Compare [offer availability and acceptance](PAYWALL.md), payment attempts and approval. Stable attempts with more declines call for billing work. Fewer attempts after a new acquisition campaign call for a within-source comparison before testing the offer.
+
+This is a diagnostic example. Report only the branch the product’s records support. If those records are unavailable, name the missing comparison and the check you could still make.
+
+## Decide what earns work
+
+Protect people first when money, data, access or consent is at risk. For the rest, estimate a range over one horizon.
+
+`eligible units × plausible absolute change at this step × downstream success × contribution per success − incremental cost`
+
+Use a local comparison, an observed recoverable failure or a stated sensitivity assumption. Treat perfect recovery as a ceiling. Recalculate downstream rates if the change admits a different audience. Include effort, time to learn, reversibility and the cost of delaying another fix. Avoid adding overlapping estimates.
+
+For example, 400 distinct eligible orders, a hypothetical four-percentage-point increase in payment success, 80% surviving the refund window and R$100 contribution per kept purchase imply R$1,280 before implementation cost. A large-looking drop affecting only six orders cannot recover more than R$600 on the same terms even at perfect survival. If the ranking flips across plausible inputs, measure the input that changes it first.
+
+Recommend the highest-value supported move and say why the strongest alternative waits. For an unresolved mechanism, give the observation that would reverse your call. Preserve the working path. Revisit the next constraint after checking the first change.
+
+## Read outside numbers carefully
+
+[ChartMogul’s 2026 survey](https://chartmogul.com/reports/saas-conversion-report/) asked 200 software respondents to estimate conversion within six months of signup. [RevenueCat’s 2026 report](https://www.revenuecat.com/state-of-subscription-apps-2026/) uses transaction data from qualifying apps with subscription revenue and reports paid conversion within 35 days of install. Their populations, clocks, units and selection differ. Match category, price, geography, channel, platform and maturity before using a range for context. Neither report estimates the lift from changing this product.
