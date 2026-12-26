@@ -6,6 +6,8 @@ Choose the decision, unit, currency, cost boundary and horizon first. A cash que
 
 For a route or offer, start before the first intervention. Count each eligible visitor, install or account once, including people who never pay. Use the same completed horizon for money, costs and returns. Accrue a provision or show sensitivity when material refunds or service costs are still outstanding.
 
+When a forecast depends on an average, check which accounts and plans drive it. Recalculate the decision without the largest contributor or at a comparable plan mix. Keep the full result primary. If the choice flips, show both estimates and what evidence would resolve it. A one-off upgrade can dominate a small cohort's apparent renewal value.
+
 | Measure | Calculation and interpretation |
 | --- | --- |
 | Collected revenue per entrant | Successful money collected, less refunds, reversals, pass-through tax and discounts not already netted, divided by eligible entrants. State how fees and currency conversion are handled. |

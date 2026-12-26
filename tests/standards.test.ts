@@ -203,6 +203,21 @@ test("growth checks sparse designs at the requested sample per arm", () => {
 	}
 });
 
+test("growth plans enrollment across both arms before adding follow-up time", () => {
+	const normal = report("plan", "5%", "6%", "--calendar", "1400", "7", "14");
+	expect(normal).toContain("8,158 per arm needs about 82 enrollment days + 14 follow-up and reporting days = 96 days");
+	const sparse = report("plan", "3%", "9%", "--fisher", "275", "--calendar", "9", "7", "0");
+	expect(sparse).toContain("275 per arm needs about 428 enrollment days");
+	const exactWeek = report("plan", "9%", "3%", "--fisher", "10", "--calendar", "20", "7", "0");
+	expect(exactWeek).toContain("10 per arm needs about 7 enrollment days");
+});
+
+test("growth rejects invalid eligibility, observation and follow-up counts", () => {
+	for (const counts of [["0", "7", "0"], ["9", "0", "0"], ["9", "7", "-1"], ["2.5", "7", "0"], ["9", "7"]]) {
+		expect(rates("plan", "5%", "6%", "--calendar", ...counts).exitCode).toBe(2);
+	}
+});
+
 test("skill authors can reach the trigger guidance and the refactor preview", () => {
 	expect(destinations(join(skills, "writing-for-agents/SKILL-MECHANICS.md"))).toContain(join(skills, "standards/documentation.md"));
 	expect(destinations(join(skills, "improve-codebase/SKILL.md"))).toContain(join(skills, "improve-codebase/HTML-REPORT.md"));

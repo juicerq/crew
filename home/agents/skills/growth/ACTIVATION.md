@@ -25,7 +25,13 @@ Suppose the recipient's mail server rejected the address. If the sender can corr
 
 ## Observe the work
 
-Start fresh on the actual entry path. Record required decisions, fields, credentials, file preparation, external approvals, permissions, waits and restarts. Separate active effort from elapsed time. Check a returning user and an interrupted one. The [COM-B model](https://pmc.ncbi.nlm.nih.gov/articles/PMC3096582/) suggests a practical diagnostic.
+Start fresh on the actual entry path in a permitted test environment. Follow a success, an interruption and a return. Include legitimate shortcuts and off-screen work. Record what the person sees, can do and gets back, including errors, waits and the saved result. Separate active effort from elapsed time.
+
+Opening a screen can enroll someone in a test or trigger a message. When you cannot exercise the path safely, pair observed event sequences with the shipped screen and its server conditions. Follow the action through permission, failure, recovery and confirmation. Specify what remains unseen. An account reaching a step need not have seen its warning.
+
+At a proposed point of help, freeze the stalled group and [count who could act](RETENTION.md#estimate-who-can-act). Follow the same accounts forward to a retry, a useful result and a later business outcome. Include people with no further activity. If the only reachable moment is during the initial attempt, look for a condition the product already knows then.
+
+The [COM-B model](https://pmc.ncbi.nlm.nih.gov/articles/PMC3096582/) suggests a practical diagnostic.
 
 | What stopped the action? | Evidence to look for | Try first |
 | --- | --- | --- |

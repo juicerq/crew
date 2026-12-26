@@ -15,7 +15,9 @@ Validate identity with an anonymous visit followed by sign-in, two devices for o
 
 ## Trace one record through the system
 
-Follow the actual event producer, transport, raw record, transformation and chart. Attach each event to its transition. Reuse project names. This example shows separate facts that often get collapsed.
+Follow the actual event producer, transport, raw record, transformation and chart. Attach each event to its transition. Reuse project names.
+
+Trace the parties as well as the amounts. A buyer paying a marketplace, the marketplace releasing funds to the seller and the seller paying a service fee are different events. Verify the payer, payee and state transition before calling any of them a sale, payout or revenue.
 
 | Fact | Producer and condition | Key check |
 | --- | --- | --- |
@@ -62,7 +64,11 @@ Keep right-side conditions in the join so people who never paid remain in the de
 
 Keep three times separate. **Entry** starts the clock. **Decision** fixes who could have received the intervention using facts the system knew then. **Outcome** closes the follow-up for each unit. Record the snapshot, timezone and last complete instant for each source. If the snapshot changes between queries, rerun the comparisons on one basis.
 
-Use dated transitions or historical snapshots. A day 3 sale cancelled on day 9 was valid at day 7. An event from day 3 first imported on day 9 could not trigger help on day 7. When histories are missing, label the segment retrospective and identify what a live trigger would need. Compare counts under both definitions if the difference could change the recommendation.
+Check the producer's precision. A timestamp always at midnight may encode a billing date. Use the source's calendar for dates, establish order with a linked attempt when possible and bound ambiguous ties. Seven local dates including entry differ from 168 hours. A settlement after assignment can belong to an order placed earlier. Count new orders separately when the claim concerns demand.
+
+Use dated transitions or historical snapshots. A day 3 sale cancelled on day 9 was valid at day 7. An event from day 3 first imported on day 9 could not trigger help on day 7. When histories are missing, label the segment retrospective and identify what a live trigger would need.
+
+**Audit the denominator too.** Look for filters on present status in the initial population and joins. Recompute the comparison without later changes. Suppose 100 buyers reach a renewal date, 30 renew and 20 nonrenewers receive refunds afterward. Starting with purchases still marked paid today reports 30/80 instead of 30/100. Show the difference when material. A later refund belongs in the longer financial follow-up.
 
 For money kept in seven days, match each positive collection to its own completed reversals effective before that account's cutoff. Subtract partial refunds by amount. Keep later reversals for a longer, equally mature window. Show free access, cash, retained amount and usable access separately. A current payment status can silently include extra follow-up for older entrants.
 
@@ -79,9 +85,15 @@ An e-signature service wants to help workspaces without a valid signed document.
 
 The query requires complete follow-up for the historical estimate. A live decision uses only the first seven days. With delayed imports, check both event time and the time each transition became known. A workspace visit is an upper bound for an in-app prompt on a specific screen. Check actor and screen eligibility before projecting impact.
 
+## Check the order of events
+
+Suppose 40 workspaces got a document signed after resending and 12 upgraded after resending. How many upgraded after getting a signature? The two counts alone allow anything from zero to 12. To answer, count workspaces with a resend, a valid signature on that request and a later upgrade, in that order, within the window.
+
+Check the [funnel settings](https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-how-amplitude-computes). For each step, find a qualifying event after the previous step. Taking the first timestamp of each type can miss a later valid path. Keep the task ID when the claim concerns the same task. If timestamps tie and no other record establishes order, show the ambiguity.
+
 ## Explain disagreement before interpreting movement
 
 - Compare provider totals, internal records and product analytics on the same cohort and date basis. An invoice date and the original install date answer different questions. Inspect unmatched records in both directions.
-- Confirm funnel settings. [Ordered, exact and any-order funnels](https://amplitude.com/docs/analytics/charts/funnel-analysis/funnel-analysis-how-amplitude-computes) differ. For an ordered path, choose the first valid next event **after** the prior one for the same task. A minimum timestamp per event type can miss a later valid sequence. Handle ties explicitly.
+- State what a missing event rules out. Finding a server request for every completed order verifies coverage among successes. Failures may happen earlier, go unlogged or expire sooner. Cross-check the failed path before inferring that nobody tried.
 - Break out channel, release, device, region, tenure, plan and payer role using characteristics known at entry. Check event coverage, sampling, consent changes, bots, test accounts, currency units and backfills. Don't let a changed mix masquerade as a [product regression](DIAGNOSIS.md).
 - Show counts and rates at equal maturity. If a new version affects what is logged, establish comparability or restart the baseline. Unresolved data quality can block a lift claim while leaving a reproducible product repair justified.

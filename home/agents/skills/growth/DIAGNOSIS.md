@@ -6,8 +6,9 @@ Start with a falsifiable account of the problem. “Brazilian Android installs f
 
 1. Identify the person, the occasion, their current alternative, the outcome they came for, the payer and how the product earns. Name a successful use someone could observe. For a PDF utility this could be an accepted document, even if that person never returns.
 2. Choose the decision metric and horizon. If the goal is unclear, state a provisional one tied to the request, such as paying accounts still receiving value after a renewal, or contribution per new eligible visitor after refunds. Track absolute volume beside rates. Include a customer outcome and a cost or harm that would veto the change.
-3. Walk from a real source through first use, payment and the next occasion. Use a permitted test account or sandbox where available. Include off-screen work such as getting a file, involving an administrator or returning from the bank. Check legitimate shortcuts. Record what you saw, could do and got back. If you only have code or records, identify the unobserved handoff.
-4. Locate the first meaningful divergence. Compare releases, prices, spend, eligibility, outages, seasonality, telemetry and segment mix. Verify a drop against an independent record in [measurement](MEASUREMENT.md) before explaining it. Compare equivalent, mature cohorts.
+3. Start a broad audit with [two comparable periods](#choose-the-right-accounting). Reconcile the change in customers and [money kept](ECONOMICS.md#compare-whole-cohorts), including the parts moving in opposite directions. Quantify how much of the swing each movement explains. A record month for new sales can coincide with shrinking subscriptions.
+4. Walk from a real source through [first use](ACTIVATION.md#observe-the-work), payment and the next occasion. Locate the first meaningful divergence. Check releases, prices, spend, eligibility, outages, seasonality, telemetry and segment mix. Verify the drop against an independent record in [measurement](MEASUREMENT.md).
+5. Separate **what changed** from **what to fix**. A campaign ending can explain last month's decline while a persistent import error costs more to leave in place today. Compare the [recoverable opportunity](#decide-what-earns-work) on each current path. Carry both the business reconciliation and the evidence of customer friction into the answer.
 
 ## Choose the right accounting
 
@@ -38,6 +39,7 @@ Start with a falsifiable account of the problem. “Brazilian Android installs f
 1. **Reconstruct the state [at the decision time](MEASUREMENT.md#reconstruct-the-decision-time).** Keep every eligible unit. Check the upstream source and the import before concluding nothing happened. Preserve an unknown group for missing coverage.
 2. **Split by the next action.** Count mutually exclusive states and reconcile them to the original group. For several attempts, check for any valid success first, then an open attempt, then only failed or reversed attempts, then no recorded attempt. Count reasons separately if they overlap. Compare each state's count and share with a mature baseline.
 3. **Test the strongest alternative.** Compare a failure to a success doing the same job under similar conditions. Hold the input, channel, timing and opportunity as close as possible. Check the first difference with another source or a reproduction. For activation, [check who could act next](ACTIVATION.md#when-the-next-step-depends-on-someone-else).
+4. **Check persistence.** Identify what actually shipped to this audience, including flags. Repeat the decisive comparison on entrants after the change with equal follow-up. If only the first days are mature, shorten the window for both cohorts and keep later outcomes open. A commit date alone cannot establish exposure.
 
 Suppose two comparable cohorts of 1,000 sellers each have 500 with no recorded order and 30 with only pending payments. The group with only cancelled orders grows from 20 to 80. The rest have a paid order, down from 45% to 39%. To explain the drop, inspect who cancelled and why. To improve the overall rate, assess how many of the 500 could be helped. A payment reminder targets only the 30.
 
@@ -65,7 +67,9 @@ For example, 400 distinct eligible orders, a hypothetical four-percentage-point 
 
 ## Make the recommendation usable
 
-Give one next move and why the strongest alternative waits. Identify who qualifies, when the product can recognize them, [how many it can reach](RETENTION.md#estimate-who-can-act), what changes where, the action and destination, and when to suppress or undo it. Name the customer result, business outcome and harm that would stop rollout. For copy, write the actual words. For a defect, give the failing path and the check for recovery.
+Identify who qualifies, when the product can recognize them, [how many it can reach](RETENTION.md#estimate-who-can-act), what changes where, the action and destination, and when to suppress or undo it. For copy, write the actual words. For a defect or rollout, verify both a fresh start and a return with work in progress. An audit specifies these checks without making the change.
+
+For example, restoring an upload option should let a new customer submit a file and an existing customer resume without starting a second job. Stop on any duplicate charge or lost file. After the refund window, keep the option if it improves valid deliveries per eligible account at acceptable cost. More submissions alone cannot settle the decision.
 
 If the cause is unresolved, give the cheapest comparison that separates two plausible actions. For an export missing from the customer's folder, check the saved file with the same input and permissions. If writing failed, repair saving and retry. If the file is valid but people cannot locate it, test **Abrir pasta** on the completion screen. Verify the file opens in the intended app. A new button cannot repair a failed write.
 

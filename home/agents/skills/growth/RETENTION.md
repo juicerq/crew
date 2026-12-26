@@ -17,6 +17,10 @@ Day 7, days 7 through 13, any return by day 7, and a return on or after day 7 th
 
 Group cycles by scheduled renewal date, including early payers. Allow the same follow-up under comparable billing and grace rules. Separate first renewals, later cycles, returns after a gap and changes of contract. Count opportunities due, paid continuations, lapses and unresolved cases. A recurring payment mandate and a manual renewal involve different actions.
 
+Define the event before counting it. A second payment could be a replacement purchase. Match the next invoice to the contract to measure renewal. When only repeat payment is known, report that. Label estimated due dates and [freeze eligibility before later refunds](MEASUREMENT.md#reconstruct-the-decision-time).
+
+For continuous access, merge overlapping or touching coverage periods under the product's grace rules. Carry the furthest end forward. Three passes for the same service covering days 1–30, 5–10 and 25–60 give uninterrupted access through day 60. Classify that exit once, using the same end date for the total and its segments. A return after a gap starts a new period.
+
 For mature periods, exits equal opportunities due times the lapse rate. If 100 of 500 lapse, then 180 of 600, applying the earlier 20% rate to 600 gives 120 exits. Volume accounts for 20 additional exits and the rate difference for 60. Repeat within comparable segments to check mix. Neither number estimates what a fix would recover.
 
 Within lapses, separate explicit stop requests still in force from the rest. Absence of a request leaves intent unknown. Cross [billing evidence](CHECKOUT.md#verify-renewals-and-plan-changes) with useful activity **before** expiry. When activity stopped earlier, [trace the missing result](DIAGNOSIS.md#explain-a-missing-result) before adding a reminder.

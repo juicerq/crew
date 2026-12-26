@@ -75,7 +75,7 @@ def fisher_power(a, b, n):
     return power
 
 
-def plan(a, b, fisher_size=None):
+def plan(a, b, fisher_size=None, calendar=None):
     pooled = (a + b) / 2
     null = Z95 * sqrt(2 * pooled * (1 - pooled))
     alternative = NormalDist().inv_cdf(0.8) * sqrt(a * (1 - a) + b * (1 - b))
@@ -86,6 +86,12 @@ def plan(a, b, fisher_size=None):
         print(f"Two-sided Fisher power at {fisher_size:,} per arm: {fisher_power(a, b, fisher_size):.2%}")
     elif size * min(a, 1 - a, b, 1 - b) < 10:
         print("Sparse expected counts. For a two-sided Fisher test, check --fisher N. Otherwise verify the planned design.")
+    if calendar:
+        eligible, days, lag = calendar
+        per_arm = fisher_size or size
+        enrollment = (2 * per_arm * days + eligible - 1) // eligible
+        print(f"At {eligible:,} eligible in {days:,} days across both arms, {per_arm:,} per arm needs about "
+              f"{enrollment:,} enrollment days + {lag:,} follow-up and reporting days = {enrollment + lag:,} days.")
 
 
 def main():
@@ -103,13 +109,21 @@ def main():
         "--fisher", type=int, metavar="N",
         help=f"also check exact two-sided Fisher power for N per arm (1 to {MAX_FISHER_SIZE})",
     )
+    design.add_argument(
+        "--calendar", type=int, nargs=3, metavar=("ELIGIBLE", "DAYS", "LAG"),
+        help="new eligible units across both arms in DAYS, then follow-up and reporting days",
+    )
     args = parser.parse_args()
     if args.command == "plan":
         if args.baseline == args.target:
             parser.error("target must differ from baseline")
         if args.fisher is not None and not 1 <= args.fisher <= MAX_FISHER_SIZE:
             parser.error(f"--fisher requires 1 to {MAX_FISHER_SIZE} units per arm for small-sample enumeration")
-        plan(args.baseline, args.target, args.fisher)
+        if args.calendar:
+            eligible, days, lag = args.calendar
+            if eligible < 1 or days < 1 or lag < 0:
+                parser.error("--calendar requires positive eligible and days, and nonnegative lag")
+        plan(args.baseline, args.target, args.fisher, args.calendar)
     elif args.command == "compare":
         compare(args.a, args.b)
     else:

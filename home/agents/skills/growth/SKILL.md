@@ -7,7 +7,7 @@ Find what keeps the right customer from getting a result worth paying for. Follo
 
 ## Set the scope
 
-- For an open request such as “descubra o que está travando e resolva”, start with [diagnosis](DIAGNOSIS.md). Trace a successful journey and a comparable failure. If the finding is still a group with no result, [separate the failure states](DIAGNOSIS.md#explain-a-missing-result) before proposing a change.
+- For an open request such as “descubra o que está travando e resolva”, [diagnose the business and the customer journey together](DIAGNOSIS.md#reconstruct-the-business). Explain the change in paying customers and money. Trace a successful first use and a comparable failure on the current path. [Separate the failure states](DIAGNOSIS.md#explain-a-missing-result) before proposing a remedy.
 - For a specific decision, use the relevant guide below. Inspect the step before and after it. If a different problem explains the symptom better, show the evidence and what it changes for this request. A headline request still gets a finished headline.
 - An audit ends with evidence, a recommendation and how to test it. A request to fix includes implementation within the authorized scope. A question about the skill, a literal translation, a visual restyle or a routine billing bug alone needs no growth audit.
 
@@ -40,6 +40,15 @@ When asked to fix, repair confirmed defects directly. For uncertain bets, choose
 
 For a product change, inspect affected screens at supported sizes, exercise the intended and recovery paths, and reconcile the visible result with stored state and measurement. Use the project's verification workflow. For a campaign or copy change, check that the destination fulfills the exact promise, in the right language and for the right audience.
 
-Before concluding a diagnosis, run the smallest authorized check that could change [the first action](DIAGNOSIS.md#make-the-recommendation-usable). If evidence runs out, say what is missing and how each result would change the decision.
+## Close a broad diagnosis
 
-Lead with the decision and what to keep. In a diagnosis, show the strongest evidence and the competing explanation. Give the change and how to measure success and harm. Report counts, denominators, windows and how to reproduce decisive numbers. Separate observations from inferences and verified repairs from measured business effects. Keep technical detail behind the recommendation.
+Of the people stuck on today's path, how many can act, how many try again and what happens afterward? [Freeze eligibility and outcomes at their respective dates](MEASUREMENT.md#reconstruct-the-decision-time). Before writing “then”, [count the same units through the entire sequence](MEASUREMENT.md#check-the-order-of-events). Report separate outcomes after a retry as separate paths.
+
+Before writing, add each breakdown back to its reported total for both periods. If it fails, resolve the difference or report the separate measures without attributing one to the other. Run the smallest check that could overturn the recommendation, including [sensitivity to a few large payments](ECONOMICS.md#compare-whole-cohorts) when money drives the decision. If evidence runs out, say what is missing and how each result would change the decision.
+
+Write for the person making the decision. Put supporting calculations after the action.
+
+- **First action.** Lead with [one executable change or check](DIAGNOSIS.md#make-the-recommendation-usable) and what to keep. Give the immediate verification, the harm that would halt this action and the later result that would change your mind. Apply these to the first move even if the next idea needs more research.
+- **Why this first.** Show what moved in customers and money, where the paths diverge and the strongest competing explanation. Distinguish an accounting breakdown from a causal explanation and a verified repair from a measured business effect.
+- **How to decide.** For a [live test](EXPERIMENTS.md#inspect-an-existing-test), give the allocation check, strength of evidence, next read and consequences of changing course now. [Size a new test](EXPERIMENTS.md#check-feasibility) from the first moment it could affect someone. Use the same entry rule, outcome and deadline in the recommendation and the calculation. If the next step is an investigation, give its scope, timing and decision branches.
+- **How to verify.** Give the counts, denominators, windows, sources and assumptions needed to reproduce the decisive numbers. Check each headline against the underlying event, including who did what, for whom and when.
