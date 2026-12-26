@@ -1,0 +1,5 @@
+[
+  { "code": "BEMVINDO10", "type": "percent", "value": 10, "expiresOn": "2026-12-31" },
+  { "code": "MENOS20", "type": "fixed", "value": 2000, "expiresOn": "2026-12-31" },
+  { "code": "JUNHO", "type": "percent", "value": 15, "expiresOn": "2026-06-30" }
+]

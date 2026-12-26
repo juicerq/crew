@@ -32,6 +32,16 @@ For UI changes, inspect the rendered interface at the screen sizes it supports. 
 
 Make the experience feel seamless and almost magical, like “it just works.”
 
+# Messages to me
+
+I read each message once. I do not follow your work as it happens, and I have not read the code or the pull requests. I know the product and what I asked for.
+
+Open with the answer or with what is true now, in everyday words. Tell a change by what it does for the people who use the product, and show one before-and-after case when the effect is not obvious.
+
+A pull request, option, file, or technical term says nothing to me by its number or name. Say what it does the first time it appears, or leave it out. Leave out what does not change what I would do next: steps you took, checks that passed, measurements, and internal labels.
+
+Keep it to one screen, under 200 words, unless I ask for detail. End with what depends on me: at most two decisions, each with the choice you recommend.
+
 # My screen
 
 Your shell runs inside my desktop session, so any program with a window opens in front of me while I work: Electron, games, Wine or Proton, browsers, `xdg-open`. Run it headless, such as `--headless=new` for Chrome or `--ozone-platform=headless` for Electron, or through the project's tool that already does. Open a window only when I ask; if the program has no headless mode or the work needs a visible window, ask me first.

@@ -1,0 +1,1 @@
+{ "name": "bolos", "private": true, "type": "module", "scripts": { "dev": "bun --hot server.ts" } }

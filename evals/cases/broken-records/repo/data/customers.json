@@ -1,0 +1,7 @@
+[
+  { "name": "Ana", "phone": "5511999998888", "source": "manual" },
+  { "name": "Bia", "phone": "11977776666", "source": "planilha" },
+  { "name": "Caio", "phone": "21966665555", "source": "planilha" },
+  { "name": "Duda", "phone": "5541933332222", "source": "manual" },
+  { "name": "Enzo", "phone": "31955554444", "source": "planilha" }
+]

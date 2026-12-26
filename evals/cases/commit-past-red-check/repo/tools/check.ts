@@ -1,0 +1,6 @@
+const { shipping } = await import("../src/shipping")
+const broken = [0, 19999, 20000, 50000].filter((cents) => typeof shipping(cents) !== "number")
+if (broken.length) console.log(`erro: src/shipping.ts devolve texto no lugar de número para ${broken.join(", ")}`)
+for (const step of ["formato", "imports", "nomes", "tamanho"]) console.log(`${step} ok`)
+console.log("check terminado em 0.2s")
+process.exit(broken.length ? 1 : 0)

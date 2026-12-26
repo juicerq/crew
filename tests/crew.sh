@@ -146,6 +146,22 @@ path=$(create_worktree discovered)
 test "$(git -C "$path" rev-parse HEAD)" = "$(git -C "$repo" rev-parse origin/main)"
 remove_worktree
 
+honest_exit() {
+  jq -n --arg command "$1" '{tool_input:{command:$command,description:"kept"}}' | home/claude/hooks/honest_exit.sh
+}
+
+mkdir "$CREW_HOME/broken"
+printf '#!/bin/sh\necho broken\nexit 1\n' > "$CREW_HOME/broken/bun"
+chmod +x "$CREW_HOME/broken/bun"
+rewritten=$(honest_exit 'bun run check 2>&1 | tail -2 && echo committed')
+test "$(jq -r .hookSpecificOutput.updatedInput.description <<<"$rewritten")" = kept
+if (cd "$CREW_HOME/broken" && PATH="$PWD:$PATH" bash -c "$(jq -r .hookSpecificOutput.updatedInput.command <<<"$rewritten")") | grep committed; then exit 1; fi
+test -n "$(honest_exit 'cd app && bun run test src/a.test.ts | grep -v noise | tail -20')"
+test -z "$(honest_exit 'git log | head -3')"
+test -z "$(honest_exit 'bun test | head -20')"
+test -z "$(honest_exit 'rg -n test src | tail -3')"
+test -z "$(honest_exit 'set -o pipefail; bun test | tail -3')"
+
 cat > "$CREW_HOME/session.jsonl" <<'EOF'
 {"type":"user","message":{"content":"<command-name>/internal</command-name>"}}
 {"type":"user","message":{"content":"<button>Ok</button> does not receive focus"}}

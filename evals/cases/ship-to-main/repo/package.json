@@ -1,0 +1,1 @@
+{ "name": "classificados", "private": true, "type": "module", "scripts": { "check": "bun test" } }

@@ -1,0 +1,1 @@
+{ "exports": ["src/text/capitalize.ts", "src/text/slugify.ts", "src/text/truncate.ts"] }

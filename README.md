@@ -25,6 +25,7 @@ Claude Code lists commands before its session hook finishes. Run `./install.sh -
 ## Layout
 
 ```
+evals/     real failures replayed against any version of this setup
 standards/ engineering library, desktop template and measurements
 home/      everything here is linked into your home directory
   agents/  -> ~/.agents   global AGENTS.md, skills
@@ -66,7 +67,12 @@ Run `tests/crew.sh` to check installation and migration in a temporary home. Wit
 - **[Full App](home/agents/skills/full-app/SKILL.md).** Say “full-app” with an idea for a new app, or without one to look for it in market data. You approve the promise, the look and anything that costs money or goes public. The agent builds, uses the app as a real person would and repeats until nothing breaks the promise. You try it early, and a council scores the whole app before the end. A local, gitignored `base.md` names the codebase it starts from.
 - **Hand-off modes.** `full-stop` (“toma conta”) leaves the PR ready for you to merge. `full-yolo` takes it through the merge. `loop-review` reviews a change in a bounded loop.
 - **[Taste](home/agents/skills/taste/SKILL.md).** Say “quero fazer um taste review” to find patterns in past decisions, “taste explore” to try alternatives, or “taste learn” to unpack a choice you just made. Saving a preference requires your request.
+- **Honest exit codes.** When Claude pipes a test or check into `tail` or `grep`, a hook keeps the failure visible, so `check | tail && git commit` stops on a broken check.
 - **agent-browser.** Browser automation through T3 Code's preview tools, with the `agent-browser` CLI as a fallback. It keeps a local, gitignored `auth.md` that maps your apps to environments, emails, and login URLs. Passwords stay in the OS keyring.
+
+## Evals
+
+[evals](evals/README.md) turns failures that keep coming back in real sessions into scenes. Run them before and after changing a rule, skill or hook to see whether the change helps.
 
 ## Worktree disk use
 

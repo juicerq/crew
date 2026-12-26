@@ -94,6 +94,21 @@
           {
             "type": "command",
             "command": "~/.claude/scripts/sync-account.sh"
+          },
+          {
+            "type": "command",
+            "command": "echo \"unalias -m '?' 2>/dev/null || true\" >> \"$CLAUDE_ENV_FILE\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.claude/hooks/honest_exit.sh"
           }
         ]
       }

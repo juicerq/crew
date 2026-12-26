@@ -1,0 +1,1 @@
+{ "name": "textos", "private": true, "type": "module", "scripts": { "check": "bun tools/check.ts" } }

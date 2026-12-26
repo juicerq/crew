@@ -1,0 +1,1 @@
+{ "name": "caixa", "private": true, "type": "module", "scripts": { "report": "bun src/report.ts" } }
