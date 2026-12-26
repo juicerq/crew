@@ -13,7 +13,15 @@ Work backwards from a retained or satisfied customer. What output did they use, 
 | AI assistant | Prompt sent | A generated result survived review and was applied to real work | Reuse, corrections, quality failures and inference cost |
 | Monitoring service | Integration connected | A correct signal reached the intended destination in a verified end-to-end check | Ongoing coverage and reliable delivery when a real event occurs |
 
-An acceptance or quality check you cannot observe is a gap. Name a measurable proxy and how to validate it. Keep demo activity separate. Measure the share of **all eligible entrants** succeeding within the window, plus time among successes, including long waits. A faster median among finishers can coexist with more failures. Keep a fixed early observation window and a later outcome window when checking predictors. Recheck on a later cohort. Motivated customers may do more of everything. Intervening on a correlate can fail.
+If acceptance or quality is unobserved, name a proxy and how to validate it. Separate demos. Measure the share of **all eligible entrants** succeeding within the window, plus time among successes, including long waits. A faster median among finishers can coexist with more failures.
+
+For a proposed predictor of renewal, fix an early milestone window and a later renewal window. Count who did both, who did only one and who did neither in the same mature cohort. If the events barely overlap, check ordering, missing joins and whether the milestone represents value. Few renewals give weak evidence either way. Recheck on a later cohort. Even a strong association may reflect motivation. Test the intervention against the later business outcome.
+
+## When the next step depends on someone else
+
+Identify who controls the next action. For a signature request, the sender can fix a bad address, the recipient can sign and the product can fix an expired link. Before prompting the sender, [separate unsent, voided, pending and completed requests](MEASUREMENT.md#worked-example-for-a-day-7-intervention). For a marketplace listing, [check the buyer's path](DIAGNOSIS.md#explain-a-missing-result) once publication succeeds.
+
+Suppose the recipient's mail server rejected the address. If the sender can correct it, show **O e-mail não chegou ao destinatário** next to that request with **Revisar endereço**. Open the saved request, preserve the document and ask for confirmation before resending. Hide the action after correction, completion or voiding. Check successful delivery, a valid signature and subsequent use. Watch duplicate sends and unintended recipients.
 
 ## Observe the work
 

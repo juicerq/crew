@@ -13,6 +13,14 @@ Choose a meaningful start, a separate return event, the unit, timezone and a fix
 
 Day 7, days 7 through 13, any return by day 7, and a return on or after day 7 through day 30 answer four different questions. Use mature cohorts and a common end for the last measure. [Amplitude’s calculation guide](https://amplitude.com/docs/analytics/charts/retention-analysis/retention-analysis-calculation) shows how denominators change. Plot by start cohort and age. Check whether a flat aggregate hides poor recent starts or an old group of loyal customers.
 
+## Explain a rise in exits
+
+Group cycles by scheduled renewal date, including early payers. Allow the same follow-up under comparable billing and grace rules. Separate first renewals, later cycles, returns after a gap and changes of contract. Count opportunities due, paid continuations, lapses and unresolved cases. A recurring payment mandate and a manual renewal involve different actions.
+
+For mature periods, exits equal opportunities due times the lapse rate. If 100 of 500 lapse, then 180 of 600, applying the earlier 20% rate to 600 gives 120 exits. Volume accounts for 20 additional exits and the rate difference for 60. Repeat within comparable segments to check mix. Neither number estimates what a fix would recover.
+
+Within lapses, separate explicit stop requests still in force from the rest. Absence of a request leaves intent unknown. Cross [billing evidence](CHECKOUT.md#verify-renewals-and-plan-changes) with useful activity **before** expiry. When activity stopped earlier, [trace the missing result](DIAGNOSIS.md#explain-a-missing-result) before adding a reminder.
+
 ## Match the intervention to the loss
 
 | Pattern | Check first | Action to test |
@@ -25,6 +33,12 @@ Day 7, days 7 through 13, any return by day 7, and a return on or after day 7 th
 | Paid, no visible activity | Background value, another team member, prepaid term or inertia | Verify outcomes and make renewal, pausing and exit understandable |
 
 For a repeated job, find its natural cue, smallest useful action, visible payoff and what makes next time easier. Saving a reusable mapping after the first import may beat adding reminders. [Duolingo tested separating a daily goal from keeping a streak](https://blog.duolingo.com/improving-the-streak/). The transferable idea is to remove a barrier to meaningful practice. A streak for occasional tasks can pressure people to do work they do not need.
+
+## Estimate who can act
+
+Rebuild the [eligible audience at the trigger](MEASUREMENT.md#reconstruct-the-decision-time). Apply role, consent, cancellation and success exclusions for that intervention. Count how many could encounter the proposed surface while the action would still help. Check what already reaches them, including [experiments in progress](EXPERIMENTS.md#inspect-an-existing-test).
+
+For example, of 90 stalled accounts, 10 have opted out of the proposed help. If only 24 of the remaining 80 visit the relevant screen before expiry, an in-app change alone could have reached at most those 24 on the observed path. Check how many visitors could actually resolve the issue. Compare an earlier trigger by rebuilding eligibility there. A larger reachable group alone cannot establish lift. Keep all assigned accounts, including nonvisitors, in a trial randomized at eligibility.
 
 ## Write a lifecycle intervention
 

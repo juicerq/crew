@@ -2,6 +2,14 @@
 
 Start with what you would do differently. Repair a confirmed broken link, inaccessible action, wrong invoice or missing entitlement and verify it directly. Use experimentation for a genuine trade-off between plausible, acceptable experiences.
 
+## Inspect an existing test
+
+Look for live experiments, flags, exceptions and overlapping campaigns before proposing another change. Recover the question, eligibility, intended split, unit, original assignments, launch dates and stopping rule. Compare the deployed paths, including fallback behavior. Separate forced previews from randomized entries. Keep later overrides in their original groups for analysis.
+
+For each surface, order assignment, first possible exposure, observed exposure and outcome. If a reminder was already sent before assignment, that send cannot be an effect of the variant. The same assignment may still change the in-app route or a later reminder. Report how often this happened by arm. Preserve the randomized comparison for what could actually change. A bundled test cannot isolate one message.
+
+Use [the same time since assignment](MEASUREMENT.md#reconstruct-the-decision-time) for outcomes and reversals. An early conversion result and historical renewal by chosen payment method answer different questions. If renewal is immature, give the earliest complete read date for the fixed cohort, the decision that can be made now and what later [contribution per assigned unit](ECONOMICS.md#compare-whole-cohorts) would change it. Mark unscheduled interim reads as exploratory.
+
 ## Write the decision in advance
 
 Complete this short brief before exposure. Adapt [Microsoft’s pre-experiment checks](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/) to the product.
@@ -20,11 +28,13 @@ The bundled [calculator](scripts/rates.py) runs locally with Python 3.8+ and no 
 
 ```sh
 python3 scripts/rates.py plan 5% 6%
+python3 scripts/rates.py plan 3% 9% --fisher 275
 python3 scripts/rates.py estimate 0/30
 python3 scripts/rates.py compare 80/1600 96/1600
 ```
 
 - **Plan.** A move from 5% to 6% requires about 8,158 units per arm using a [two-proportion normal approximation](https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.samplesize_proportions_2indep_onetail.html), equal allocation, two-sided 5% significance and 80% power. At 200 eligible units per day across both arms that is about 82 enrollment days plus outcome maturation. Account for missing outcomes, cycles and product changes. Confirm sparse designs with appropriate methods.
+- **Sparse outcomes.** When planning a [two-sided Fisher test](https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.fisher_exact.html), `--fisher N` checks [power by enumeration](https://search.r-project.org/CRAN/refmans/Exact/html/power.exact.test.html) for a fixed 1–1,000 independent units per arm at 5% significance. For a hypothetical move from 3% to 9%, the normal estimate of 245 per arm gives 76.93% Fisher power. At 275 it reaches 81.61%. This checks a candidate size. It does not find a minimum or justify the assumed lift.
 - **Estimate.** Zero successes in 30 yields a [95% Wilson interval](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) reaching about 11.35%. Zero observed is compatible with meaningful demand. A biased sample stays biased.
 - **Compare.** The second group above improves by one percentage point, 20% relative. The [Newcombe interval](https://pubmed.ncbi.nlm.nih.gov/9595617/) for B minus A runs from roughly −0.59 to +2.60 points. Both harm and useful improvement remain plausible. Counts alone cannot certify randomization, data quality, independence or causality.
 
@@ -46,4 +56,4 @@ For a reproducible check with published data, compare `34564/235667` with `7835/
 
 Use task observation to identify mechanisms, historical records to bound impact and a reversible rollout with comparable cohorts to watch direction. For a dated change compare trends before and after in an unaffected group where credible. Check parallel pre-trends, seasonality, other interventions and leakage. State what those assumptions leave unresolved. [Parallel pre-trends alone cannot prove the counterfactual](https://blogs.worldbank.org/en/impactevaluations/often-unspoken-assumptions-behind-difference-difference-estimator-practice). For geographic holdouts use independent markets. For [switchback tests](https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/) randomize region and time blocks, balance recurring cycles, allow for carryover and analyze at the assignment level.
 
-If traffic cannot resolve the decision, choose the safer reversible alternative, test a larger meaningful change or gather better evidence. Tell the user what is verified, what remains a forecast and which observation would change the recommendation.
+Estimate enrollment time from units eligible at the actual trigger, then add follow-up and reporting lag. If the test would outlast the decision, check the proposed mechanism first. For example, observe whether senders can correct a rejected address and recipients can sign. This can rule out a broken remedy. The effect on renewals remains open.

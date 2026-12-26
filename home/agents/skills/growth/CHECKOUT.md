@@ -29,6 +29,18 @@ For installed software, follow download, supported OS and architecture, package 
 
 ## Verify renewals and plan changes
 
+For a missed renewal, identify the exact contract, cycle, invoice and payer. A charge near the expected date is a candidate match. Check for replacement contracts, retries and changes of method. Keep ambiguous matches separate.
+
+| Claim | Evidence needed at that time |
+| --- | --- |
+| Charge created | A matching billing record with amount and due date |
+| Payment possible | An open charge on an eligible contract, a valid method and a working path for that payer during the payment window. For automatic collection, check the mandate and schedule. |
+| Customer reached the step | Evidence of the relevant screen or control being displayed to that payer. Message delivery alone cannot establish this. |
+| Payment attempted | A linked submission. Separate confirmed failures and their reasons from pending or unknown outcomes. |
+| Renewal succeeded | Confirmed payment applied to the intended cycle and continued usable access |
+
+Report only the states supported by evidence. Reproduce the payer's route in a test environment when possible. Today's successful replay cannot establish past availability. With invoice records alone, report “charges recorded” and leave availability, exposure and intent unknown.
+
 Build a small state table for the provider and the product policy. For each state record money collected, access until, next action and what the customer sees. Check the transitions that could explain the loss.
 
 - Trial → first invoice, including extra approval required, a failed charge or no payment method. Separate invoiced, collected and nonzero paid. [Stripe’s lifecycle events](https://docs.stripe.com/billing/subscriptions/webhooks) provide one mapping.

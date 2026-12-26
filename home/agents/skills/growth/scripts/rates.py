@@ -1,9 +1,10 @@
 import argparse
-from math import ceil, hypot, sqrt
+from math import ceil, comb, hypot, sqrt
 from statistics import NormalDist
 
 
 Z95 = NormalDist().inv_cdf(0.975)
+MAX_FISHER_SIZE = 1_000
 
 
 def percentage(value):
@@ -53,15 +54,38 @@ def compare(control, treatment):
     print(f"Relative change {100 * change / a:+.6g}%" if a else "Relative change undefined (zero baseline)")
 
 
-def plan(a, b):
+def fisher_power(a, b, n):
+    ways = [comb(n, k) for k in range(n + 1)]
+
+    def binomial(rate):
+        return [c * rate**k * (1 - rate)**(n - k) for k, c in enumerate(ways)]
+
+    first = binomial(a)
+    second = binomial(b)
+    power = 0.0
+    for total in range(2 * n + 1):
+        rejection_limit = comb(2 * n, total) * 5 // 100
+        both_tails = 0
+        for low in range(max(0, total - n), (total + 1) // 2):
+            high = total - low
+            both_tails += 2 * ways[low] * ways[high]
+            if both_tails > rejection_limit:
+                break
+            power += first[low] * second[high] + first[high] * second[low]
+    return power
+
+
+def plan(a, b, fisher_size=None):
     pooled = (a + b) / 2
     null = Z95 * sqrt(2 * pooled * (1 - pooled))
     alternative = NormalDist().inv_cdf(0.8) * sqrt(a * (1 - a) + b * (1 - b))
     size = ceil(((null + alternative) / (b - a)) ** 2)
     print(f"Approximate sample per arm {size:,} ({2 * size:,} total)")
-    print("Equal allocation, two-sided alpha 5%, power 80%, fixed horizon.")
-    if size * min(a, 1 - a, b, 1 - b) < 10:
-        print("Sparse expected counts. Verify the design by simulation or an exact method.")
+    print("Normal approximation, equal allocation, two-sided alpha 5%, target power 80%, fixed horizon.")
+    if fisher_size is not None:
+        print(f"Two-sided Fisher power at {fisher_size:,} per arm: {fisher_power(a, b, fisher_size):.2%}")
+    elif size * min(a, 1 - a, b, 1 - b) < 10:
+        print("Sparse expected counts. For a two-sided Fisher test, check --fisher N. Otherwise verify the planned design.")
 
 
 def main():
@@ -75,11 +99,17 @@ def main():
     design = commands.add_parser("plan", help="Approximate sample for two independent proportions")
     design.add_argument("baseline", type=percentage, metavar="baseline%")
     design.add_argument("target", type=percentage, metavar="target%")
+    design.add_argument(
+        "--fisher", type=int, metavar="N",
+        help=f"also check exact two-sided Fisher power for N per arm (1 to {MAX_FISHER_SIZE})",
+    )
     args = parser.parse_args()
     if args.command == "plan":
         if args.baseline == args.target:
             parser.error("target must differ from baseline")
-        plan(args.baseline, args.target)
+        if args.fisher is not None and not 1 <= args.fisher <= MAX_FISHER_SIZE:
+            parser.error(f"--fisher requires 1 to {MAX_FISHER_SIZE} units per arm for small-sample enumeration")
+        plan(args.baseline, args.target, args.fisher)
     elif args.command == "compare":
         compare(args.a, args.b)
     else:

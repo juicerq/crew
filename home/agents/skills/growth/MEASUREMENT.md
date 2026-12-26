@@ -58,6 +58,27 @@ GROUP BY source
 
 Keep right-side conditions in the join so people who never paid remain in the denominator. Check that eligible counts match the entry source and report excluded immature units. Deduplicate amounts by transaction before summing money. A many-to-many join between sessions and payments can count one purchase several times.
 
+## Reconstruct the decision time
+
+Keep three times separate. **Entry** starts the clock. **Decision** fixes who could have received the intervention using facts the system knew then. **Outcome** closes the follow-up for each unit. Record the snapshot, timezone and last complete instant for each source. If the snapshot changes between queries, rerun the comparisons on one basis.
+
+Use dated transitions or historical snapshots. A day 3 sale cancelled on day 9 was valid at day 7. An event from day 3 first imported on day 9 could not trigger help on day 7. When histories are missing, label the segment retrospective and identify what a live trigger would need. Compare counts under both definitions if the difference could change the recommendation.
+
+For money kept in seven days, match each positive collection to its own completed reversals effective before that account's cutoff. Subtract partial refunds by amount. Keep later reversals for a longer, equally mature window. Show free access, cash, retained amount and usable access separately. A current payment status can silently include extra follow-up for older entrants.
+
+### Worked example for a day 7 intervention
+
+An e-signature service wants to help workspaces without a valid signed document. This [read-only SQLite query](scripts/signatures.sql) uses the entry table and UTC seconds above. It assumes complete, promptly recorded history, one request per send, one signature at most per request and a terminal void. Drafts have no send time. The decision uses events strictly before day 7. Visits in days 7 through 13 estimate the opportunity to show help. They never determine membership.
+
+| State at the cutoff | What to check |
+| --- | --- |
+| `none_sent` | Did the sender have a document ready and permission to send? |
+| `voided_only` | Why were all sent requests voided? Would retrying be appropriate? |
+| `pending` | Can the intended recipient receive, open and sign a live request? |
+| `signed` | Did the sender receive a usable signed copy? Suppress the signing prompt. |
+
+The query requires complete follow-up for the historical estimate. A live decision uses only the first seven days. With delayed imports, check both event time and the time each transition became known. A workspace visit is an upper bound for an in-app prompt on a specific screen. Check actor and screen eligibility before projecting impact.
+
 ## Explain disagreement before interpreting movement
 
 - Compare provider totals, internal records and product analytics on the same cohort and date basis. An invoice date and the original install date answer different questions. Inspect unmatched records in both directions.

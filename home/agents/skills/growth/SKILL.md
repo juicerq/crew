@@ -7,11 +7,11 @@ Find what keeps the right customer from getting a result worth paying for. Follo
 
 ## Set the scope
 
-- For an open request such as “descubra o que está travando e resolva”, start with [diagnosis](DIAGNOSIS.md). Trace one real journey, identify the constraint and carry the best supported change through verification.
+- For an open request such as “descubra o que está travando e resolva”, start with [diagnosis](DIAGNOSIS.md). Trace a successful journey and a comparable failure. If the finding is still a group with no result, [separate the failure states](DIAGNOSIS.md#explain-a-missing-result) before proposing a change.
 - For a specific decision, use the relevant guide below. Inspect the step before and after it. If a different problem explains the symptom better, show the evidence and what it changes for this request. A headline request still gets a finished headline.
 - An audit ends with evidence, a recommendation and how to test it. A request to fix includes implementation within the authorized scope. A question about the skill, a literal translation, a visual restyle or a routine billing bug alone needs no growth audit.
 
-Inspect the project instructions, running product, offer configuration, customer evidence and available data before asking for missing context. Code and screenshots can reveal a defect. They cannot establish how many people hit it or why they left. If data is missing, distinguish observed defects from hypotheses and choose the smallest check that could change the decision.
+Before asking for context, inspect the project instructions, running product, offer, customer evidence and data relevant to the task. For a diagnosis, check which version and [experiments](EXPERIMENTS.md#inspect-an-existing-test) reached this audience. Code can reveal a defect. It cannot establish how many people hit it or why they left.
 
 ## Pick the question
 
@@ -36,8 +36,10 @@ Read only the guides that affect this decision. Use the product’s own evidence
 
 ## Act and verify
 
-Repair confirmed defects directly. For uncertain bets, choose a reversible change and specify what would make you drop it. Protect informed choice, privacy, existing purchases and the ability to decline or cancel. A growth goal grants no extra permission to spend, publish, contact people, track them or change live commercial terms.
+When asked to fix, repair confirmed defects directly. For uncertain bets, choose a reversible change and specify what would make you drop it. Protect informed choice, privacy, existing purchases and the ability to decline or cancel. A growth goal grants no extra permission to spend, publish, contact people, track them or change live commercial terms.
 
 For a product change, inspect affected screens at supported sizes, exercise the intended and recovery paths, and reconcile the visible result with stored state and measurement. Use the project's verification workflow. For a campaign or copy change, check that the destination fulfills the exact promise, in the right language and for the right audience.
 
-Lead with the decision. Show the strongest observation, the competing explanation that matters, the change or finished artifact, and how success and harm will be measured. Include the denominator, time horizon and evidence gaps when reporting numbers. Distinguish a verified fix from a measured business effect. Say what to keep when the evidence supports leaving it alone.
+Before concluding a diagnosis, run the smallest authorized check that could change [the first action](DIAGNOSIS.md#make-the-recommendation-usable). If evidence runs out, say what is missing and how each result would change the decision.
+
+Lead with the decision and what to keep. In a diagnosis, show the strongest evidence and the competing explanation. Give the change and how to measure success and harm. Report counts, denominators, windows and how to reproduce decisive numbers. Separate observations from inferences and verified repairs from measured business effects. Keep technical detail behind the recommendation.
