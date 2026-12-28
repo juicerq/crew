@@ -1,0 +1,100 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+	* { box-sizing: border-box; margin: 0; }
+	:root {
+		--ink: oklch(from var(--color) 0.21 calc(c * 0.25) h);
+		--soft: oklch(from var(--color) 0.455 calc(c * 0.23) h);
+		--solid: oklch(from var(--color) clamp(0.42, l, 0.56) c h);
+		--accent-ink: oklch(from var(--accent) 0.43 0.095 h);
+		--caption: oklch(from var(--color) 0.19 calc(c * 0.22) h);
+	}
+	body {
+		width: 1920px;
+		height: 1080px;
+		overflow: hidden;
+		position: relative;
+		color: var(--ink);
+		font-family: Brand, sans-serif;
+		font-weight: 600;
+		-webkit-font-smoothing: antialiased;
+	}
+	body.dimmed { color: #fff; }
+
+	.mood { position: absolute; inset: 0; overflow: hidden; --star: var(--accent); --star-opacity: 0.8; --ring-opacity: 0.1; }
+	.mood.light {
+		--star: #fff; --star-opacity: 0.95; --ring-opacity: 0.3;
+		--glow: radial-gradient(circle, oklch(from var(--solid) 0.82 calc(c * 0.55) h), oklch(from var(--solid) 0.88 calc(c * 0.38) h) 56%, oklch(from var(--solid) 0.945 calc(c * 0.13) h));
+		background: linear-gradient(118deg, oklch(from var(--solid) 0.988 calc(c * 0.02) h) 4%, oklch(from var(--solid) 0.968 calc(c * 0.06) h) 52%, oklch(from var(--solid) 0.925 calc(c * 0.16) h));
+	}
+	.mood.vivid {
+		--glow: radial-gradient(circle, oklch(from var(--solid) calc(l - 0.1) calc(c * 0.87) h), oklch(from var(--solid) calc(l + 0.055) calc(c * 0.95) h) 56%, oklch(from var(--solid) calc(l + 0.16) calc(c * 0.75) h));
+		background: linear-gradient(118deg, oklch(from var(--solid) calc(l - 0.12) calc(c * 0.87) h) 4%, var(--solid) 55%, oklch(from var(--solid) calc(l + 0.08) calc(c * 0.95) h));
+	}
+	.mood.dark {
+		--glow: radial-gradient(circle, oklch(from var(--solid) 0.44 calc(c * 0.72) h), oklch(from var(--solid) 0.4 calc(c * 0.7) h) 56%, oklch(from var(--solid) 0.335 calc(c * 0.58) h));
+		background: linear-gradient(118deg, oklch(from var(--solid) 0.185 calc(c * 0.25) h) 4%, oklch(from var(--solid) 0.255 calc(c * 0.38) h) 55%, oklch(from var(--solid) 0.405 calc(c * 0.72) h));
+	}
+	.mood i { position: absolute; left: 960px; top: 500px; border-radius: 50%; transform: translate(-50%, -50%); }
+	.mood .glow { width: 1390px; height: 1390px; background: var(--glow); }
+	.mood .ring { border: 2px solid #fff; opacity: var(--ring-opacity); }
+	.mood svg { position: absolute; width: 1px; height: 1px; overflow: visible; fill: var(--star); opacity: var(--star-opacity); }
+
+	#moods, #stage { position: absolute; inset: 0; isolation: isolate; }
+	#stage { mask-image: linear-gradient(#000 880px, transparent 1040px); }
+
+	#device { position: absolute; left: 0; top: 0; transform-origin: 0 0; isolation: isolate; }
+	#device .rim { position: absolute; background: linear-gradient(135deg, #f9fcff, #8999b5 27%, #eff6ff 57%, #61728e); }
+	#device .bezel { position: absolute; background: #0a1020; }
+	#device .glass, #device .overlay { position: absolute; inset: 0; overflow: hidden; }
+	#device .glass { background: var(--page); isolation: isolate; }
+	#device img { position: absolute; left: 0; top: 0; transform-origin: 0 0; display: none; }
+	.mark, .finger { position: absolute; }
+	.finger { border-radius: 50%; transform: translate(-50%, -50%); }
+
+	#brand { position: absolute; left: 64px; top: 52px; display: flex; align-items: center; gap: 18px; }
+	#brand img { width: 60px; height: 60px; border-radius: 16px; }
+	#brand b { display: block; font-size: 29px; font-weight: 800; letter-spacing: -0.033em; line-height: 1.1; }
+	#brand span { display: block; margin-top: 3px; font-size: 22px; letter-spacing: -0.012em; }
+	#parts { position: absolute; right: 64px; top: 62px; width: 300px; text-align: right; }
+	#parts div { display: flex; gap: 7px; }
+	#parts i { flex: 1; height: 6px; border-radius: 3px; overflow: hidden; background: #0e153022; }
+	#parts u { display: block; height: 100%; border-radius: 3px; background: var(--solid); }
+	#parts b { display: block; margin-top: 13px; font-size: 22px; font-weight: 700; letter-spacing: -0.012em; }
+	#note { position: absolute; left: 64px; bottom: 54px; font-size: 21px; line-height: 1.42; letter-spacing: -0.01em; white-space: pre-line; }
+	#brand span, #note { color: var(--soft); }
+	.dimmed #brand span, .dimmed #note { color: #dfe7ff; }
+	.dimmed #parts i { background: #ffffff33; }
+	.dimmed #parts u { background: var(--accent); }
+
+	#title { position: absolute; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: -0.036em; line-height: 1.07; }
+	#title span { display: block; }
+	#title .last { color: var(--solid); }
+	.dimmed #title .last { color: var(--accent); }
+
+	#options { position: absolute; left: 250px; right: 250px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+	.option { position: relative; min-height: 330px; border-radius: 44px; padding: 44px 48px 48px; }
+	.option svg { display: block; width: 64px; height: 64px; padding: 12px; border-radius: 50%; margin-bottom: 34px; }
+	.option b { display: block; font-size: 44px; font-weight: 800; line-height: 1.14; letter-spacing: -0.034em; text-wrap: balance; }
+	.option p { margin-top: 18px; font-size: 29px; line-height: 1.4; letter-spacing: -0.014em; opacity: 0.88; text-wrap: pretty; }
+	.option em { position: absolute; right: 48px; top: 54px; padding: 8px 22px; border-radius: 99px; font-size: 26px; font-weight: 700; font-style: normal; letter-spacing: -0.012em; color: var(--solid); background: color-mix(in srgb, var(--solid) 12%, transparent); }
+
+	#caption {
+		position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%);
+		display: flex; align-items: center; justify-content: center; width: 1100px; height: 158px; padding: 0 40px 3px;
+		border-radius: 34px; background: var(--caption); color: #fff; box-shadow: inset 0 2px 0 #ffffff14, 0 26px 60px -14px #0a112899;
+		font-size: 41px; line-height: 1.3; letter-spacing: -0.016em; text-align: center; white-space: pre-line;
+	}
+</style>
+<body>
+	<div id="moods"></div>
+	<div id="stage">
+		<div id="device"><div class="rim"></div><div class="bezel"></div><div class="glass"></div><div class="overlay"></div></div>
+	</div>
+	<div id="title"></div>
+	<div id="options"></div>
+	<div id="brand"><img alt="" /><div><b></b><span></span></div></div>
+	<div id="parts"><div></div><b></b></div>
+	<div id="note"></div>
+	<div id="caption"></div>
+</body>

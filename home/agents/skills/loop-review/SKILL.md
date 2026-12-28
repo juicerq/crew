@@ -137,6 +137,7 @@ See: git diff <base> [-- <paths>]; git status --short (read untracked).
 Correctness brief, after the header:
 
 ```
+Request: <each user message that settles what the product does, quoted, or none>
 Read surrounding code. Find bugs, regressions, broken callers, mismatch with intent,
 user-facing text that contradicts the behavior, accessibility failures, and tests
 that pass when the behavior they cover breaks.
@@ -146,6 +147,10 @@ provides, logic placed in the wrong layer, or a state or ownership model that in
 bugs? Name the alternative and where it lives.
 A separate reviewer judges conventions, simplicity, and how the code is written. Skip style unless it
 hides a bug. Other paths, rare cases, small perf, extra compat: nits.
+Then compare the request with the change and list the choices it makes for the user:
+what people will see, receive, pay, or lose that the request does not settle, such as a
+threshold, a default, a limit, or a case left out. Implementation choices do not count.
+A choice is not a finding and does not change the verdict.
 blocker = intended case wrong. should = real bug callers will hit, in intent, or a
 design whose alternative exists and the current one fails or costs more in a case
 you show. nit = rest, including design preference.
@@ -153,6 +158,7 @@ Report problems, not fixes. The author decides what to change.
 Reply:
 VERDICT: APPROVE or CHANGES
 C1 [blocker|should|nit] <file>:<line> <problem>. Evidence: <input or path that fails, and what happens> (stable ids)
+Choices: D1 <what happens to a person today>. Alternative: <what could happen instead> (stable ids), or none
 ```
 
 Quality brief, after the header:
@@ -244,6 +250,10 @@ Check each `S` suspicion yourself. Record one you disprove as `disagree:` with
 the evidence. Put one you confirm or cannot settle in the next correctness
 brief for that reviewer to judge; fix a confirmed one first.
 
+Choices open no round and need no fix. Drop a `D` the user already settled and
+carry the rest to [the decision line of the PR](../pr/SKILL.md#your-decision),
+or to the final report when there is no PR.
+
 After quality's round, settle every open quality finding yourself, before
 any next correctness round, so that round covers the fixes. Fix the ones you agree
 with and decline the rest with evidence. They need no reviewer's agreement.
@@ -269,10 +279,10 @@ round 1 brief, the whole ledger (`fixed:` / `disagree:` / `declined:` /
 `follow-up:` + evidence), the same base diff, and the change since last round.
 
 Tell correctness: its open ids, the suspicions sent to it, and changed code
-only, with no design questions on code that did not change, and leftovers a
-fix created, such as a wrapper or check no longer needed. A new finding on
-unchanged code is labeled `follow-up` unless it is a bug. Do not re-raise
-declined ids. Mark old ids `resolved` or `still open: <reason>`.
+only, with no design questions on code that did not change, the choices a fix
+added or settled, and leftovers a fix created, such as a wrapper or check no
+longer needed. A new finding on unchanged code is labeled `follow-up` unless
+it is a bug. Do not re-raise declined ids. Mark old ids `resolved` or `still open: <reason>`.
 
 Keep later briefs neutral. Send the diff and ledger, not your case for the
 change. When a change relies on a guarantee, write "The author claims <X>;
@@ -324,5 +334,6 @@ change the approval does not cover.
 
 Report: rounds, model, what each reviewer changed, diff size before/after,
 fixed, `fixed, not re-reviewed`, declined, and follow-up findings with reasons,
+choices still open for the user,
 usage if exposed (else say not), pushed or not. Say when the change was treated
 as visual and why.

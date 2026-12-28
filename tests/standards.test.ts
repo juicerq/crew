@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { loadScript } from "../home/agents/skills/pr/video/script.ts";
 
 const root = resolve(import.meta.dir, "..");
 const skills = join(root, "home/agents/skills");
@@ -300,5 +301,47 @@ test("AOT comparison forwards arguments and refuses to time a command whose outp
 		expect(unstable.stdout.byteLength).toBe(0);
 	} finally {
 		rmSync(cwd, { recursive: true, force: true });
+	}
+});
+
+test("a pull request reaches its video guide, and the reviewer's open choices reach its decision line", () => {
+	const links = destinations(join(skills, "pr/SKILL.md"));
+	expect(links).toContain(join(skills, "pr/VIDEO.md"));
+	expect(links).toContain(join(skills, "loop-review/SKILL.md"));
+	expect(destinations(join(skills, "pr/VIDEO.md"))).toContain(join(skills, "pr/video/capture.ts"));
+	expect(destinations(join(skills, "loop-review/SKILL.md"))).toContain(join(skills, "pr/SKILL.md"));
+	expect(destinations(join(skills, "agent-browser/SKILL.md"))).toContain(join(skills, "pr/SKILL.md"));
+});
+
+test("the film script in the video guide loads, and a broken one names every problem before rendering", () => {
+	const folder = mkdtempSync("/var/tmp/crew-film-");
+	try {
+		const example = JSON.parse(read(join(skills, "pr/VIDEO.md")).match(/```json\n([\s\S]*?)```/)![1]);
+		const take = { width: 390, height: 844, background: "white", touches: [{ name: "close", at: 0, box: [0, 0, 9, 9] }], frames: [] };
+		mkdirSync(join(folder, "takes/after"), { recursive: true });
+		writeFileSync(join(folder, "takes/after/take.json"), JSON.stringify(take));
+		for (const file of ["logo.svg", "inter.woff2", "takes/after/day.png", "takes/after/question.png"]) {
+			writeFileSync(join(folder, file), "");
+		}
+		const load = (script: object) => {
+			writeFileSync(join(folder, "script.json"), JSON.stringify(script));
+			return () => loadScript(join(folder, "script.json"));
+		};
+		expect(load(example)().script.logo).toBe(join(folder, "logo.svg"));
+
+		const [problem, change, decision] = example.scenes;
+		const broken = load({
+			...example,
+			scenes: [
+				{ ...problem, caption: "a caption that runs well past what fits on one line of the film" },
+				{ ...change, steps: [{ screen: "after/day", touch: "save" }, { screen: "after/gone" }] },
+				{ ...decision, recommended: 2 },
+			],
+		});
+		for (const complaint of ["scene 1: the caption", 'no touch "save"', 'missing screen "after/gone"', "scene 3: recommended"]) {
+			expect(broken).toThrow(complaint);
+		}
+	} finally {
+		rmSync(folder, { recursive: true, force: true });
 	}
 });

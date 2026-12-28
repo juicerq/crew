@@ -72,7 +72,7 @@ if [[ "$mode" == --sync ]]; then
 fi
 
 missing=""
-for dep in rg secret-tool python3 tocaia firecrawl-local; do
+for dep in rg secret-tool python3 tocaia uv ffmpeg firecrawl-local; do
   command -v "$dep" >/dev/null || missing="$missing $dep"
 done
 if [ -n "$missing" ]; then

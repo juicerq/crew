@@ -5,7 +5,7 @@ description: Use before the first browser action of a task to drive T3's preview
 
 Use T3 preview for requested browser work. Use the `agent-browser` CLI when the user requests it, preview tools are absent, or the host allows a switch for recovery or private login. Report why you switched. When preview is reserved for user requests, use the project's headless checks or the CLI for your own verification.
 
-Start desktop verification and capture at 1920×1080. For a capture that will go in a PR, use the viewports in [pr's media procedure](../pr/SKILL.md#media) from the start. Choose another viewport when the behavior requires it, and set it before recording. Keep one size throughout a clip; use separate clips to compare widths.
+Start desktop verification and capture at 1920×1080. For a capture that will go in a PR, choose the size and the crop with [pr's media procedure](../pr/SKILL.md#media) from the start. Choose another viewport when the behavior requires it, and set it before recording. Keep one size throughout a clip; use separate clips to compare widths.
 
 For viewport comparisons, check the saved image dimensions against the intended size and pixel ratio. If resizing fails or the dimensions disagree, check `[innerWidth, innerHeight, devicePixelRatio]` in the target tab.
 
