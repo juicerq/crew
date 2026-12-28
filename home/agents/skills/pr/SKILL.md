@@ -87,7 +87,7 @@ Check `gh pr create --help` or `gh pr edit --help` for `--attach`. When supporte
 2. Put each video as `![](<media-path>)` alone in a paragraph, with its caption above.
 3. Use `--body-file <draft-path>` and one `--attach <media-path>` per file, matching the body paths.
 
-The CLI uploads the files and replaces local references with hosted URLs; a standalone video reference becomes a player. If `--attach` is unavailable, use an available authenticated GitHub browser session. Publish only hosted media URLs and confirm that they render or open from the PR.
+The CLI uploads the files and replaces local references with hosted URLs; a standalone video reference becomes a player. If `--attach` is missing, the installed `gh` predates it: download the latest release of `cli/cli` with `gh release download` into its own directory under `/var/tmp`, check it against the release's checksums file, and run that binary, which uses the existing login. If that fails, use an available authenticated GitHub browser session. Publish only hosted media URLs and confirm that they render or open from the PR.
 
 An upload failure may still have created or updated the PR. Read its state before retrying, retry only missing uploads, and retain relevant hosted URLs when replacing the body. Preserve local evidence and report any unresolved upload limit.
 
